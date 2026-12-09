@@ -1,0 +1,161 @@
+/* Format E (_includes/varianten/pagina-e.html). Bouwt voort op de stijlen
+   van format D in _landing-varianten.scss; hier staan alleen de blokken die
+   E nieuw heeft: de beloftes in de hero, de vertrouwensstrook, de drie
+   pijlers, de prijzen en de vaste knop op een telefoon. */
+
+/* Drie korte beloftes onder de lead: prijs, doorlooptijd, LMS. */
+.panel .lv-beloftes {
+  list-style: none;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+
+  li {
+    position: relative;
+    padding-left: 1.6rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    line-height: 1.45;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--color-preludens-gold);
+    clip-path: polygon(30% 0, 100% 0, 100% 70%, 70% 100%, 0 100%, 0 30%);
+  }
+}
+
+.panel .lv-beloftes--licht {
+  margin-bottom: var(--space-md);
+
+  li {
+    color: var(--color-cloud-white);
+    font-weight: 500;
+  }
+}
+
+/* Vertrouwensstrook direct onder de hero: smal, zonder snede erboven. */
+.lv-trust .panel__inner {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+.panel .lv-trust__line {
+  margin: 0 0 var(--space-sm);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.lv-trust .sp-focus-clients {
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+
+  img {
+    max-height: 3rem;
+    width: auto;
+    opacity: 0.85;
+  }
+}
+
+/* Uitdagen, activeren, motiveren: drie kaarten op de donkere havenband. */
+.lv-pijlers {
+  list-style: none;
+  counter-reset: pijler;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+
+  @media (min-width: 860px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  li {
+    counter-increment: pijler;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background: color-mix(in srgb, var(--color-cloud-white) 7%, transparent);
+    border-top: 3px solid var(--color-preludens-gold);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    color: var(--color-cloud-white);
+  }
+
+  h3::before {
+    content: "0" counter(pijler) " ";
+    color: var(--color-preludens-gold);
+  }
+
+  p {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-cloud-white) 86%, transparent);
+    line-height: 1.55;
+  }
+
+  p.lv-pijlers__voorbeeld {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-cloud-white) 18%, transparent);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+}
+
+/* Prijzen: drie kaarten naast elkaar, de kop boven het bedrag. */
+.lv-prijzen {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+
+  @media (min-width: 860px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.panel .lv-prijzen__item h3 {
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.lv-prijzen__item .sp-price {
+  height: calc(100% - 2.5rem);
+  align-content: start;
+}
+
+.panel p.lv-prijzen__noot {
+  max-width: 44rem;
+  margin: var(--space-md) auto 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Vaste knop onderaan op een telefoon. landing-e.js toont hem zodra de hero
+   uit beeld is, en verbergt hem bij de afsluiting. */
+.lv-sticky {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 50;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--color-deep-navy) 94%, transparent);
+  box-shadow: 0 -8px 24px rgba(1, 28, 66, 0.18);
+  text-align: center;
+
+  .btn {
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  @media (min-width: 760px) {
+    display: none;
+  }
+}

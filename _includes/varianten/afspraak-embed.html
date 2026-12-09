@@ -5,7 +5,8 @@
   _data/varianten.yml (afspraak.url); zonder link valt het blok terug op een
   knop naar het formulier.
 
-  Pass: title, lead (optioneel).
+  Pass: title, lead (optioneel), extra (optioneel: HTML onder de lead,
+  bijvoorbeeld wat je aan de kennismaking hebt).
 
   Het blok heeft id "afspraak". Een klik op de knop meet
   assets/js/landing-varianten.js als booking_click. Wat er daarna in Bookings
@@ -20,6 +21,7 @@
     <div class="lv-afspraak-band__body">
       <h2>{{ include.title | default: "Versterk jouw praktijkdag" }}</h2>
       <p class="sp-lead">{{ include.lead | default: "Kies hieronder een moment voor een online kennismaking van een half uur. We kijken samen welk moment van de dag je als eerste terug wilt, en hoe een voorbereiding daar past." }}</p>
+      {{ include.extra }}
       {%- if booking.url and booking.url != "" %}
       <div class="sp-actions">
         <a class="btn btn-primary" href="{{ booking.url }}" target="_blank" rel="noopener" data-booking data-cta-position="afspraak">Kies een moment<span class="sr-only"> (opent in een nieuw tabblad)</span></a>

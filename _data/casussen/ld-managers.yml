@@ -1,0 +1,258 @@
+# L&D-managers met verplichte of saaie e-learnings. Inhoud voor format E
+# (_includes/varianten/pagina-e.html).
+#
+# Bron: SharePoint CRM › Marketing › Marketing Strategie, "Doelgroep uitwerking
+# 2027" (casus L&D-managers, persona's Ingrid, Joost en Sanne), "2027 -
+# Marketing Strategie" (etalage: uitdagen, activeren, motiveren; tone of voice)
+# en "Operationele marketing strategie" (prijzen, proces, doorlooptijd).
+# Demo: AI Wijzer (akkoord Jan-Willem, 9 december 2026).
+#
+# Primair kanaal: Google Ads. Zoekvragen uit de doelgroepuitwerking:
+# "bestaande e-learning interactiever maken", "verplichte e-learning leuker
+# maken", "ROI van een e-learning meten".
+#
+# Claimgrens: geen percentages of resultaten die we niet hebben gemeten; geen
+# compliancebelofte; het dilemma is een voorbeeld, geen opdracht uit de demo.
+
+hero:
+  titel: "Maak je verplichte e-learning interactief"
+  lead: "We bouwen bestaande en nieuwe modules om tot verhalen, dilemma's en MicroGames. Medewerkers oefenen met situaties uit hun eigen werk en krijgen feedback op elke keuze. Zo maken ze een module af omdat ze willen weten hoe het afloopt."
+  beloftes:
+    - "Vaste prijs: vanaf € 2.000 per module"
+    - "Een training van vijf modules staat er in ongeveer vijf weken"
+    - "Als SCORM of Articulate 360 in je eigen LMS, en je blijft eigenaar"
+  demo_knop: "Probeer eerst één keuze"
+  beeld:
+    src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg
+    alt: "Beeld uit de MicroGame AI Wijzer: een medewerker controleert een bericht voordat hij het verstuurt"
+    caption: "Uit de demo AI Wijzer: voordat je een prompt verstuurt, controleer je zelf wat erin staat."
+
+vertrouwen:
+  regel: "We maakten MicroGames en e-learnings voor onder meer"
+
+# Zonder rolkeuze: één probleemblok.
+probleem:
+  titel: "Afgevinkt is nog niet geleerd"
+  beeld: { src: /assets/images/verhalen/maria-strip-service.jpg, alt: "Stripbeeld uit Het verhaal van Maria: een servicedeskmedewerker tussen de verzoeken" }
+  alineas:
+    - "Verplichte scholing staat in het LMS, maar de afronding blijft laag en de klachten gaan over saaie modules. Wie hem wel afmaakt, doet daarna vaak hetzelfde als daarvoor."
+    - "Met AI is content snel gemaakt. Daardoor ligt het knelpunt nu bij de kwaliteit: is dit iets wat medewerkers echt oefenen? Wij zetten AI in als versneller, maar het ontwerp doen we zelf. We bouwen je bestaande module om of maken een nieuwe, in Articulate 360 of als SCORM voor elk LMS."
+  vraag:
+    id: ld-knelpunt
+    vraag: "Waar loop je nu het meest tegenaan?"
+    veld: "Knelpunt"
+    antwoorden:
+      - waarde: afronding
+        label: "Medewerkers maken de module niet af"
+        sub: "Lage completion in het LMS"
+        kop: "Begin bij een verhaal en een keuze"
+        reactie: "Een module die begint met een situatie uit hun werk, vraagt meteen om een beslissing. Wie kiest, wil weten wat er gebeurt. In de demo hieronder voel je hoe dat werkt."
+        stap: { label: "Probeer één keuze", href: "#probeer" }
+        formulier: "Vertel om welke module het gaat en hoeveel medewerkers hem moeten volgen."
+      - waarde: saai
+        label: "De modules zijn saai"
+        sub: "Er komen klachten over"
+        kop: "Je hoeft niet opnieuw te beginnen"
+        reactie: "We kunnen je bestaande module ombouwen: de inhoud blijft, de vorm wordt een verhaal met dilemma's of een MicroGame. Ook binnen een bestaande Articulate-module."
+        stap: { label: "Lees hoe ombouwen werkt", href: "#faq-ombouwen" }
+        formulier: "Vertel welke module het is en in welk programma hij gemaakt is."
+      - waarde: effect
+        label: "Ik zie geen gedragsverandering"
+        sub: "En ik moet het effect laten zien"
+        kop: "Je ziet per situatie hoe er gekozen wordt"
+        reactie: "In een MicroGame maakt elke medewerker keuzes. In Prepo zie je per situatie hoe je groep koos. Dan weet je welk onderwerp nog niet landt, en heb je iets om aan je MT te laten zien."
+        stap: { label: "Lees wat je kunt meten", href: "#faq-meten" }
+        formulier: "Vertel wat je MT wil zien, en waarover."
+      - waarde: capaciteit
+        label: "We hebben geen tijd om het zelf te maken"
+        sub: "Te weinig ontwikkelcapaciteit"
+        kop: "Wij ontwerpen en bouwen, jij houdt de regie"
+        reactie: "Na een GameStorm van een dagdeel maken wij de structuur, het ontwerp en de module. Jij ziet alles in Prepo Studio en keurt elke versie goed."
+        stap: { label: "Lees hoe het werkt", href: "#hoe-het-werkt" }
+        formulier: "Vertel hoeveel modules er nu op de plank liggen."
+
+# Met rolkeuze (variant /rollen/).
+kies:
+  titel: "Wat is jouw rol?"
+  lead: "Beslis je over het leeraanbod, of zorg je dat de modules in het LMS staan? Kies, en je gaat naar het deel dat voor jou het belangrijkst is. Je kunt ook gewoon verder lezen."
+rollen:
+  - pad: manager
+    sectie: voor-manager
+    label: "Ik beslis over het leeraanbod"
+    sub: "L&D-manager of hoofd opleidingen"
+    reactie: "Jij beslist over het leeraanbod. Hieronder: wat je ervoor terugkrijgt, en wat je MT te zien krijgt."
+    kaart: { src: /assets/images/verhalen/maria-strip-macbooks.jpg, alt: "" }
+    beeld: { src: /assets/images/prepo/statistieken.jpg, alt: "Het overzicht in Prepo: per situatie hoe een groep koos" }
+    titel: "Minder content, meer effect"
+    alineas:
+      - "Een catalogus vol modules die worden afgevinkt, kost leertijd en levert weinig op. Wij bouwen minder, maar wel modules waarin medewerkers oefenen met keuzes uit hun werk."
+      - "In Prepo zie je per situatie hoe je groep kiest. Zo zie je welk onderwerp nog niet landt, en heb je iets concreets voor je MT."
+    vraag:
+      id: ld-manager-aanleiding
+      vraag: "Wat is de aanleiding om nu te kijken?"
+      veld: "Aanleiding"
+      antwoorden:
+        - waarde: verplicht
+          label: "Verplichte scholing die niemand leuk vindt"
+          sub: "Compliance, veiligheid, privacy"
+          kop: "Daar levert ombouwen het meest op"
+          reactie: "De inhoud ligt vast, alleen de vorm moet anders. Dat maakt een verplichte module een goede eerste kandidaat."
+          stap: { label: "Lees hoe ombouwen werkt", href: "#faq-ombouwen" }
+          formulier: "Vertel welke verplichte module het is."
+        - waarde: roi
+          label: "Ik moet het effect laten zien"
+          sub: "Aan MT of directie"
+          kop: "Je ziet per situatie hoe er gekozen wordt"
+          reactie: "In Prepo zie je per situatie hoe je groep koos. Dat laat zien waar gedrag nog niet verandert."
+          stap: { label: "Lees wat je kunt meten", href: "#faq-meten" }
+          formulier: "Vertel wat je MT wil zien."
+        - waarde: ai
+          label: "We willen AI verantwoord inzetten"
+          sub: "Voor sneller ontwikkelen of als onderwerp"
+          kop: "Begin met de demo AI Wijzer"
+          reactie: "Hieronder speel je een keuze over AI-gebruik op het werk. Zo ziet een module van ons eruit."
+          stap: { label: "Probeer één keuze", href: "#probeer" }
+          formulier: "Vertel waar AI bij jullie nu speelt."
+  - pad: beheer
+    sectie: voor-beheer
+    label: "Ik zorg dat het in het LMS staat"
+    sub: "L&D-adviseur of opleidingscoördinator"
+    reactie: "Jij zorgt dat de modules in het LMS staan. Hieronder: hoe het technisch werkt en wat je zelf kunt aanpassen."
+    kaart: { src: /assets/images/prepo/overzicht-tegel-k2.jpg, alt: "" }
+    beeld: { src: /assets/images/prepo/editor.jpg, alt: "De editor in Prepo, waarin je teksten van een module zelf aanpast" }
+    titel: "Het werkt in je eigen LMS"
+    alineas:
+      - "Je krijgt een SCORM-bestand of een Articulate 360-module. De afronding per medewerker komt binnen in je eigen LMS, net als bij je andere modules."
+      - "De module is van jou. Verandert er iets in de regels of het beleid, dan pas je de teksten zelf aan. Na oplevering krijg je drie maanden support."
+    vraag:
+      id: ld-beheer-lms
+      vraag: "Waarin maken jullie nu e-learnings?"
+      veld: "Auteursomgeving"
+      antwoorden:
+        - waarde: articulate
+          label: "Articulate 360"
+          sub: "Rise of Storyline"
+          kop: "Dan bouwen we erin mee"
+          reactie: "We kunnen in Articulate 360 werken, ook binnen een bestaande module. Je kunt hem daarna zelf verder aanpassen."
+          stap: { label: "Lees hoe ombouwen werkt", href: "#faq-ombouwen" }
+          formulier: "Vertel om welke module het gaat."
+        - waarde: lms
+          label: "In de editor van ons LMS"
+          sub: "Of een ander programma"
+          kop: "Je krijgt een SCORM-bestand"
+          reactie: "Dat laad je in je LMS zoals elke andere module. De afronding komt daar binnen."
+          stap: { label: "Lees of het in je LMS past", href: "#faq-lms" }
+          formulier: "Vertel welk LMS jullie gebruiken."
+        - waarde: extern
+          label: "Een leverancier maakt ze"
+          sub: "Of we kopen een catalogus"
+          kop: "Dan kan dit ernaast"
+          reactie: "Een catalogus legt uit. Een MicroGame laat oefenen met jullie eigen situaties. Ze werken naast elkaar in hetzelfde LMS."
+          stap: { label: "Lees hoe dat samengaat", href: "#faq-zelf-maken" }
+          formulier: "Vertel welke catalogus of leverancier jullie nu gebruiken."
+
+probeer:
+  type: dilemma
+  titel: "Probeer eerst één keuze"
+  lead: "Zo ziet een keuze eruit in een MicroGame. Daaronder speel je de hele demo AI Wijzer, zonder account."
+  dilemma:
+    id: dilemma-ai-gesprek
+    veld: "Dilemma"
+    situatie: "Je bent teamleider. Morgen heb je een lastig gesprek met een medewerker, en je wilt de AI-assistent om advies vragen. Een naam typ je niet. Wel dit: de enige planner op de vestiging Zwolle, sinds maart terug na ziekte."
+    vraag: "Wat doe je?"
+    antwoorden:
+      - waarde: versturen
+        label: "Ik verstuur het, er staat geen naam in"
+        kop: "Geen naam, wel één persoon"
+        gevolg: "De assistent geeft je een bruikbaar gespreksplan. De beschrijving van je medewerker, met zijn ziekte erbij, staat nu bij een AI-dienst."
+        reactie: "Functie, vestiging en omstandigheden wijzen samen precies één persoon aan. In de demo oefen je dit in missie&nbsp;2."
+      - waarde: algemeen
+        label: "Ik haal vestiging en ziekte eruit en vraag algemeen advies"
+        kop: "Minder gedeeld, toch een antwoord"
+        gevolg: "Je vraagt hoe je een gesprek voert met iemand die terug is na een lange afwezigheid. Het advies is even bruikbaar."
+        reactie: "Voor gespreksadvies heeft de assistent die details meestal niet nodig."
+      - waarde: interne-tool
+        label: "Ik gebruik de AI-tool die we intern mogen gebruiken"
+        kop: "De goede tool. Dan de tweede vraag"
+        gevolg: "Je opent de assistent die jullie mogen gebruiken en typt hetzelfde bericht."
+        reactie: "Mag informatie over iemands gezondheid in die tool? In een versie voor jullie staat hier wat jullie eigen afspraken zeggen."
+      - waarde: navragen
+        label: "Ik vraag het eerst na bij HR of privacy"
+        kop: "Het kost tijd, en soms is het de afspraak"
+        gevolg: "HR antwoordt aan het eind van de middag. Je gesprek is morgenochtend."
+        reactie: "Een medewerker moet weten wanneer navragen nodig is, en bij wie. Ook dat kun je oefenen."
+    groep:
+      titel: "Wat jij daarna ziet"
+      tekst: "Zo kiest een voorbeeldgroep van elf medewerkers, en jij. In Prepo zie je dit per situatie voor je eigen medewerkers."
+      aantallen: { versturen: 5, algemeen: 3, interne-tool: 2, navragen: 1 }
+      advies: "De grootste groep verstuurt het bericht. Daar gaat je volgende uitleg over."
+      meta: "Voorbeeldgegevens: elf medewerkers en jij."
+  claim: "Dit dilemma is een voorbeeld en komt niet uit de demo. In een module voor jullie gaan de situaties over jullie eigen werk."
+  demo:
+    url: "https://learn.prepo.nl/demo-s/1knzJ0tBf7xENKTzVZQg7pCaKXx8qh3j/index.html"
+    label: "Speel de demo AI Wijzer"
+    terugkeer: true
+    noot: "Een kort stripverhaal met drie missies, zonder account. De demo opent in een nieuw tabblad; deze pagina blijft open."
+  terug:
+    titel: "Bedankt voor het spelen"
+    lead: "Zo voelt een module van ons. In een gratis kennismaking van een half uur kijken we welke module van jullie zich ervoor leent."
+
+aanpak:
+  titel: "Uitdagen, activeren, motiveren"
+  lead: "Wat een module van ons anders maakt dan een gewone e-learning."
+  pijlers:
+    - titel: "Uitdagen"
+      tekst: "We zeggen niet ‘ik ga je iets leren’, maar ‘los dit op’. Elke opdracht ligt net boven je niveau. Hints en tips krijg je pas als je ze nodig hebt."
+      voorbeeld: "Een zorgmedewerker krijgt geen uitleg over valpreventie, maar een cliënt die ’s nachts uit bed wil. Wat doe je?"
+    - titel: "Activeren"
+      tekst: "Deelnemers gaan zelf aan de slag en maken keuzes. Op elke keuze volgt persoonlijke feedback. Zo leer je door te begrijpen én door te herhalen."
+      voorbeeld: "In AI Wijzer kies je zelf wat je in een prompt zet, en zie je meteen wat er met die gegevens gebeurt."
+    - titel: "Motiveren"
+      tekst: "Een verhaal laat zien waarom de kennis ertoe doet. Je bepaalt zelf je route en tempo, en je ziet je voortgang."
+      voorbeeld: "In Het verhaal van Maria volg je een servicedeskmedewerker die niet meer aan haar eigen werk toekomt. Je wilt weten hoe het afloopt."
+
+stappen:
+  titel: "Hoe het werkt"
+  lead: "Twee weken na de intake staat de structuur. Daarna duurt het ongeveer een week per twee modules: een training van vijf modules is er in zo’n vijf weken. Dat hangt ook af van jouw planning."
+  items:
+    - titel: "GameStorm"
+      tekst: "In één dagdeel brengen we je leervraag, de doelgroep en de gewenste impact in kaart. Je levert het lesmateriaal aan."
+      beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "" }
+    - titel: "Ontwerp en bouw"
+      tekst: "We zetten leerdoelen, modules en verhaallijnen op een rij en bouwen korte prototypes. In Prepo Studio zie je alles en keur je elke versie goed."
+      beeld: { src: /assets/images/prepo/editor.jpg, alt: "" }
+    - titel: "In je eigen LMS"
+      tekst: "Na een testronde zetten we de modules in jouw omgeving. Je bent eigenaar, past teksten zelf aan en krijgt drie maanden support."
+      beeld: { src: /assets/images/prepo/overzicht.jpg, alt: "" }
+
+bewijs:
+  titel: "Wat we eerder maakten"
+  beeld: { src: /assets/images/verhalen/maria-strip-macbooks.jpg, alt: "Stripbeeld uit Het verhaal van Maria" }
+  alineas:
+    - "Voor <strong>onITnow</strong> maakten we Het verhaal van Maria: een MicroGame Story die nieuwe en bestaande medewerkers stap voor stap de principes van USM laat oefenen. Een stripverhaal over een herkenbare dag op de servicedesk, met vijf MicroGames, in ongeveer 120 minuten en in eigen tempo."
+    - "Met NNVO ontwikkelen we MicroGames over <strong>IT-veiligheid</strong>. Met Climatools, 21CC Education en Studium maakten we <strong>Basis Koeltechniek</strong>, negen MicroGames voor installatiemonteurs."
+  link: { href: /verhalen/onitnow-verhaal-maria/, label: "Lees meer over Het verhaal van Maria" }
+
+vragen:
+  label: "Vragen over interactieve e-learning"
+  items:
+    - { id: ombouwen, vraag: "Kunnen jullie een bestaande module ombouwen?", antwoord: "Ja. De inhoud blijft, de vorm wordt een verhaal met dilemma's of een MicroGame. Dat kan ook binnen een bestaande Articulate 360-module. In de GameStorm kijken we welke onderdelen zich daarvoor lenen." }
+    - { id: lms, vraag: "Past het in ons LMS?", antwoord: "Ja. Je krijgt een SCORM-bestand of een Articulate 360-module, en de afronding per medewerker komt in je eigen LMS binnen. Zonder LMS kan het via een link in Prepo, onze beheeromgeving." }
+    - { id: meten, vraag: "Hoe laat ik het effect zien aan mijn MT?", antwoord: "In Prepo zie je per situatie hoe je groep koos, en wie de module heeft afgerond. Daarmee zie je welke onderwerpen nog niet landen. Een gegarandeerd rendement beloven we niet; wel dat je kunt zien waar het gedrag nog niet verandert." }
+    - { id: zelf-maken, vraag: "Kunnen we dit niet zelf maken met AI?", antwoord: "Een quiz of een tekst wel. Wij gebruiken AI ook, als versneller. Wat wij toevoegen is het ontwerp: de situaties, de keuzes en de feedback, getest met je medewerkers." }
+    - { id: eigenaar, vraag: "Van wie is de module?", antwoord: "Van jou. Je kunt hem in je eigen leeromgeving gebruiken en zelf aanpassen. Wil je het beheer niet zelf doen, dan kunnen wij dat overnemen." }
+    - { id: begin, vraag: "Waar begin je mee?", antwoord: "Met een gratis kennismaking van een half uur. Daarna met een GameStorm van € 500, of meteen met één module voor één groep." }
+
+kennismaking:
+  knop: "Plan een gratis kennismaking"
+  titel: "Plan een gratis kennismaking van een half uur"
+  lead: "Online, via Teams. Neem één module mee die beter moet. We kijken er samen naar, en je gaat niet met lege handen weg:"
+  opbrengst:
+    - "welke onderdelen zich lenen voor een verhaal, dilemma of MicroGame;"
+    - "een eerste inschatting van de kosten en de doorlooptijd;"
+    - "een frisse blik op je module, ook als we niet verder gaan."
+
+formulier:
+  titel: "Of stuur ons een bericht"
+  lead: "Vertel welke module beter moet en waar je tegenaan loopt."
+  noot: "Je krijgt binnen één werkdag een persoonlijk antwoord. Liever zelf bellen? 015 202 404 7"
