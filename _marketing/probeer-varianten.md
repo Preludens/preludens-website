@@ -2,7 +2,7 @@
 
 Voor: Jan-Willem
 Datum: 10 december 2026
-Status: om te vergelijken. Niets is gekozen; de hoofdpagina `/oplossingen/ld-managers/` heeft nog het dilemma met vier knoppen.
+Status: variant 3 is gekozen en staat op de hoofdpagina `/oplossingen/ld-managers/` en op `/rollen/`. Varianten 1 en 2 staan er nog om te vergelijken.
 
 Aanleiding: het dilemma in "Probeer eerst één keuze" doet geen recht aan het soort interacties dat we maken. Hieronder drie opdrachten waarin de bezoeker zelf iets doet en de feedback afhangt van wat hij doet. Alle drie gaan over veilig AI-gebruik op het werk, zodat ze aansluiten op de demo AI Wijzer die eronder staat. Een opdracht duurt een halve tot anderhalve minuut.
 
@@ -10,7 +10,7 @@ Aanleiding: het dilemma in "Probeer eerst één keuze" doet geen recht aan het s
 |---|---|---|---|
 | 1 | `/oplossingen/ld-managers/probeer-1/` | `sleep-prompt` | Sleep notities wel of niet naar een prompt |
 | 2 | `/oplossingen/ld-managers/probeer-2/` | `sorteer` | Sleep vijf vragen van collega's naar het goede vak |
-| 3 | `/oplossingen/ld-managers/probeer-3/` | `scene` | Tik in een klaarstaande prompt weg wat er niet in hoort |
+| 3 | `/oplossingen/ld-managers/probeer-3/` | `scene` | Tik in een klaarstaande prompt weg wat er niet in hoort, als strip |
 
 De drie pagina's zijn verder gelijk aan de hoofdpagina en staan op noindex. De demo-knop en het blok "Bedankt voor het spelen" werken op alle drie.
 
@@ -36,18 +36,28 @@ De drie pagina's zijn verder gelijk aan de hoofdpagina en staan op noindex. De d
 
 ## 3. Lees mee voor je verstuurt
 
-**Wat de bezoeker doet.** Je werkt op de klantenservice, het is 16.40 uur en er moet een antwoord op een klacht weg. De prompt staat klaar. Acht stukken tekst kun je wegtikken; vijf horen er niet in (naam, bedrijf, klantnummer, de korting uit het margeoverzicht, een betalingsachterstand) en drie heeft de assistent nodig. Aan de buitenkant zie je het verschil niet.
+Gekozen voor de hoofdpagina (`/oplossingen/ld-managers/` en `/rollen/`). Op 10 december herschreven na de opmerkingen van Jan-Willem: stripsfeer, drie zichtbare stappen, feedback pas na het versturen, een kleiner kader voor de L&D'er, en een HR-situatie in plaats van de klantenservice.
 
-**Feedback.** Een weggehaald stuk wordt doorgestreept en zo nodig vervangen door een neutrale omschrijving ("een klant", "een passende tegemoetkoming"), met een reactie per stuk. Haal je de naam weg maar laat je het bedrijf staan, dan wijst de feedback daarop. Haal je iets weg wat nodig was, dan hoor je dat ook. Wie vastloopt, krijgt een hintknop: eerst de controlevraag, dan hoeveel er nog staat, dan welk stuk. Na het versturen zie je wat er meeging.
+**Wat de bezoeker doet.** Je bent teamleider. Morgen heb je een gesprek met Mirjam, die zich vaak ziek meldt, en je vraagt de AI-assistent om hulp. De prompt staat klaar in een tekstballon. Drie stappen: lees de prompt, haal weg wat eruit moet, verstuur. Tien stukken kun je wegtikken. Vijf horen er niet in (naam, personeelsnummer, de migraine, haar beoordeling, de klacht van collega Ruben), drie heeft de assistent nodig (je vraag, de ziekmeldingen, de toon) en twee zijn alleen samen een probleem: "onze enige roostermaker" en "op de vestiging Amersfoort". Aan de buitenkant zie je het verschil niet.
 
-**Waarom het bij ons past.** Dit is de eindcontrole uit missie 3 van AI Wijzer in het klein, met een verhaal en tijdsdruk in de tekst. Het is de variant die het meest op een scène lijkt. Er wordt getikt, niet gesleept; op een telefoon is dat de prettigste van de drie.
+**Vorm.** Een strip: een beeldpaneel uit de demo AI Wijzer met vertelkaders, de prompt als tekstballon, en na het versturen een tweede rij panelen. Geen navy speelvlak, geen labels of pillen.
 
-**Wat je meet.** `demo_start` bij de eerste tik. `demo_complete` met `demo_result` (`meegestuurd`, `kaal` of `goed`), `demo_items` (welke risico's bleven staan), `demo_value` (hoeveel), `demo_hints` en `demo_attempt`.
+**Feedback.** Tijdens het wegtikken is er geen oordeel. Een weggehaald stuk wordt doorgestreept en zo nodig vervangen ("een medewerker", "Het team vangt haar diensten op"); er loopt alleen een teller mee. Wie 25 seconden niets doet, krijgt één keer een controlevraag, die niets zegt over goed of fout. Na het versturen volgt de uitkomst in een eigen paneel:
+
+- een vertelkader met wat er gebeurde: `goed`, `kaal` (niets herkenbaars meer, maar ook weg wat nodig was), `herkenbaar` (geen naam of nummer, wel functie en vestiging samen) of `meegestuurd`;
+- wat de assistent antwoordt. Dat hangt af van wat hij kreeg: een bruikbare opbouw, een wedervraag (vraag of situatie weg), of een zakelijke opbouw (toon weg);
+- per stuk één regel uitleg bij wat je ermee deed, met bovenaan wat anders had gekund. Functie en vestiging krijgen samen één regel, in vier versies.
+
+Daarna "Probeer opnieuw"; dat zet alles terug.
+
+**Kader voor de L&D'er.** Onder de uitkomst, buiten de strip: "Wat jij als L&D'er in Prepo ziet", met drie regels van een verzonnen groep van twaalf en één advies. Dat het een voorbeeld is, staat in de eerste zin. De bezoeker telt er niet meer in mee.
+
+**Wat je meet.** `demo_start` bij de eerste tik. `demo_complete` met `demo_result` (`goed`, `kaal`, `herkenbaar` of `meegestuurd`), `demo_items` (wat ten onrechte bleef staan, bijvoorbeeld `gezondheid,functie+vestiging`), `demo_value` (hoeveel), `demo_hints` (0 of 1: is de controlevraag getoond) en `demo_attempt`.
 
 ## Voor alle drie
 
-- **Groepsbeeld.** Na afloop staat er "Wat jij daarna ziet": hoe een voorbeeldgroep van elf medewerkers het deed, met de bezoeker erbij, één advies voor de L&D'er en een zin over Prepo. De aantallen zijn verzonnen en staan als voorbeeldgegevens op het scherm.
-- **Bediening.** Muis, vinger en toetsenbord. Slepen heeft altijd een alternatief: tikken op een notitie (1), tikken op een vak of de toetsen 1, 2 en 3 (2), Tab en Enter (3). Feedback staat in een live-regio en nooit alleen in kleur. Bij "minder beweging" vervallen de overgangen.
+- **Groepsbeeld (variant 1 en 2).** Na afloop staat er "Wat jij daarna ziet": hoe een voorbeeldgroep van elf medewerkers het deed, met de bezoeker erbij, één advies voor de L&D'er en een zin over Prepo. De aantallen zijn verzonnen en staan als voorbeeldgegevens op het scherm. Variant 3 heeft een eigen, kleiner kader (zie daar).
+- **Bediening.** Muis, vinger en toetsenbord. Slepen heeft altijd een alternatief: tikken op een notitie (1), tikken op een vak of de toetsen 1, 2 en 3 (2), Tab en Enter (3). Feedback staat in een live-regio en nooit alleen in kleur. In variant 3 staat de toetsenbordinstructie alleen voor schermlezers in de pagina. Bij "minder beweging" vervallen de overgangen.
 - **Meting.** `casus` gaat mee op elk event. `landing_variant` is `e-sleep-prompt`, `e-sorteer` of `e-scene`, zodat de drie pagina's in GA4 uit elkaar te houden zijn. `demo_type` is gelijk aan het type.
 - **Claims.** Elke variant zegt onder het spel dat de opdracht een voorbeeld is en niet uit de demo komt. Er staat geen belofte over compliance in; de afspraken in variant 2 zijn van een verzonnen bedrijf.
 
@@ -55,14 +65,16 @@ De drie pagina's zijn verder gelijk aan de hoofdpagina en staan op noindex. De d
 
 - Kopij: `probeer_varianten` in `_data/casussen/ld-managers.yml`
 - Sjabloon: `_includes/varianten/pagina-e.html` met de parameter `probeer="<sleutel>"`
-- Includes: `_includes/varianten/probeer-sleep-prompt.html`, `probeer-sorteer.html`, `probeer-scene.html` en `probeer-groep.html` (uitkomst en groepsbeeld)
+- Includes: `_includes/varianten/probeer-sleep-prompt.html`, `probeer-sorteer.html`, `probeer-scene.html` en `probeer-groep.html` (uitkomst en groepsbeeld van variant 1 en 2; variant 3 heeft die in de eigen include)
 - Gedrag: `assets/js/probeer-kern.js` (slepen, groepsbeeld, meting) en `assets/js/probeer-<type>.js`; alleen geladen op een pagina met zo'n opdracht
 - Stijl: `_sass/components/_probeer.scss`
 
-Een variant kiezen voor de hoofdpagina: kopieer het blok van die variant uit `probeer_varianten` over `type`, `titel`, `lead`, `claim` en `spel` van `probeer` heen. `demo` en `terug` blijven staan. De knop in de hero heet nu "Probeer eerst één keuze"; bij een sleepopdracht past "Probeer eerst één opdracht" beter.
+Een variant kiezen voor de hoofdpagina: kopieer het blok van die variant uit `probeer_varianten` over `type`, `titel`, `lead`, `claim` en `spel` van `probeer` heen. `demo` en `terug` blijven staan. De pagina's geven de variant nu mee met `probeer="scene"`; de knop in de hero heet "Probeer eerst één opdracht".
 
 ## Nog open
 
 - Mag Sanne "ziek" zijn in variant 1, of liever een ander voorbeeld van een gevoelig gegeven?
 - De verwijzingen "missie 2" en "missie 3" in de uitkomsten van variant 1 en 3 kloppen met de demopagina; controleren als de demo verandert.
+- Variant 3: mag Mirjam migraine hebben, en klopt de uitleg per stuk met hoe jullie het in AI Wijzer zeggen? De teksten zijn een eerste versie om samen door te lopen.
+- Variant 3 gebruikt beelden uit AI Wijzer, waarop een man achter de laptop zit. Een eigen beeld van een teamleider past beter als de strip blijft.
 - Als een variant wint: het groepsbeeld vullen met echte, geanonimiseerde aantallen zodra die er zijn, of het als voorbeeld laten staan.

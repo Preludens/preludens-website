@@ -682,83 +682,420 @@
   line-height: 1.6;
 }
 
-/* ---------- 3. lees mee voor je verstuurt ---------- */
+/* ---------- 3. lees mee voor je verstuurt ----------
+   Een strip in plaats van een speelvlak: panelen met een inktlijn en de
+   Preludens-snede, gele vertelkaders, de prompt als tekstballon. Het navy
+   vlak van .pb vervalt hier; de pagina zelf is het papier. */
 
-.pb-scene {
-  margin-top: var(--space-md);
-  background: var(--pb-wit);
-  @include pb-snede(14px);
+@mixin pb-paneel($c, $vulling) {
+  position: relative;
+  background: var(--color-deep-navy);
+  @include pb-snede($c);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: $vulling;
+    @include pb-snede($c - 1px);
+  }
+
+  > * {
+    position: relative;
+  }
 }
 
-.panel .pb p.pb-scene__balk {
-  display: flex;
-  justify-content: space-between;
+.pb--scene {
+  padding: 0;
+  background: none;
+  color: var(--color-ink);
+  clip-path: none;
+  scroll-margin-top: 5rem;
+}
+
+.panel .pb--scene p {
+  color: var(--color-ink);
+}
+
+.pb-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-sm);
-  padding: 0.5rem var(--space-md) 0.5rem calc(var(--space-md) + 4px);
-  background: var(--color-mist-blue);
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-.pb-scene__tijd {
-  flex: none;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-ink-soft);
-}
-
-.panel .pb p.pb-scene__prompt {
-  padding: var(--space-sm) var(--space-md) var(--space-md);
-  font-size: 1.0625rem;
-  line-height: 2;
-  color: var(--color-ink);
-}
-
-.pb.is-ready .pb-frag {
-  padding: 0.15em 0.2em;
-  background: var(--color-mist-blue);
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-ink-soft) 55%, transparent);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  cursor: pointer;
-  transition: background-color var(--transition);
-
-  &:hover { background: var(--color-pale-gold); }
-
-  &:focus-visible {
-    outline: 3px solid var(--color-deep-navy);
-    outline-offset: 1px;
-    background: var(--color-pale-gold);
-  }
-
-  &.is-weg {
-    padding-inline: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  &.is-weg .pb-frag__oud {
-    text-decoration: line-through;
-    text-decoration-thickness: 2px;
-    color: color-mix(in srgb, var(--color-ink-soft) 80%, transparent);
-  }
-
-  &.is-hint {
-    outline: 2px dashed var(--color-deep-gold);
-    outline-offset: 2px;
-  }
-}
-
-.pb-frag__nieuw {
-  font-weight: 600;
+  align-items: stretch;
 
   &[hidden] { display: none; }
 }
 
-.pb.is-klaar .pb-frag {
+.pb-strip--uitkomst {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  margin-top: var(--space-sm);
+  scroll-margin-top: 5rem;
+  animation: pb-in 200ms ease-out;
+}
+
+.pb-paneel {
+  margin: 0;
+  @include pb-paneel(20px, var(--color-mist-blue));
+}
+
+.pb-paneel--beeld {
+  min-height: 20rem;
+
+  img {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    object-fit: cover;
+    @include pb-snede(19px);
+
+    &[hidden] { display: none; }
+  }
+
+  figcaption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-sm);
+  }
+}
+
+/* Vertelkader: het gele kader uit een strip. */
+.panel .pb--scene p.pb-kader {
+  max-width: 24rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-deep-navy);
+  background: var(--color-pale-gold);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-deep-navy);
+
+  &:focus { outline: none; }
+  &:focus-visible { @include focus-ring(2px); }
+}
+
+.panel .pb--scene p.pb-kader--boven {
+  align-self: flex-start;
+  margin-left: var(--space-xs);
+  font-weight: 700;
+}
+
+.panel .pb--scene p.pb-kader--onder {
+  align-self: flex-end;
+  max-width: 17rem;
+}
+
+.pb-paneel--spel,
+.pb-paneel--afloop,
+.pb-paneel--stukken {
+  padding: var(--space-md);
+}
+
+/* De drie stappen */
+.pb-stappen {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.panel .pb--scene p.pb-stap__kop {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pb-stap__nr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-deep-navy);
+  color: var(--color-cloud-white);
+  font-size: 1.0625rem;
+  @include pb-snede(7px);
+}
+
+.panel .pb--scene p.pb-stap__tekst {
+  margin-top: 0.375rem;
+  padding-left: 2.75rem;
+  max-width: 44ch;
+  line-height: 1.5;
+}
+
+.pb-stap--verstuur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-sm);
+
+  .pb-stap__tekst[hidden] { display: none; }
+}
+
+.panel .pb--scene .pb-stap--verstuur p.pb-stap__tekst {
+  flex: 1 1 100%;
+  margin-top: 0;
+}
+
+.pb--scene:not(.is-ready) .pb-stap--js {
+  display: none;
+}
+
+/* Tekstballon met een staart naar het beeldpaneel */
+.pb-ballon {
+  position: relative;
+  margin-top: 0.75rem;
+  padding: var(--space-sm) 1.125rem;
+  border: 2px solid var(--color-deep-navy);
+  border-radius: 1.5rem;
+  background: var(--color-cloud-white);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    border-style: solid;
+    border-color: transparent;
+  }
+
+  &::before {
+    left: -1.125rem;
+    border-width: 0 1.125rem 0.875rem 0;
+    border-right-color: var(--color-deep-navy);
+  }
+
+  &::after {
+    top: calc(1.5rem + 2px);
+    left: -0.6875rem;
+    border-width: 0 0.875rem 0.625rem 0;
+    border-right-color: var(--color-cloud-white);
+  }
+}
+
+.panel .pb--scene p.pb-ballon__tekst {
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+
+/* De assistent praat in een hoekige ballon, zoals een apparaat in een strip. */
+.pb-ballon--assistent {
+  margin-top: var(--space-sm);
+  border-radius: 0.25rem;
+
+  &::before {
+    left: auto;
+    right: -1.125rem;
+    border-width: 0 0 0.875rem 1.125rem;
+    border-color: transparent transparent transparent var(--color-deep-navy);
+  }
+
+  &::after {
+    left: auto;
+    right: -0.6875rem;
+    border-width: 0 0 0.625rem 0.875rem;
+    border-color: transparent transparent transparent var(--color-cloud-white);
+  }
+}
+
+.panel .pb--scene p.pb-ballon__wie {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.panel .pb--scene .pb-ballon--assistent p.pb-ballon__tekst {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.panel .pb--scene p.pb-afloop__na {
+  margin-top: var(--space-sm);
+
+  &[hidden] { display: none; }
+}
+
+/* Stukken van de prompt: een streep markeerstift. Weggehaald is
+   doorgestreept, met de vervanging er vet achter. */
+.pb--scene.is-ready .pb-frag {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  .pb-frag__oud {
+    padding: 0.2em 0.1em;
+    background: color-mix(in srgb, var(--color-soft-gold) 42%, var(--color-cloud-white));
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color var(--transition);
+  }
+
+  &:hover .pb-frag__oud { background: var(--color-soft-gold); }
+
+  &:focus { outline: none; }
+
+  &:focus-visible .pb-frag__oud {
+    outline: 3px solid var(--color-deep-navy);
+    outline-offset: 1px;
+    background: var(--color-soft-gold);
+  }
+
+  &.is-weg .pb-frag__oud {
+    background: transparent;
+    box-shadow: none;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-deep-navy);
+    color: var(--color-ink-soft);
+  }
+}
+
+.pb-frag__nieuw {
+  font-weight: 700;
+
+  &[hidden] { display: none; }
+}
+
+.pb--scene.is-klaar .pb-frag {
   cursor: default;
+
+  &:hover .pb-frag__oud { background: color-mix(in srgb, var(--color-soft-gold) 42%, var(--color-cloud-white)); }
+  &.is-weg:hover .pb-frag__oud { background: transparent; }
+}
+
+/* De controlevraag na lang wachten: een gedachte, geen oordeel. */
+.panel .pb--scene p.pb-denk {
+  margin: var(--space-xs) 0 0 2.75rem;
+  padding: 0.5rem 0.875rem;
+  max-width: 40ch;
+  border: 2px dashed var(--color-ink-soft);
+  border-radius: 1.25rem;
+  background: var(--color-cloud-white);
+  line-height: 1.45;
+
+  &[hidden] { display: none; }
+}
+
+/* Uitkomst */
+.pb-paneel--klein {
+  min-height: 14rem;
+}
+
+.pb-paneel--stukken {
+  grid-column: 1 / -1;
+
+  &::before { background: var(--color-cloud-white); }
+
+  .pb__knop { margin-top: var(--space-md); }
+}
+
+.panel .pb--scene h3.pb-stukken__kop {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+.pb-stukken {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 18rem;
+  column-gap: var(--space-lg);
+
+  & + .pb-stukken__kop { margin-top: var(--space-md); }
+
+  li {
+    break-inside: avoid;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--color-border);
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+}
+
+.panel .pb--scene .pb-stukken + h3.pb-stukken__kop {
+  margin-top: var(--space-md);
+}
+
+/* Het kader voor de L&D'er: buiten de strip, kleiner, zonder inktlijn. */
+.pb-ld {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--color-ink-soft);
+  background: var(--color-mist-blue);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  &[hidden] { display: none; }
+}
+
+.panel .pb--scene h3.pb-ld__titel {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+.panel .pb--scene .pb-ld p {
+  max-width: 70ch;
+}
+
+.pb-ld__rijen {
+  margin: 0.625rem 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+  max-width: 34rem;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8rem 4.5rem;
+    gap: var(--space-sm);
+    align-items: center;
+    color: var(--color-ink);
+  }
+}
+
+.pb-ld__balk {
+  display: block;
+  height: 0.5rem;
+  background: var(--color-cloud-white);
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--color-ink-soft);
+    transform: scaleX(var(--deel, 0));
+    transform-origin: left center;
+  }
+}
+
+.pb-ld__n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- telefoon ---------- */
@@ -811,13 +1148,96 @@
     font-size: 0.9375rem;
   }
 
-  .panel .pb p.pb-scene__prompt {
+  .pb.pb--scene {
+    padding: 0;
+    clip-path: none;
+  }
+
+  .pb-strip,
+  .pb-strip--uitkomst {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pb-paneel--beeld {
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+
+  .pb-paneel--klein {
+    aspect-ratio: 16 / 9;
+  }
+
+  .pb-strip--uitkomst .pb-paneel--beeld {
+    order: -1;
+  }
+
+  .pb-paneel--spel,
+  .pb-paneel--afloop,
+  .pb-paneel--stukken {
     padding: var(--space-sm);
+  }
+
+  /* Het beeld staat nu boven de ballon: de staart wijst omhoog. */
+  .pb-ballon:not(.pb-ballon--assistent) {
+    &::before {
+      top: -1.125rem;
+      left: 2rem;
+      border-width: 1.125rem 0.875rem 0 0;
+      border-color: transparent var(--color-deep-navy) transparent transparent;
+    }
+
+    &::after {
+      top: -0.6875rem;
+      left: calc(2rem + 2px);
+      border-width: 0.875rem 0.625rem 0 0;
+      border-color: transparent var(--color-cloud-white) transparent transparent;
+    }
+  }
+
+  .pb-ballon--assistent {
+    &::before {
+      top: -1.125rem;
+      right: 2rem;
+      border-width: 1.125rem 0 0 0.875rem;
+      border-color: transparent transparent transparent var(--color-deep-navy);
+    }
+
+    &::after {
+      top: -0.6875rem;
+      right: calc(2rem + 2px);
+      border-width: 0.875rem 0 0 0.625rem;
+      border-color: transparent transparent transparent var(--color-cloud-white);
+    }
+  }
+
+  .panel .pb--scene p.pb-ballon__tekst {
     font-size: 1rem;
   }
 
-  .panel .pb p.pb-scene__balk {
-    padding-inline: calc(var(--space-sm) + 4px) var(--space-sm);
+  .panel .pb--scene p.pb-stap__tekst,
+  .panel .pb--scene p.pb-denk {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .panel .pb--scene p.pb-denk {
+    padding-left: 0.875rem;
+  }
+
+  .pb-stap--verstuur .pb__knop {
+    flex: 1 1 100%;
+  }
+
+  .pb-ld {
+    padding: var(--space-sm);
+  }
+
+  .pb-ld__rijen li {
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+  }
+
+  .pb-ld__balk {
+    display: none;
   }
 
   .pb__acties .pb__knop {
@@ -827,6 +1247,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pb__uitkomst,
+  .pb-strip--uitkomst,
   .pb-vraag.is-terug {
     animation: none;
   }
@@ -834,7 +1255,7 @@
   .pb__knop,
   .pb-kaart,
   .pb-bak,
-  .pb-frag,
+  .pb-frag__oud,
   .pb-prompt__venster,
   .pb-meter__balk i,
   .pb-sorteer__afspraken li {

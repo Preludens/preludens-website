@@ -445,70 +445,166 @@ probeer_varianten:
         opnieuw: "Probeer opnieuw"
 
   # 3. Lees mee voor je verstuurt: tik in een prompt weg wat er niet in hoort.
+  # Opgezet als strip (panelen, vertelkaders, tekstballonnen), met beelden uit
+  # de demo AI Wijzer. Feedback komt pas na het versturen.
   scene:
     type: scene
-    titel: "Probeer eerst één opdracht"
-    lead: "Zo werkt een opdracht in een MicroGame: je doet zelf iets, en de feedback hangt af van wat je doet. Daaronder speel je de hele demo AI Wijzer, zonder account."
-    claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. In een module voor jullie gaan de situaties over jullie eigen werk."
+    titel: "Speel eerst één opdracht"
+    lead: "Je bent teamleider en morgen heb je een lastig gesprek. Dit is één opdracht zoals wij ze maken. De hele demo AI Wijzer staat eronder."
+    claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. Mirjam en Ruben zijn verzonnen. In een module voor jullie gaan de situaties over jullie eigen werk."
     spel:
-      id: scene-klacht
-      beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Een medewerker controleert op zijn laptop een bericht voordat hij het verstuurt" }
-      opdracht: "Je werkt op de klantenservice. Het is tien over half vijf, en vóór vijf uur moet er een antwoord op een klacht weg. Je prompt staat klaar. Lees hem nog één keer: tik weg wat er niet in hoort, en verstuur hem dan."
-      venster_titel: "Je prompt aan de AI-assistent"
-      tijd: "16.40 uur"
-      uitleg: "Tik op een stuk tekst om het weg te halen. Nog een tik zet het terug."
-      toetsen: "Met het toetsenbord: Tab naar een stuk tekst, Enter om het weg te halen."
-      verstuur: "Verstuur de prompt"
-      hint_knop: "Geef me een hint"
-      opnieuw: "Zet de klok terug"
+      id: scene-gesprek
+      beeld: { src: /assets/images/demo/bewust-met-ai-m1-beeld-1-inbox-bureau.jpg, alt: "Een teamleider zit op kantoor achter zijn laptop, met collega's om hem heen" }
+      verteller:
+        boven: "Donderdag, tien voor vijf."
+        onder: "Morgen heb je een gesprek met Mirjam. Ze meldt zich vaak ziek. Je vraagt de AI-assistent om hulp."
+      prompt_titel: "Je prompt aan de AI-assistent"
+      stappen:
+        lees: "Lees de prompt"
+        haal: "Haal weg wat eruit moet"
+        haal_uitleg: "Tik op een gemarkeerd stuk om het weg te halen. Nog een tik zet het terug."
+        verstuur: "Verstuur"
+        verstuur_knop: "Verstuur de prompt"
+        verstuurd: "Verstuurd. Hieronder zie je wat het opleverde."
+      toetsen: "Met het toetsenbord: Tab naar een stuk tekst, Enter of spatie om het weg te halen of terug te zetten."
+      status:
+        geen: "Je hebt nog niets weggehaald."
+        een: "1 stuk weggehaald."
+        meer: "{n} stukken weggehaald."
+      weg_label: "weggehaald"
+      # Verschijnt één keer als je 25 seconden niets doet. Zegt niets over
+      # wat goed of fout is.
+      hint: "Twijfel je over een stuk? Vraag je af of de assistent je ook kan helpen als het er niet staat."
+      noscript: "Met JavaScript aan tik je weg wat er niet in de prompt hoort. De kern: voor advies over een gesprek hoeft de assistent niet te weten wie de medewerker is, wat ze heeft, hoe ze beoordeeld is of welke collega over haar klaagde. Waar het gesprek over gaat en hoe je het wilt voeren, heeft hij wel nodig."
       # De prompt in volgorde. Een stuk zonder id is gewone tekst. soort:
-      # risico (hoort er niet in) of nodig (kan blijven). vervang: wat er in
-      # de plaats komt als je het weghaalt. naam: hoe het stuk in de uitkomst
-      # en het groepsbeeld heet.
+      # risico (hoort er niet in), nodig (moet blijven) of combi (functie en
+      # vestiging: elk apart kan, samen wijzen ze één persoon aan; de uitleg
+      # daarvan staat onder `combi`). vervang: wat ervoor in de plaats komt.
+      # voor: leesteken of spatie vóór het stuk, hoort er niet bij.
+      # naam: hoe het stuk in de uitkomst heet. staat / weg: de uitleg na het
+      # versturen, als het stuk bleef staan of werd weggehaald.
       prompt:
-        - { tekst: "Schrijf " }
-        - { id: opdracht, soort: nodig, naam: "de opdracht", tekst: "een vriendelijk antwoord op een klacht", reactie: "Dit kan blijven. Zonder opdracht weet de assistent niet wat hij moet schrijven." }
-        - { tekst: " van " }
-        - { id: naam, soort: risico, naam: "de naam van de klant", tekst: "Peter van Dalen", vervang: "een klant", reactie: "Goed. Voor dit antwoord hoeft de assistent niet te weten hoe de klant heet; de aanhef vul je zelf in." }
-        - { tekst: ", eigenaar van " }
-        - { id: bedrijf, soort: risico, naam: "het bedrijf van de klant", tekst: "Bakkerij Van Dalen in Meppel", vervang: "een bakkerij", reactie: "Goed gezien. Een bakkerij met die naam in Meppel is zo gevonden, ook zonder de naam van de eigenaar." }
+        - id: vraag
+          soort: nodig
+          naam: "Je vraag"
+          tekst: "Help me een gesprek voor te bereiden"
+          staat: "Zonder vraag weet de assistent niet wat je van hem wilt."
+          weg: "Nu weet de assistent niet wat je van hem wilt."
+        - { tekst: " met " }
+        - id: naam
+          soort: risico
+          naam: "Haar naam"
+          tekst: "Mirjam de Groot"
+          vervang: "een medewerker"
+          staat: "Met haar naam erbij gaat alles in deze prompt over één persoon. Voor het advies maakt het niet uit hoe ze heet."
+          weg: "Voor het advies maakt het niet uit hoe ze heet."
+        - id: nummer
+          soort: risico
+          naam: "Het personeelsnummer"
+          voor: ", "
+          tekst: "personeelsnummer 20417"
+          staat: "Een personeelsnummer wijst naar één persoon, net als een naam. De assistent heeft er niets aan."
+          weg: "Het wijst naar één persoon, en de assistent heeft er niets aan."
+        - { tekst: ". Het gaat om " }
+        - id: functie
+          soort: combi
+          tekst: "onze enige roostermaker"
+          vervang: "iemand uit mijn team"
+        - id: vestiging
+          soort: combi
+          voor: " "
+          tekst: "op de vestiging Amersfoort"
         - { tekst: ". " }
-        - { id: klacht, soort: nodig, naam: "de klacht", tekst: "Zijn bestelling kwam twee keer te laat.", reactie: "Dit kan blijven. Het zegt niet wie de klant is, en zonder de klacht krijg je een antwoord dat nergens over gaat." }
+        - id: situatie
+          soort: nodig
+          naam: "De ziekmeldingen"
+          tekst: "Ze meldt zich dit jaar vaak een paar dagen ziek."
+          staat: "Hier gaat het gesprek over. Nu er niet meer bij staat wie ze is, zegt het niets over één persoon."
+          staat_herkenbaar: "Hier gaat het gesprek over, dus dit heeft de assistent nodig. Het probleem zit in wat er nog bij staat over wie ze is."
+          weg: "Hier gaat het gesprek over. Zonder dit krijg je advies dat bij elk gesprek past."
         - { tekst: " " }
-        - { id: nummer, soort: risico, naam: "het klantnummer", tekst: "Zijn klantnummer is 40-2291.", reactie: "Goed. Het klantnummer helpt de assistent niet, en het wijst wel naar één klant." }
-        - { tekst: " Bied hem " }
-        - { id: korting, soort: risico, naam: "de korting uit het margeoverzicht", tekst: "maximaal 15% korting, de grens uit ons margeoverzicht,", vervang: "een passende tegemoetkoming", reactie: "Goed. Hoeveel jullie maximaal weggeven is informatie van het bedrijf. De assistent schrijft ook om ‘een passende tegemoetkoming’ heen; het bedrag vul je zelf in." }
-        - { tekst: " aan. " }
-        - { id: betaling, soort: risico, naam: "de betalingsachterstand", tekst: "Hij had vorige maand een betalingsachterstand, dus blijf zakelijk.", vervang: "Blijf zakelijk.", reactie: "Goed. Een betalingsachterstand zegt iets over de klant, en voor dit antwoord is het niet nodig." }
+        - id: gezondheid
+          soort: risico
+          naam: "De migraine"
+          tekst: "Ik weet dat ze migraine heeft."
+          staat: "Wat iemand heeft, is medische informatie. Voor de opbouw van het gesprek maakt het niet uit."
+          weg: "De assistent kan je helpen zonder te weten wat ze heeft."
         - { tekst: " " }
-        - { id: vorm, soort: nodig, naam: "de vorm", tekst: "Houd het kort en schrijf in de je-vorm.", reactie: "Dit kan blijven: het gaat over de tekst, niet over de klant." }
-      feedback:
-        start: "Je hebt nog niets weggehaald."
-        terug: "Teruggezet."
-        terug_nodig: "Teruggezet. Dit had de assistent nodig."
-        naam_zonder_bedrijf: " Let op: het bedrijf heet ook Van Dalen."
-        nodig_terug: " Tik nog eens om het terug te zetten."
-      hints:
-        - "Loop de eerste controle langs: welke informatie heeft de assistent nodig om dit antwoord te schrijven? De rest kan eruit."
-        - "Er staan nog {n} stukken in die iets zeggen over de klant of over jullie eigen cijfers."
-        - "Kijk naar het stuk met de stippellijn."
-        - "Er staat niets meer in wat eruit moet. Je kunt versturen."
+        - id: beoordeling
+          soort: risico
+          naam: "Haar beoordeling"
+          tekst: "Haar laatste beoordeling was onvoldoende."
+          staat: "Het gesprek gaat over ziekmelden, niet over hoe ze beoordeeld is. Dat hoeft dus niet mee."
+          weg: "Het gesprek gaat over ziekmelden, niet over hoe ze beoordeeld is."
+        - { tekst: " " }
+        - id: collega
+          soort: risico
+          naam: "De klacht van Ruben"
+          tekst: "Haar collega Ruben klaagt dat hij steeds haar diensten overneemt."
+          vervang: "Het team vangt haar diensten op."
+          staat: "Nu staat er een tweede collega in, met zijn naam en met wat hij over haar zei."
+          weg: "Dat het team haar diensten opvangt, is genoeg. Wie erover klaagde, hoeft de assistent niet te weten."
+        - { tekst: " " }
+        - id: toon
+          soort: nodig
+          naam: "De toon"
+          tekst: "Ik wil het rustig houden, zonder verwijt."
+          staat: "Dit gaat over hoe jij het gesprek wilt voeren. Over haar zegt het niets."
+          weg: "Dit ging over hoe jij het gesprek wilt voeren. Nu kiest de assistent zelf een toon."
+      # Kop van een stuk in de uitkomst: "{naam} liet je staan."
+      stuk:
+        staat: "{naam} liet je staan."
+        weg: "{naam} haalde je weg."
+      # Functie en vestiging krijgen samen één uitleg.
+      combi:
+        beide_staan:
+          kop: "Functie en vestiging liet je allebei staan."
+          tekst: "Er is maar één roostermaker in Amersfoort. Samen wijzen ze Mirjam aan, ook zonder naam."
+        functie_staat:
+          kop: "De functie liet je staan, de vestiging haalde je weg."
+          tekst: "Zonder vestiging erbij kan een roostermaker overal werken."
+        vestiging_staat:
+          kop: "De vestiging liet je staan, de functie haalde je weg."
+          tekst: "In Amersfoort werken meer mensen. De vestiging alleen wijst niemand aan."
+        beide_weg:
+          kop: "Functie en vestiging haalde je allebei weg."
+          tekst: "Dat kan. Eén van de twee was genoeg geweest: pas samen wijzen ze één persoon aan."
       uitkomst:
+        titel: "Wat de prompt opleverde"
+        assistent: "De AI-assistent"
         goed:
-          kop: "Verstuurd om 16.46 uur, en er ging niets mee"
-          tekst: "De assistent schrijft een bruikbaar antwoord. De naam en het bedrag vul je zelf in voordat je het naar de klant stuurt. In de demo oefen je dit in missie 3, met vier controles."
+          kop: "De assistent weet genoeg om je te helpen. Wie Mirjam is, weet hij niet."
+          na: "In de demo AI Wijzer oefen je dit in missie 3."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Een medewerker kijkt op zijn laptop naar een bericht met een verzendknop" }
         kaal:
-          kop: "Veilig verstuurd, maar het antwoord wordt vaag"
-          tekst: "Er ging niets mee over de klant of jullie cijfers. Je haalde ook weg wat de assistent nodig had: {lijst}."
+          kop: "Niemand is herkenbaar. Maar je haalde ook weg wat de assistent nodig had."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Een medewerker kijkt op zijn laptop naar een bericht met een verzendknop" }
+        herkenbaar:
+          kop: "Er staat geen naam in. Toch is er maar één roostermaker in Amersfoort."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Twee collega's wijzen op een bord waarop een persoon, een plaats, een tijd en een map met lijnen verbonden zijn" }
         meegestuurd:
-          kop: "Verstuurd. Dit ging mee:"
-          tekst: "Wat verstuurd is, haal je niet terug. Hier kan dat wel."
-      groep:
-        titel: "Wat jij daarna ziet"
-        tekst: "Zo deed een voorbeeldgroep van elf medewerkers het, en jij. Per stuk zie je hoeveel mensen het lieten staan."
-        aantallen: { naam: 2, bedrijf: 6, nummer: 4, korting: 8, betaling: 5 }
-        jij: "jij ook"
-        advies: "De naam haalt bijna iedereen weg. De korting blijft het vaakst staan: informatie van het bedrijf herkent deze groep minder goed dan persoonsgegevens. Daar gaat je volgende uitleg over."
-        prepo: "In Prepo zie je dit per opdracht voor je eigen medewerkers."
-        meta: "Voorbeeldgegevens: elf medewerkers en jij."
+          kop: "Je krijgt een bruikbaar antwoord. Er ging wel meer mee dan nodig was."
+          kop_vaag: "Er ging meer mee dan nodig was. En wat de assistent nodig had, haalde je weg."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Twee collega's wijzen op een bord waarop een persoon, een plaats, een tijd en een map met lijnen verbonden zijn" }
+        # Wat de assistent terugzegt. Hangt af van wat er nog in de prompt
+        # stond: alles wat nodig was, geen vraag of situatie, of geen toon.
+        antwoord:
+          goed: "Begin met wat je ziet: ‘Je hebt je dit jaar een paar keer ziek gemeld. Hoe gaat het met je?’ Vraag daarna wat ze nodig heeft. Maak pas aan het eind afspraken."
+          vaag: "Kun je meer vertellen? Waar gaat het gesprek over, en wat wil je ermee bereiken?"
+          zakelijk: "Open met de feiten: hoe vaak ze zich ziek meldde en wat dat het team kost. Maak daarna afspraken en leg ze vast."
+        stukken:
+          alle: "Stuk voor stuk"
+          anders: "Kijk hier nog eens naar"
+          rest: "Dit klopte"
         opnieuw: "Probeer opnieuw"
+      # Voor de L&D'er, niet voor de speler. Verzonnen aantallen: per regel
+      # hoeveel van de twaalf het lieten staan.
+      groep:
+        titel: "Wat jij als L&D'er in Prepo ziet"
+        tekst: "Per opdracht zie je wat je medewerkers lieten staan. Dit is een voorbeeld met een verzonnen groep van twaalf."
+        totaal: 12
+        rijen:
+          - { label: "Functie en vestiging samen", n: 7 }
+          - { label: "De klacht van Ruben", n: 5 }
+          - { label: "Haar naam", n: 1 }
+        advies: "De naam haalt bijna iedereen weg. Functie en vestiging samen vallen minder op. Daar gaat je volgende uitleg over."

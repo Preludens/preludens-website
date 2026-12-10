@@ -1,25 +1,30 @@
 /* Probeeropdracht 3, "lees mee voor je verstuurt"
    (_includes/varianten/probeer-scene.html). Kopij:
-   probeer_varianten.scene.spel in de casusdata. Basis: probeer-kern.js.
+   probeer_varianten.scene.spel in de casusdata. Basis: probeer-kern.js
+   (meting, kopij, invullen); uitkomst en groepskader tekent dit script zelf.
 
    De prompt bestaat uit gewone tekst en stukken waar je op kunt tikken. Een
-   stuk is "risico" (hoort er niet in) of "nodig" (kan blijven); aan de
-   buitenkant zie je dat verschil niet. Tikken haalt een stuk weg: het wordt
-   doorgestreept en zo nodig vervangen door een neutrale omschrijving. Nog
-   een tik zet het terug. Elk stuk heeft een eigen reactie.
+   stuk is "risico" (hoort er niet in), "nodig" (moet blijven) of "combi"
+   (functie en vestiging: elk apart kan, samen wijzen ze één persoon aan).
+   Aan de buitenkant zie je dat verschil niet. Tikken haalt een stuk weg: het
+   wordt doorgestreept en zo nodig vervangen door een neutrale omschrijving.
+   Nog een tik zet het terug.
 
-   Hints komen pas als je vastloopt: na twintig seconden zonder versturen,
-   na twee stukken die hadden kunnen blijven, of na een verzonden prompt
-   waar nog iets in stond. Dan verschijnt de knop "Geef me een hint"; elke
-   klik is concreter (eerst de controlevraag, dan hoeveel er nog staat, dan
-   welk stuk).
+   Vóór het versturen is er geen oordeel. Er loopt alleen een teller mee
+   ("2 stukken weggehaald"). Wie 25 seconden niets doet, krijgt één keer een
+   controlevraag te zien; die zegt niets over wat goed of fout is.
 
-   Uitkomsten: "meegestuurd" (er stond nog een risico in), "kaal" (veilig,
-   maar ook weggehaald wat nodig was) of "goed".
+   Na het versturen:
+   - "goed"        niets herkenbaars of gevoeligs meer, alles wat nodig was staat er
+   - "kaal"        niets herkenbaars of gevoeligs meer, maar ook iets weg wat nodig was
+   - "herkenbaar"  naam en nummer zijn weg, functie en vestiging staan er allebei nog
+   - "meegestuurd" er stond nog een ander risico in
+   De assistent antwoordt naar wat hij kreeg (goed, vaag of zakelijk), en
+   elk stuk krijgt uitleg bij wat je ermee deed.
 
    Meting: demo_start bij de eerste tik; demo_complete met demo_result,
-   demo_items (de risico's die bleven staan), demo_value (hoeveel),
-   demo_hints (aantal gevraagde hints) en demo_attempt. */
+   demo_items (wat ten onrechte bleef staan), demo_value (hoeveel),
+   demo_hints (0 of 1) en demo_attempt. */
 (function () {
   var pb = window.preludensProbeer;
   if (!pb) return;
@@ -29,205 +34,221 @@
     if (!spel) return;
 
     var position = root.getAttribute("data-position") || "probeer";
-    var feedback = root.querySelector("[data-feedback]");
+    var status = root.querySelector("[data-status]");
     var hintEl = root.querySelector("[data-hint]");
-    var hintButton = root.querySelector("[data-hint-button]");
     var send = root.querySelector("[data-send]");
+    var sent = root.querySelector("[data-sent]");
     var again = root.querySelector("[data-again]");
+    var outcome = root.querySelector("[data-outcome]");
+    var outcomeTitle = root.querySelector("[data-outcome-title]");
+    var outcomeReply = root.querySelector("[data-outcome-reply]");
+    var outcomeAfter = root.querySelector("[data-outcome-after]");
+    var outcomeBody = root.querySelector("[data-outcome-body]");
+    var group = root.querySelector("[data-group]");
     var frags = Array.prototype.slice.call(root.querySelectorAll("[data-frag]"));
-    var stukken = {};
-    spel.prompt.forEach(function (p) { if (p.id) stukken[p.id] = p; });
-    var basis = (spel.groep && spel.groep.aantallen) || {};
-    var groepGrootte = 11;
+    var stukken = spel.prompt.filter(function (p) { return p.id; });
 
     var started = false;
     var locked = false;
     var attempt = 0;
     var hints = 0;
-    var onnodig = 0;
     var timer = null;
 
     root.classList.add("is-ready");
 
-    function weg(el) { return el.classList.contains("is-weg"); }
-    function vanId(id) { return root.querySelector('[data-frag="' + id + '"]'); }
+    function el(id) { return root.querySelector('[data-frag="' + id + '"]'); }
+    function weg(id) { return el(id).classList.contains("is-weg"); }
 
-    function over(soort, weggehaald) {
-      return frags.filter(function (el) {
-        return stukken[el.getAttribute("data-frag")].soort === soort && weg(el) === weggehaald;
-      });
+    function teller() {
+      var n = frags.filter(function (f) { return f.classList.contains("is-weg"); }).length;
+      status.textContent = n === 0 ? spel.status.geen : (n === 1 ? spel.status.een : pb.vul(spel.status.meer, { n: n }));
     }
 
-    function biedHint() {
-      hintButton.hidden = false;
+    function wisHint() {
+      window.clearTimeout(timer);
+      hintEl.hidden = true;
+      hintEl.textContent = "";
+    }
+
+    /* Eén keer per poging, na 25 seconden zonder tik. */
+    function wacht() {
+      window.clearTimeout(timer);
+      if (locked || hints > 0) return;
+      timer = window.setTimeout(function () {
+        if (locked) return;
+        hints = 1;
+        hintEl.textContent = spel.hint;
+        hintEl.hidden = false;
+      }, 25000);
     }
 
     function start() {
       if (started) return;
       started = true;
       pb.track("demo_start", { demo_type: "scene", demo_position: position });
-      timer = window.setTimeout(biedHint, 20000);
     }
 
-    function wisHint() {
-      hintEl.hidden = true;
-      hintEl.textContent = "";
-      frags.forEach(function (el) { el.classList.remove("is-hint"); });
-    }
-
-    function zet(el, haalWeg) {
-      var stuk = stukken[el.getAttribute("data-frag")];
-      el.classList.toggle("is-weg", haalWeg);
-      el.setAttribute("aria-pressed", haalWeg ? "true" : "false");
-      var nieuw = el.querySelector(".pb-frag__nieuw");
+    function zet(f, haalWeg) {
+      f.classList.toggle("is-weg", haalWeg);
+      f.setAttribute("aria-pressed", haalWeg ? "true" : "false");
+      var nieuw = f.querySelector(".pb-frag__nieuw");
       if (nieuw) nieuw.hidden = !haalWeg;
-      el.querySelector("[data-frag-state]").textContent = haalWeg ? " (weggehaald)" : "";
+      f.querySelector("[data-frag-state]").textContent = haalWeg ? " (" + spel.weg_label + ")" : "";
     }
 
-    function tik(el) {
+    function tik(f) {
       if (locked) return;
       start();
-      wisHint();
-      var id = el.getAttribute("data-frag");
-      var stuk = stukken[id];
-      var haalWeg = !weg(el);
-      zet(el, haalWeg);
-
-      var tekst;
-      if (haalWeg) {
-        tekst = stuk.reactie;
-        if (stuk.soort === "nodig") {
-          tekst += spel.feedback.nodig_terug;
-          onnodig += 1;
-          if (onnodig >= 2) biedHint();
-        }
-        if (id === "naam" && vanId("bedrijf") && !weg(vanId("bedrijf"))) tekst += spel.feedback.naam_zonder_bedrijf;
-      } else {
-        tekst = stuk.soort === "nodig" ? spel.feedback.terug_nodig : spel.feedback.terug;
-      }
-      feedback.textContent = tekst;
-      feedback.setAttribute("data-toon", haalWeg && stuk.soort === "risico" ? "goed" : "neutraal");
+      hintEl.hidden = true;
+      zet(f, !f.classList.contains("is-weg"));
+      teller();
+      wacht();
     }
 
-    frags.forEach(function (el) {
-      el.setAttribute("role", "button");
-      el.setAttribute("tabindex", "0");
-      el.setAttribute("aria-pressed", "false");
-      el.addEventListener("click", function () { tik(el); });
-      el.addEventListener("keydown", function (event) {
+    function slot(dicht) {
+      locked = dicht;
+      root.classList.toggle("is-klaar", dicht);
+      frags.forEach(function (f) {
+        f.setAttribute("tabindex", dicht ? "-1" : "0");
+        if (dicht) f.setAttribute("aria-disabled", "true");
+        else f.removeAttribute("aria-disabled");
+      });
+      send.hidden = dicht;
+      sent.hidden = !dicht;
+    }
+
+    frags.forEach(function (f) {
+      f.setAttribute("role", "button");
+      f.setAttribute("tabindex", "0");
+      f.setAttribute("aria-pressed", "false");
+      f.addEventListener("click", function () { tik(f); });
+      f.addEventListener("keydown", function (event) {
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
-        tik(el);
+        tik(f);
       });
     });
 
-    hintButton.addEventListener("click", function () {
-      var rest = over("risico", false);
-      var tekst;
-      wisHint();
-      if (!rest.length) {
-        tekst = spel.hints[3];
-      } else if (hints === 0) {
-        tekst = spel.hints[0];
-      } else if (hints === 1) {
-        tekst = pb.vul(spel.hints[1], { n: rest.length });
-      } else {
-        tekst = spel.hints[2];
-        rest[0].classList.add("is-hint");
-      }
-      hints += 1;
-      hintEl.textContent = "";
-      hintEl.appendChild(pb.label("pb__hint-label", "Hint"));
-      hintEl.appendChild(document.createTextNode(" " + tekst));
-      hintEl.hidden = false;
-    });
+    /* De klok voor de controlevraag loopt pas als het blok in beeld is. */
+    if ("IntersectionObserver" in window) {
+      var kijk = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        kijk.disconnect();
+        wacht();
+      }, { threshold: 0.4 });
+      kijk.observe(root.querySelector("[data-play]"));
+    }
 
-    function naam(el) { return stukken[el.getAttribute("data-frag")].naam; }
+    function regel(kop, tekst) {
+      var li = document.createElement("li");
+      var sterk = document.createElement("strong");
+      sterk.textContent = kop;
+      li.appendChild(sterk);
+      li.appendChild(document.createTextNode(" " + tekst));
+      return li;
+    }
 
-    function terugKnop() {
-      var knop = document.createElement("button");
-      knop.type = "button";
-      knop.className = "pb__knop";
-      knop.textContent = spel.opnieuw;
-      knop.addEventListener("click", function () {
-        locked = false;
-        pb.opnieuw(root);
-        biedHint();
-        frags[0].focus({ preventScroll: true });
-      });
-      return knop;
+    function lijst(titel, regels) {
+      var deel = document.createDocumentFragment();
+      var kop = document.createElement("h3");
+      kop.className = "pb-stukken__kop";
+      kop.textContent = titel;
+      var ul = document.createElement("ul");
+      ul.className = "pb-stukken";
+      regels.forEach(function (r) { ul.appendChild(r); });
+      deel.appendChild(kop);
+      deel.appendChild(ul);
+      return deel;
     }
 
     send.addEventListener("click", function () {
       if (locked) return;
       start();
-      window.clearTimeout(timer);
-      locked = true;
-      attempt += 1;
       wisHint();
+      attempt += 1;
+      slot(true);
 
-      var rest = over("risico", false);
-      var gemist = over("nodig", true);
-      var sleutel = rest.length ? "meegestuurd" : (gemist.length ? "kaal" : "goed");
+      var functieStaat = !weg("functie");
+      var vestigingStaat = !weg("vestiging");
+      var samen = functieStaat && vestigingStaat;
+      var direct = !weg("naam") || !weg("nummer");
+      var herkenbaar = direct || samen;
+
+      var rest = stukken.filter(function (p) { return p.soort === "risico" && !weg(p.id); });
+      var gemist = stukken.filter(function (p) { return p.soort === "nodig" && weg(p.id); });
+      var blijft = rest.map(function (p) { return p.id; });
+      if (samen) blijft.push("functie+vestiging");
+
+      var sleutel;
+      if (!blijft.length) sleutel = gemist.length ? "kaal" : "goed";
+      else if (!direct && samen) sleutel = "herkenbaar";
+      else sleutel = "meegestuurd";
+
+      var antwoord = "goed";
+      if (weg("vraag") || weg("situatie")) antwoord = "vaag";
+      else if (weg("toon")) antwoord = "zakelijk";
+
       var u = spel.uitkomst[sleutel];
-      var body = [];
-      root.setAttribute("data-result-state", sleutel);
-
-      if (sleutel === "meegestuurd") {
-        var lijst = document.createElement("ul");
-        lijst.className = "pb__lijst";
-        rest.forEach(function (el) {
-          var li = document.createElement("li");
-          li.textContent = naam(el);
-          lijst.appendChild(li);
-        });
-        body.push(lijst);
-        body.push(["", u.tekst]);
-        body.push(terugKnop());
-      } else if (sleutel === "kaal") {
-        body.push(["", pb.vul(u.tekst, { lijst: gemist.map(naam).join(", ") })]);
-        body.push(terugKnop());
-      } else {
-        body.push(["", u.tekst]);
-      }
-
-      var items = frags.filter(function (el) {
-        return stukken[el.getAttribute("data-frag")].soort === "risico";
-      }).map(function (el) {
-        var id = el.getAttribute("data-frag");
-        var staat = !weg(el);
-        var label = naam(el);
-        return {
-          label: label.charAt(0).toUpperCase() + label.slice(1),
-          n: (basis[id] || 0) + (staat ? 1 : 0),
-          totaal: groepGrootte + 1,
-          jij: staat
-        };
+      outcomeTitle.textContent = sleutel === "meegestuurd" && antwoord === "vaag" ? u.kop_vaag : u.kop;
+      outcomeReply.textContent = spel.uitkomst.antwoord[antwoord];
+      outcomeAfter.textContent = u.na || "";
+      outcomeAfter.hidden = !u.na;
+      root.querySelectorAll("[data-outcome-img]").forEach(function (img) {
+        img.hidden = img.getAttribute("data-outcome-img") !== sleutel;
       });
-      pb.rijen(root.querySelector("[data-rows]"), items, spel.groep.jij);
-      pb.klaar(root, u.kop, body);
+
+      /* Per stuk: wat je ermee deed en wat dat betekent. Functie en
+         vestiging krijgen samen één regel, op de plek van de functie. */
+      var anders = [];
+      var klopt = [];
+      stukken.forEach(function (p) {
+        if (p.id === "vestiging") return;
+        if (p.id === "functie") {
+          var c = spel.combi[samen ? "beide_staan" : (functieStaat ? "functie_staat" : (vestigingStaat ? "vestiging_staat" : "beide_weg"))];
+          (samen ? anders : klopt).push(regel(c.kop, c.tekst));
+          return;
+        }
+        var staat = !weg(p.id);
+        var fout = p.soort === "risico" ? staat : !staat;
+        var tekst = staat ? p.staat : p.weg;
+        if (staat && herkenbaar && p.staat_herkenbaar) tekst = p.staat_herkenbaar;
+        (fout ? anders : klopt).push(regel(pb.vul(staat ? spel.stuk.staat : spel.stuk.weg, { naam: p.naam }), tekst));
+      });
+
+      var t = spel.uitkomst.stukken;
+      outcomeBody.innerHTML = "";
+      if (anders.length) outcomeBody.appendChild(lijst(t.anders, anders));
+      if (klopt.length) outcomeBody.appendChild(lijst(anders.length ? t.rest : t.alle, klopt));
+
+      root.setAttribute("data-result-state", sleutel);
+      outcome.hidden = false;
+      group.hidden = false;
+      outcomeTitle.focus({ preventScroll: true });
+      outcome.scrollIntoView({ behavior: pb.reduceMotion ? "auto" : "smooth", block: "start" });
+
       pb.track("demo_complete", {
         demo_type: "scene",
         demo_position: position,
         demo_result: sleutel,
-        demo_items: rest.map(function (el) { return el.getAttribute("data-frag"); }).join(","),
-        demo_value: rest.length,
+        demo_items: blijft.join(","),
+        demo_value: blijft.length,
         demo_hints: hints,
         demo_attempt: attempt
       });
     });
 
     again.addEventListener("click", function () {
-      locked = false;
+      outcome.hidden = true;
+      group.hidden = true;
+      root.removeAttribute("data-result-state");
       hints = 0;
-      onnodig = 0;
-      pb.opnieuw(root);
+      slot(false);
+      frags.forEach(function (f) { zet(f, false); });
+      teller();
       wisHint();
-      hintButton.hidden = true;
-      frags.forEach(function (el) { zet(el, false); });
-      feedback.textContent = spel.feedback.start;
-      feedback.removeAttribute("data-toon");
+      wacht();
       frags[0].focus({ preventScroll: true });
+      root.scrollIntoView({ behavior: pb.reduceMotion ? "auto" : "smooth", block: "start" });
     });
   });
 })();
