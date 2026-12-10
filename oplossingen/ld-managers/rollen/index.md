@@ -19,4 +19,4 @@ sitemap: false
   plaats van het probleemblok.
 {%- endcomment -%}
 
-{% include varianten/pagina-e.html casus="ld-managers" rolkeuze=true %}
+{% include varianten/pagina-e.html casus="ld-managers" rolkeuze=true probeer="scene" %}
