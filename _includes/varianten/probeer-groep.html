@@ -1,0 +1,21 @@
+{%- comment -%}
+  Het slot van een probeeropdracht (probeer-sleep-prompt, -sorteer, -scene):
+  de uitkomst en het groepsbeeld op voorbeeldgegevens. De rijen van het
+  groepsbeeld tekent assets/js/probeer-kern.js.
+
+  Pass: groep (het groep-object uit de casusdata).
+{%- endcomment -%}
+{%- assign g = include.groep -%}
+<div class="pb__uitkomst" data-outcome hidden>
+  <p class="pb__uitkomst-kop" data-outcome-title tabindex="-1"></p>
+  <div data-outcome-body></div>
+</div>
+<div class="pb__groep" data-group hidden>
+  <h3 class="pb__groep-titel">{{ g.titel | default: "Wat jij daarna ziet" }}</h3>
+  <p>{{ g.tekst }}</p>
+  <ul class="pb__rijen" data-rows></ul>
+  <p class="pb__advies">{{ g.advies }}</p>
+  <p>{{ g.prepo }}</p>
+  <p class="pb__meta">{{ g.meta }}</p>
+  <button class="pb__knop pb__knop--stil" type="button" data-again>{{ g.opnieuw | default: "Probeer opnieuw" }}</button>
+</div>

@@ -33,6 +33,10 @@ Meting: alle events van D blijven. `landing_variant` is `e` of `e-rollen`, zodat
 - Gemeenten en overheid: volgt
 - Vakopleiders die monteurs opleiden: volgt
 
+## Probeerblok: drie varianten om te vergelijken
+
+Naast het dilemma staan er drie sleepopdrachten klaar op `/oplossingen/ld-managers/probeer-1/`, `-2/` en `-3/` (noindex). Zie `_marketing/probeer-varianten.md`.
+
 ## Nog open
 
 - Klopt het dat de intake bij een training van een uur gratis is, naast de GameStorm van € 500? (prijsnoot)

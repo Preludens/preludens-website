@@ -1,0 +1,55 @@
+{%- comment -%}
+  Probeeropdracht 3, "lees mee voor je verstuurt": een prompt staat klaar en
+  de klok loopt. Tik weg wat er niet in hoort; het stuk wordt doorgestreept
+  en zo nodig vervangen door een neutrale omschrijving. Elk stuk heeft een
+  eigen reactie, ook de stukken die juist moeten blijven. Wie vastloopt,
+  krijgt hints die steeds concreter worden.
+
+  Pass: spel (probeer_varianten.scene.spel uit de casusdata),
+        position (gaat mee als demo_position).
+
+  Gedrag en meting: assets/js/probeer-scene.js (met probeer-kern.js).
+  - tik of klik op een stuk tekst, of Tab en Enter;
+  - eerste tik: demo_start, demo_type "scene";
+  - "Verstuur de prompt": demo_complete met demo_result, demo_items (de
+    risico's die bleven staan), demo_value (aantal daarvan), demo_hints en
+    demo_attempt.
+  Zonder JavaScript staat hier de prompt met de uitleg.
+{%- endcomment -%}
+{%- assign s = include.spel -%}
+<div class="pb pb--scene" data-pb="scene" data-position="{{ include.position | default: 'probeer' }}">
+  <div class="pb__kop">
+    <img class="pb__beeld" src="{{ s.beeld.src | relative_url }}" alt="{{ s.beeld.alt }}" width="900" height="900" loading="lazy" decoding="async">
+    <p class="pb__opdracht"><span class="pb__label">Opdracht</span> {{ s.opdracht }}</p>
+  </div>
+
+  <div class="pb-scene" data-play>
+    <p class="pb-scene__balk"><span id="pb-{{ s.id }}-titel">{{ s.venster_titel }}</span><span class="pb-scene__tijd" data-clock>{{ s.tijd }}</span></p>
+    <p class="pb-scene__prompt" role="group" aria-labelledby="pb-{{ s.id }}-titel">
+      {%- for p in s.prompt -%}
+      {%- if p.id -%}
+      <span class="pb-frag" data-frag="{{ p.id }}"><span class="pb-frag__oud">{{ p.tekst }}</span>{% if p.vervang %}<span class="pb-frag__nieuw" hidden> {{ p.vervang }}</span>{% endif %}<span class="sr-only" data-frag-state></span></span>
+      {%- else -%}
+      {{ p.tekst }}
+      {%- endif -%}
+      {%- endfor -%}
+    </p>
+  </div>
+
+  <p class="pb__feedback" data-feedback aria-live="polite">{{ s.feedback.start }}</p>
+  <p class="pb__hint" data-hint aria-live="polite" hidden></p>
+
+  <div class="pb__acties" data-controls>
+    <p class="pb__uitleg">{{ s.uitleg }}<span class="pb__toetsen"> {{ s.toetsen }}</span></p>
+    <button class="pb__knop pb__knop--stil" type="button" data-hint-button hidden>{{ s.hint_knop }}</button>
+    <button class="pb__knop" type="button" data-send>{{ s.verstuur }}</button>
+  </div>
+
+  <noscript><p class="pb__noscript">Met JavaScript aan tik je weg wat er niet in de prompt hoort. De kern: de naam, het bedrijf, het klantnummer, de korting uit het margeoverzicht en de betalingsachterstand heeft de assistent niet nodig om een antwoord op de klacht te schrijven.</p></noscript>
+
+  <div class="pb__slot">
+  {% include varianten/probeer-groep.html groep=s.groep %}
+  </div>
+
+  <script type="application/json" data-pb-data>{{ s | jsonify }}</script>
+</div>

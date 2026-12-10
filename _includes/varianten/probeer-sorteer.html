@@ -1,0 +1,73 @@
+{%- comment -%}
+  Probeeropdracht 2, "vijf vragen, drie afspraken": collega's komen langs
+  met een vraag over AI; sleep elke vraag naar een van drie vakken. Elke
+  combinatie van vraag en vak heeft een eigen reactie, ook als je te
+  voorzichtig bent. Na twee missers op dezelfde vraag licht de afspraak op
+  die erbij hoort.
+
+  Pass: spel (probeer_varianten.sorteer.spel uit de casusdata),
+        position (gaat mee als demo_position).
+
+  Gedrag en meting: assets/js/probeer-sorteer.js (met probeer-kern.js).
+  - sleep de kaart naar een vak, tik op een vak, of toets 1, 2 of 3;
+  - eerste kaart: demo_start, demo_type "sorteer";
+  - elke poging: question_answer (question_id, answer, answer_order,
+    answer_result);
+  - laatste kaart: demo_complete met demo_result ("3-van-5"), demo_value
+    (in één keer goed) en demo_attempt.
+  Zonder JavaScript staan hier de afspraken en de vijf vragen.
+{%- endcomment -%}
+{%- assign s = include.spel -%}
+<div class="pb pb--sorteer" data-pb="sorteer" data-position="{{ include.position | default: 'probeer' }}">
+  <div class="pb__kop">
+    <img class="pb__beeld" src="{{ s.beeld.src | relative_url }}" alt="{{ s.beeld.alt }}" width="900" height="900" loading="lazy" decoding="async">
+    <p class="pb__opdracht"><span class="pb__label">Opdracht</span> {{ s.opdracht }}</p>
+  </div>
+
+  <div class="pb-sorteer" data-play>
+    <div class="pb-sorteer__afspraken">
+      <p class="pb__vaktitel">{{ s.afspraken_titel }}</p>
+      <ol>
+        {%- for a in s.afspraken %}
+        <li data-rule="{{ forloop.index }}">{{ a }}</li>
+        {%- endfor %}
+      </ol>
+    </div>
+
+    <div class="pb-sorteer__tafel">
+      <p class="pb-sorteer__teller" data-counter></p>
+      <div class="pb-sorteer__stapel" data-deck>
+        {%- for k in s.kaarten %}
+        <div class="pb-vraag" data-card="{{ k.id }}"{% unless forloop.first %} hidden{% endunless %}>
+          <p class="pb-vraag__wie">{{ k.wie }}</p>
+          <p class="pb-vraag__tekst">{{ k.tekst }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+      <div class="pb-sorteer__bakken" role="group" aria-label="Waar hoort deze vraag?">
+        {%- for b in s.bakken %}
+        <button class="pb-bak" type="button" data-bin="{{ b.id }}" data-drop="{{ b.id }}">
+          <span class="pb-bak__toets" aria-hidden="true">{{ forloop.index }}</span>
+          <span class="pb-bak__label">{{ b.label }}</span>
+          <span class="pb-bak__sub">{{ b.sub }}</span>
+          <span class="pb-bak__inhoud" data-bin-content></span>
+        </button>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="pb__feedback pb__feedback--blok" data-feedback aria-live="polite"></div>
+
+  <div class="pb__acties" data-controls>
+    <p class="pb__uitleg">{{ s.uitleg }}<span class="pb__toetsen"> {{ s.toetsen }}</span></p>
+  </div>
+
+  <noscript><p class="pb__noscript">Met JavaScript aan sleep je elke vraag naar een vak. De kern: openbare informatie kan in elke tool, interne informatie alleen in de interne assistent, en bij gegevens over mensen vraag je het eerst na. Te voorzichtig zijn kost ook iets.</p></noscript>
+
+  <div class="pb__slot">
+  {% include varianten/probeer-groep.html groep=s.groep %}
+  </div>
+
+  <script type="application/json" data-pb-data>{{ s | jsonify }}</script>
+</div>

@@ -1,0 +1,71 @@
+{%- comment -%}
+  Probeeropdracht 1, "bouw de prompt": sleep notities wel of niet naar een
+  prompt. Twee meters lopen mee (wat de assistent weet, wie er herkenbaar is)
+  en de feedback hangt af van de combinatie: geen naam, maar functie en
+  vestiging samen wijzen toch één persoon aan.
+
+  Pass: spel (probeer_varianten.sleep-prompt.spel uit de casusdata),
+        position (gaat mee als demo_position).
+
+  Gedrag en meting: assets/js/probeer-sleep-prompt.js (met probeer-kern.js).
+  - slepen met muis of vinger, of tikken/Enter op een notitie;
+  - eerste notitie: demo_start, demo_type "sleep-prompt";
+  - "Verstuur de prompt": demo_complete met demo_result, demo_items,
+    demo_value (aantal notities in de prompt) en demo_attempt.
+  Het groepsbeeld is voorbeeldgegevens en staat ook zo op het scherm.
+  Zonder JavaScript staan hier de opdracht, de notities en de uitleg.
+{%- endcomment -%}
+{%- assign s = include.spel -%}
+<div class="pb pb--prompt" data-pb="sleep-prompt" data-position="{{ include.position | default: 'probeer' }}">
+  <div class="pb__kop">
+    <img class="pb__beeld" src="{{ s.beeld.src | relative_url }}" alt="{{ s.beeld.alt }}" width="900" height="900" loading="lazy" decoding="async">
+    <p class="pb__opdracht"><span class="pb__label">Opdracht</span> {{ s.opdracht }}</p>
+  </div>
+
+  <div class="pb-prompt" data-play>
+    <div class="pb-prompt__notities">
+      <p class="pb__vaktitel" id="pb-{{ s.id }}-notities">{{ s.notities_titel }}</p>
+      <div class="pb-prompt__stapel" data-tray data-drop="tray" role="group" aria-labelledby="pb-{{ s.id }}-notities">
+        {%- for k in s.kaarten %}
+        <button class="pb-kaart" type="button" data-card="{{ k.id }}" aria-pressed="false">
+          <span class="pb-kaart__label">{{ k.label }}</span>
+          <span class="pb-kaart__tekst">{{ k.tekst }}</span>
+          <span class="sr-only" data-card-state>, ligt bij je notities</span>
+        </button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="pb-prompt__venster" data-drop="prompt">
+      <p class="pb__vaktitel" id="pb-{{ s.id }}-prompt">{{ s.prompt_titel }}</p>
+      <p class="pb-prompt__start">{{ s.prompt_start }}</p>
+      <div class="pb-prompt__inhoud" data-zone role="group" aria-labelledby="pb-{{ s.id }}-prompt"></div>
+      <p class="pb-prompt__leeg" data-empty>{{ s.leeg }}</p>
+      <dl class="pb-meters">
+        <div class="pb-meter" data-meter="context" data-level="0">
+          <dt>{{ s.meters.context.label }}</dt>
+          <dd><span class="pb-meter__balk" aria-hidden="true"><i></i><i></i><i></i></span><strong data-meter-value>{{ s.meters.context.niveaus[0] }}</strong></dd>
+        </div>
+        <div class="pb-meter pb-meter--let-op" data-meter="herkenbaar" data-level="0">
+          <dt>{{ s.meters.herkenbaar.label }}</dt>
+          <dd><span class="pb-meter__balk" aria-hidden="true"><i></i><i></i></span><strong data-meter-value>{{ s.meters.herkenbaar.niveaus[0] }}</strong></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <p class="pb__feedback" data-feedback aria-live="polite">{{ s.feedback.leeg }}</p>
+
+  <div class="pb__acties" data-controls>
+    <p class="pb__uitleg">{{ s.uitleg }}<span class="pb__toetsen"> {{ s.toetsen }}</span></p>
+    <button class="pb__knop" type="button" data-send>{{ s.verstuur }}</button>
+  </div>
+
+  <noscript><p class="pb__noscript">Met JavaScript aan sleep je de notities naar de prompt. De kern: ook zonder naam wijzen functie en vestiging samen soms één persoon aan, en voor een gespreksopbouw heeft een AI-assistent die gegevens niet nodig.</p></noscript>
+
+  <div class="pb__slot">
+  {% include varianten/probeer-groep.html groep=s.groep %}
+  </div>
+
+  <script type="application/json" data-pb-data>{{ s | jsonify }}</script>
+</div>
