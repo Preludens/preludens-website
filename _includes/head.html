@@ -11,6 +11,9 @@
 {%- endcomment -%}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if site.active_lang == site.default_lang and page.path == 'index.md' %}
+  <meta name="business-profile-verification" content="7RRrzte71hYtplwCgmc9T6O3mMvdvjyQQq4lDFBCUEM">
+  {% endif %}
   {% include verhaal-social.html %}
   {%- comment -%}
     Alleen op de anderstalige pagina's: de SEO-tag bouwt og:url uit page.url en
