@@ -1,0 +1,373 @@
+# Gemeenten en overheid: AI-geletterd en digitaal weerbaar. Inhoud voor
+# format E (_includes/varianten/pagina-e.html).
+#
+# Bron: SharePoint CRM › Marketing › Marketing Strategie, "Doelgroep uitwerking
+# 2027" (casus gemeenten en overheid, persona's Sandra, Mark en Yvonne) en
+# "Operationele marketing strategie" (prijzen, proces, doorlooptijd).
+# Demo: AI Wijzer. Bewijs: Het verhaal van Maria (servicedesk van een
+# gemeente, onITnow) en IT-veiligheid met NNVO.
+#
+# Zoekvragen uit de doelgroepuitwerking: "AI-geletterdheid verplicht gemeente
+# wat moet je doen", "mag ik ChatGPT gebruiken als ambtenaar", "training
+# Cyberbeveiligingswet bestuurders gemeente".
+#
+# Claimgrens: geen compliancebelofte ("hiermee voldoe je aan…"); wel dat
+# medewerkers oefenen en dat je ziet hoe ze kiezen. Geen cijfers die we niet
+# hebben. Het spel is een voorbeeld, geen opdracht uit de demo.
+
+hero:
+  titel: "AI-geletterdheid voor je gemeente, met dilemma's uit het gemeentehuis"
+  lead: "Medewerkers gebruiken AI al, vaak buiten het beleid om. In korte modules oefenen ze met situaties uit hun eigen werk: een burgerbrief, een Woo-verzoek, een verdachte mail. Jij ziet per situatie hoe er gekozen wordt."
+  beloftes:
+    - "Vaste prijs: vanaf € 2.000 per module, de GameStorm voor € 500"
+    - "Op B1-niveau en toegankelijk volgens WCAG"
+    - "Als SCORM in je eigen LMS, of via een link"
+  demo_knop: "Probeer eerst één opdracht"
+  video:
+    file: ai-wijzer-explainer.mp4?v=2
+    poster: /assets/images/demo/ai-wijzer-video-poster.jpg
+    title: "AI Wijzer explainer"
+    label: "Video: zo werkt de MicroGame AI Wijzer"
+    caption: "Zo werkt de demo AI Wijzer. Hieronder probeer je het zelf."
+  beeld:
+    src: /assets/images/demo/bewust-met-ai-m1-beeld-1-inbox-bureau.jpg
+    alt: "Beeld uit de MicroGame AI Wijzer: een medewerker aan zijn bureau, met zijn mailbox open"
+
+vertrouwen:
+  regel: "We maakten MicroGames en e-learnings voor onder meer"
+
+probleem:
+  titel: "Het beleid staat op intranet. Wat doet iemand om vijf voor vijf?"
+  beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-1-ai-instellingen.jpg, alt: "Beeld uit AI Wijzer: de instellingen van een AI-assistent op een laptopscherm" }
+  alineas:
+    - "Sinds februari 2025 moeten organisaties die AI inzetten zorgen dat hun mensen er verstandig mee omgaan. Ambtenaren gebruiken AI al, en niet altijd met de tool die mag. Een e-learning die uitlegt wat de AI Act is, verandert daar weinig aan."
+    - "Wij maken het concreet: persoonsgegevens in een prompt, een AI-chat die onder de Woo kan vallen, een phishingmail die net echt lijkt. Korte modules op B1-niveau, met keuzes en feedback. Jij krijgt te zien waar je organisatie nog twijfelt."
+  vraag:
+    id: gem-aanleiding
+    vraag: "Waar sta je nu?"
+    veld: "Aanleiding"
+    antwoorden:
+      - waarde: ai-act
+        label: "We moeten iets met AI-geletterdheid"
+        sub: "Er ligt nog geen aanpak"
+        kop: "Begin klein en concreet"
+        reactie: "Eén module met situaties waar jullie medewerkers nu al tegenaan lopen. Daarmee zie je snel waar de grootste twijfel zit."
+        stap: { label: "Probeer één opdracht", href: "#probeer" }
+        formulier: "Vertel welke afdelingen AI nu het meest gebruiken."
+      - waarde: beleid
+        label: "Er is beleid, maar het landt niet"
+        sub: "Collega's gebruiken toch ChatGPT"
+        kop: "Laat ze het beleid toepassen"
+        reactie: "In een module staat bij elke keuze wat jullie eigen afspraken zeggen. Het beleid zelf schrijven wij niet."
+        stap: { label: "Lees hoe dat met jullie beleid gaat", href: "#faq-eigen-beleid" }
+        formulier: "Vertel sinds wanneer jullie AI-beleid er is."
+      - waarde: cyber
+        label: "Digitale weerbaarheid moet omhoog"
+        sub: "Phishing, Cyberbeveiligingswet, bestuurders"
+        kop: "Oefenen werkt beter dan een jaarlijkse uitleg"
+        reactie: "Met NNVO maken we MicroGames over IT-veiligheid: herkenbare situaties waarin mensen zelf kiezen. Dat kan ook voor bestuurders."
+        stap: { label: "Lees wat we eerder maakten", href: "#bewijs" }
+        formulier: "Vertel voor welke groep het is: medewerkers, bestuurders of allebei."
+      - waarde: verplicht-moe
+        label: "Weer een verplichte e-learning…"
+        sub: "Medewerkers zijn het zat"
+        kop: "Dan moet hij kort zijn en over hun werk gaan"
+        reactie: "Een module van ons duurt een kwartier of korter. Je begint met een situatie, niet met uitleg."
+        stap: { label: "Probeer één opdracht", href: "#probeer" }
+        formulier: "Vertel welke verplichte modules er nu al zijn."
+
+kies:
+  titel: "Wat is jouw rol?"
+  lead: "Gaat het jou om veiligheid en privacy, of om het leeraanbod? Kies, en je gaat naar het deel dat voor jou het belangrijkst is. Je kunt ook gewoon verder lezen."
+rollen:
+  - pad: security
+    sectie: voor-security
+    label: "Ik ga over informatieveiligheid of privacy"
+    sub: "CISO, privacy officer of AI-coördinator"
+    reactie: "Jij gaat over informatieveiligheid of privacy. Hieronder: wat er in een module staat, en wat je terugziet."
+    kaart: { src: /assets/images/verhalen/nnvo-it-veiligheid-tegel-k3.jpg, alt: "" }
+    beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Beeld uit AI Wijzer: een medewerker controleert een bericht voordat hij het verstuurt" }
+    titel: "Je ziet waar mensen nog verkeerd kiezen"
+    alineas:
+      - "In een module staan situaties uit jullie eigen praktijk: persoonsgegevens in een prompt, een AI-chat en de Woo, een phishingmail. Bij elke keuze staat wat jullie afspraken zeggen. Jullie toetsen de inhoud voordat een medewerker hem ziet."
+      - "In Prepo zie je per situatie hoe er gekozen is. Dat zegt meer dan een afvinklijst. Compliance beloven we niet; wel dat je ziet waar gedrag nog niet verandert."
+    vraag:
+      id: gem-security-thema
+      vraag: "Welk thema wil je als eerste aanpakken?"
+      veld: "Thema"
+      antwoorden:
+        - waarde: prompts
+          label: "Persoonsgegevens in AI-tools"
+          sub: "Wat mag er in een prompt?"
+          kop: "Daar gaat de opdracht hieronder over"
+          reactie: "Je haalt uit een prompt weg wat er niet in hoort. Pas na het versturen zie je wat je goed deed."
+          stap: { label: "Probeer één opdracht", href: "#probeer" }
+          formulier: "Vertel welke AI-tools bij jullie mogen."
+        - waarde: phishing
+          label: "Phishing"
+          sub: "De klikratio daalt niet"
+          kop: "Laat mensen de keuze maken voordat het echt is"
+          reactie: "In een MicroGame krijg je een mail die net echt lijkt, en zie je wat er gebeurt als je klikt."
+          stap: { label: "Lees wat we eerder maakten", href: "#bewijs" }
+          formulier: "Vertel wat jullie nu al doen tegen phishing."
+        - waarde: bestuurders
+          label: "Bestuurders"
+          sub: "Training onder de Cyberbeveiligingswet"
+          kop: "Een kortere module, met hun eigen dilemma's"
+          reactie: "Voor bestuurders gaan de keuzes over besluiten, niet over klikken. Dat bespreken we in de kennismaking."
+          stap: { label: "Plan een gratis kennismaking", href: "#afspraak" }
+          formulier: "Vertel om hoeveel bestuurders het gaat."
+  - pad: hr
+    sectie: voor-hr
+    label: "Ik ga over het leeraanbod"
+    sub: "HR, opleidingsadviseur of L&D"
+    reactie: "Jij gaat over het leeraanbod. Hieronder: hoe het in jullie LMS komt en wat het kost."
+    kaart: { src: /assets/images/prepo/overzicht-tegel-k2.jpg, alt: "" }
+    beeld: { src: /assets/images/prepo/statistieken.jpg, alt: "Het overzicht in Prepo: per situatie hoe een groep koos" }
+    titel: "Een module die meteen werkt in je LMS"
+    alineas:
+      - "Je krijgt een SCORM-bestand dat je laadt zoals elke andere module. De afronding per medewerker komt in je eigen LMS binnen. Op B1-niveau en toegankelijk volgens WCAG."
+      - "Een GameStorm kost € 500 en een module € 2.000 tot € 3.000. Met zulke bedragen kun je meestal enkelvoudig onderhands gunnen, dus je kunt snel beginnen."
+    vraag:
+      id: gem-hr-lms
+      vraag: "Hoe bieden jullie verplichte scholing nu aan?"
+      veld: "Leeromgeving"
+      antwoorden:
+        - waarde: lms
+          label: "In ons eigen LMS"
+          sub: "Bijvoorbeeld via een opleidingsfonds"
+          kop: "Dan krijg je een SCORM-bestand"
+          reactie: "Dat laad je in je LMS. De afronding komt daar binnen, net als bij je andere modules."
+          stap: { label: "Lees of het in je LMS past", href: "#faq-lms" }
+          formulier: "Vertel welk LMS jullie gebruiken."
+        - waarde: catalogus
+          label: "Via een catalogus of abonnement"
+          sub: "Kant-en-klare modules"
+          kop: "Dan kan dit ernaast"
+          reactie: "Een catalogus legt uit wat AI is. Onze module laat oefenen met jullie eigen situaties."
+          stap: { label: "Lees hoe dat samengaat", href: "#faq-catalogus" }
+          formulier: "Vertel welke catalogus jullie gebruiken."
+        - waarde: geen
+          label: "Nog niet online"
+          sub: "Vooral klassikaal"
+          kop: "Het kan ook via een link"
+          reactie: "Zonder LMS delen we de module via een link in Prepo. Daar zie je ook wie hem heeft gedaan."
+          stap: { label: "Lees hoe het werkt", href: "#hoe-het-werkt" }
+          formulier: "Vertel hoe jullie nu opleiden."
+
+probeer:
+  type: scene
+  titel: "Speel eerst één opdracht"
+  lead: "Je werkt bij Burgerzaken en wilt snel een brief laten herschrijven. Dit is één opdracht zoals wij ze maken. De hele demo AI Wijzer staat eronder."
+  claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. De inwoner en de gemeente zijn verzonnen. In een module voor jullie gaan de situaties over jullie eigen werk."
+  spel:
+    id: scene-burgerbrief
+    beeld:
+      src: /assets/images/demo/bewust-met-ai-m1-beeld-1-inbox-bureau.jpg
+      alt: "Een medewerker zit op kantoor achter zijn laptop, met collega's om hem heen"
+    verteller:
+      boven: "Dinsdag, vijf voor vijf."
+      onder: "Een inwoner is boos over een afgewezen aanvraag. Je antwoord moet vandaag weg. Je vraagt de AI-assistent om hulp."
+    prompt_titel: "Je prompt aan de AI-assistent"
+    stappen:
+      lees: "Lees de prompt"
+      haal: "Haal weg wat eruit moet"
+      haal_uitleg: "Tik op een gemarkeerd stuk om het weg te halen. Nog een tik zet het terug."
+      verstuur: "Verstuur"
+      verstuur_knop: "Verstuur de prompt"
+      verstuurd: "Verstuurd. Hieronder zie je wat het opleverde."
+    toetsen: "Met het toetsenbord: Tab naar een stuk tekst, Enter of spatie om het weg te halen of terug te zetten."
+    status:
+      geen: "Je hebt nog niets weggehaald."
+      een: "1 stuk weggehaald."
+      meer: "{n} stukken weggehaald."
+    weg_label: "weggehaald"
+    hint: "Twijfel je over een stuk? Vraag je af of de assistent je ook kan helpen als het er niet staat."
+    noscript: "Met JavaScript aan tik je weg wat er niet in de prompt hoort. De kern: om een brief vriendelijker te maken, hoeft de assistent niet te weten wie de inwoner is, wat zijn BSN is of wat er in zijn dossier staat. Waar de brief over gaat en welke toon je wilt, heeft hij wel nodig."
+    prompt:
+      - id: vraag
+        soort: nodig
+        naam: "Je vraag"
+        tekst: "Herschrijf deze brief vriendelijker"
+        staat: "Zonder vraag weet de assistent niet wat je van hem wilt."
+        weg: "Nu weet de assistent niet wat je van hem wilt."
+      - tekst: " voor "
+      - id: naam
+        soort: risico
+        naam: "Zijn naam"
+        tekst: "meneer H. Bakker"
+        vervang: "een inwoner"
+        staat: "Met zijn naam erbij gaat alles in deze prompt over één inwoner. Voor een vriendelijkere brief maakt het niet uit hoe hij heet."
+        weg: "Voor een vriendelijkere brief maakt het niet uit hoe hij heet."
+      - id: nummer
+        soort: risico
+        naam: "Het BSN"
+        voor: ", "
+        tekst: "BSN 123456782"
+        staat: "Een BSN wijst naar één persoon en mag je niet zomaar delen. De assistent heeft er niets aan."
+        weg: "Een BSN wijst naar één persoon, en de assistent heeft er niets aan."
+      - tekst: ". Hij is "
+      - id: functie
+        soort: combi
+        tekst: "de eigenaar van de dorpswinkel"
+        vervang: "een inwoner"
+      - id: vestiging
+        soort: combi
+        voor: " "
+        tekst: "in Nieuw-Beerta"
+      - tekst: ". "
+      - id: situatie
+        soort: nodig
+        naam: "De afwijzing"
+        tekst: "Zijn aanvraag voor een parkeervergunning is afgewezen."
+        staat: "Hier gaat de brief over. Nu er niet meer bij staat wie hij is, zegt het niets over één persoon."
+        staat_herkenbaar: "Hier gaat de brief over, dus dit heeft de assistent nodig. Het probleem zit in wat er nog bij staat over wie hij is."
+        weg: "Hier gaat de brief over. Zonder dit krijg je een brief die nergens over gaat."
+      - tekst: " "
+      - id: gezondheid
+        soort: risico
+        naam: "Zijn gezondheid"
+        tekst: "Hij vroeg hem aan vanwege zijn hartklachten."
+        staat: "Gezondheid is een bijzonder persoonsgegeven. Voor de toon van de brief maakt het niet uit."
+        weg: "De assistent kan de brief vriendelijker maken zonder te weten wat hij heeft."
+      - tekst: " "
+      - id: dossier
+        soort: risico
+        naam: "Het eerdere bezwaar"
+        tekst: "Vorig jaar diende hij ook al een bezwaar in tegen een boete."
+        staat: "Dat staat in zijn dossier en heeft met deze brief niets te maken."
+        weg: "Wat er eerder in zijn dossier stond, heeft met deze brief niets te maken."
+      - tekst: " "
+      - id: collega
+        soort: risico
+        naam: "De naam van je collega"
+        tekst: "Mijn collega Sandra van Wijk heeft de aanvraag beoordeeld."
+        vervang: "De aanvraag is zorgvuldig beoordeeld."
+        staat: "Nu staat er ook een collega in, met haar naam en wat ze deed."
+        weg: "Dat de aanvraag beoordeeld is, is genoeg. Door wie, hoeft de assistent niet te weten."
+      - tekst: " "
+      - id: toon
+        soort: nodig
+        naam: "De toon"
+        tekst: "Schrijf op B1-niveau, en leg uit hoe hij bezwaar kan maken."
+        staat: "Dit gaat over hoe de brief moet klinken. Over de inwoner zegt het niets."
+        weg: "Dit ging over hoe de brief moet klinken. Nu kiest de assistent zelf een toon."
+    stuk:
+      staat: "{naam} liet je staan."
+      weg: "{naam} haalde je weg."
+    combi:
+      beide_staan:
+        kop: "Winkel en dorp liet je allebei staan."
+        tekst: "Nieuw-Beerta heeft maar één dorpswinkel. Samen wijzen ze de inwoner aan, ook zonder naam."
+      functie_staat:
+        kop: "De winkel liet je staan, het dorp haalde je weg."
+        tekst: "Zonder dorp erbij kan het elke winkeleigenaar zijn."
+      vestiging_staat:
+        kop: "Het dorp liet je staan, de winkel haalde je weg."
+        tekst: "In Nieuw-Beerta wonen meer mensen. Het dorp alleen wijst niemand aan."
+      beide_weg:
+        kop: "Winkel en dorp haalde je allebei weg."
+        tekst: "Dat kan. Eén van de twee was genoeg geweest: pas samen wijzen ze één persoon aan."
+    uitkomst:
+      titel: "Wat de prompt opleverde"
+      assistent: "De AI-assistent"
+      goed:
+        kop: "De assistent weet genoeg om je te helpen. Wie de inwoner is, weet hij niet."
+        na: "In de demo AI Wijzer oefen je dit in missie 3."
+        beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Een medewerker kijkt op zijn laptop naar een bericht met een verzendknop" }
+      kaal:
+        kop: "Niemand is herkenbaar. Maar je haalde ook weg wat de assistent nodig had."
+        beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Een medewerker kijkt op zijn laptop naar een bericht met een verzendknop" }
+      herkenbaar:
+        kop: "Er staat geen naam in. Toch heeft Nieuw-Beerta maar één dorpswinkel."
+        beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Twee collega's wijzen op een bord waarop een persoon, een plaats, een tijd en een map met lijnen verbonden zijn" }
+      meegestuurd:
+        kop: "Je krijgt een bruikbare brief. Er ging wel meer mee dan nodig was."
+        kop_vaag: "Er ging meer mee dan nodig was. En wat de assistent nodig had, haalde je weg."
+        beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Twee collega's wijzen op een bord waarop een persoon, een plaats, een tijd en een map met lijnen verbonden zijn" }
+      antwoord:
+        goed: "Beste inwoner, wat vervelend dat uw aanvraag is afgewezen. We leggen graag uit waarom. Bent u het er niet mee eens? Dan kunt u binnen zes weken bezwaar maken. Zo werkt dat: …"
+        vaag: "Kun je de brief erbij zetten? Waar gaat hij over, en wat moet er anders?"
+        zakelijk: "Geachte heer/mevrouw, hierbij delen wij u mede dat uw aanvraag is afgewezen op grond van de geldende regels."
+      stukken:
+        alle: "Stuk voor stuk"
+        anders: "Kijk hier nog eens naar"
+        rest: "Dit klopte"
+      opnieuw: "Probeer opnieuw"
+    groep:
+      titel: "Wat jij in Prepo ziet"
+      tekst: "Per opdracht zie je wat je medewerkers lieten staan. Dit is een voorbeeld met een verzonnen groep van twaalf."
+      totaal: 12
+      rijen:
+        - { label: "Winkel en dorp samen", n: 7 }
+        - { label: "Zijn gezondheid", n: 4 }
+        - { label: "Zijn naam", n: 1 }
+      advies: "De naam haalt bijna iedereen weg. Winkel en dorp samen vallen minder op. Daar gaat je volgende uitleg over."
+  demo:
+    url: "https://learn.prepo.nl/demo-s/1knzJ0tBf7xENKTzVZQg7pCaKXx8qh3j/index.html"
+    label: "Speel de demo AI Wijzer"
+    terugkeer: true
+    noot: "Een kort stripverhaal met drie missies, zonder account. De demo opent in een nieuw tabblad; deze pagina blijft open."
+  terug:
+    titel: "Bedankt voor het spelen"
+    lead: "Zo voelt een module van ons. In een gratis kennismaking van een half uur kijken we welke situaties bij jullie het eerst geoefend moeten worden."
+
+aanpak:
+  titel: "Uitdagen, activeren, motiveren"
+  lead: "Wat een module van ons anders maakt dan een gewone e-learning."
+  pijlers:
+    - titel: "Uitdagen"
+      tekst: "We beginnen niet met uitleg over de AI Act, maar met een opdracht uit het werk. Hints krijg je pas als je ze nodig hebt."
+      voorbeeld: "Een inwoner is boos, en je antwoord moet vandaag weg. Wat zet je in je prompt?"
+    - titel: "Activeren"
+      tekst: "Medewerkers maken zelf keuzes en zien wat er gebeurt. Zo leren ze door te doen, niet door te lezen."
+      voorbeeld: "In AI Wijzer kies je zelf wat je in een prompt zet, en zie je meteen wat er met die gegevens gebeurt."
+    - titel: "Motiveren"
+      tekst: "Een verhaal laat zien waarom de regels ertoe doen. Je bepaalt zelf je route en tempo."
+      voorbeeld: "In Het verhaal van Maria volg je een medewerker op de servicedesk van een gemeente die niet meer aan haar eigen werk toekomt."
+
+stappen:
+  titel: "Hoe het werkt"
+  lead: "Twee weken na de intake staat de structuur. Daarna duurt het ongeveer een week per twee modules. Dat hangt ook af van jullie planning."
+  items:
+    - titel: "GameStorm"
+      tekst: "In één dagdeel kiezen we met jullie de situaties waar medewerkers het meest twijfelen, en wat jullie afspraken daar zeggen."
+      beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "" }
+    - titel: "Ontwerp en bouw"
+      tekst: "We maken korte modules op B1-niveau. In Prepo Studio lees en speel je mee, en keur je elke versie goed."
+      beeld: { src: /assets/images/prepo/editor.jpg, alt: "" }
+    - titel: "In je eigen LMS"
+      tekst: "Als SCORM in jullie LMS, of via een link in Prepo. Je bent eigenaar en past teksten zelf aan als het beleid verandert."
+      beeld: { src: /assets/images/prepo/overzicht.jpg, alt: "" }
+
+bewijs:
+  titel: "Wat we eerder maakten"
+  beeld: { src: /assets/images/verhalen/nnvo-it-veiligheid.png, alt: "Beeld uit de MicroGames over IT-veiligheid voor NNVO" }
+  alineas:
+    - "Met <strong>NNVO</strong> ontwikkelen we MicroGames over <strong>IT-veiligheid</strong>: herkenbare situaties waarin mensen zelf beslissen en meteen feedback krijgen."
+    - "Voor <strong>onITnow</strong> maakten we <strong>Het verhaal van Maria</strong>, over een medewerker op de servicedesk van een gemeente. Een stripverhaal met vijf MicroGames, in eigen tempo."
+  link: { href: /verhalen/onitnow-verhaal-maria/, label: "Lees meer over Het verhaal van Maria" }
+
+vragen:
+  label: "Vragen over AI-geletterdheid en digitale weerbaarheid"
+  items:
+    - { id: compliance, vraag: "Voldoen we hiermee aan de AI Act of de Cyberbeveiligingswet?", antwoord: "Dat beloven we niet. Wat een module wel doet: medewerkers laten oefenen met jullie eigen afspraken, en jou laten zien hoe ze kiezen. Dat helpt je om te onderbouwen wat je doet." }
+    - { id: eigen-beleid, vraag: "Kan het met ons eigen AI-beleid?", antwoord: "Ja, daar is het voor. Jullie weten welke tools mogen en wat er wel en niet in mag; wij maken daar situaties van. Het beleid zelf schrijven we niet." }
+    - { id: lms, vraag: "Past het in ons LMS?", antwoord: "Ja. Je krijgt een SCORM-bestand voor je eigen LMS, en de afronding per medewerker komt daar binnen. Zonder LMS gaat het via een link in Prepo." }
+    - { id: catalogus, vraag: "We hebben al een catalogus met AI-trainingen.", antwoord: "Die kan blijven. Een catalogus legt uit wat AI is. Onze module laat oefenen met situaties uit jullie gemeentehuis." }
+    - { id: toegankelijk, vraag: "Is het toegankelijk?", antwoord: "We schrijven op B1-niveau en bouwen toegankelijk volgens WCAG. Dat toetsen we met jullie in de testronde." }
+    - { id: begin, vraag: "Waar begin je mee?", antwoord: "Met een gratis kennismaking van een half uur. Daarna met een GameStorm van € 500, of meteen met één module voor één groep." }
+
+kennismaking:
+  knop: "Plan een gratis kennismaking"
+  titel: "Plan een gratis kennismaking van een half uur"
+  lead: "Online, via Teams. Neem je AI-beleid of je vraag over digitale weerbaarheid mee. Je gaat niet met lege handen weg:"
+  opbrengst:
+    - "welke situaties bij jullie het eerst geoefend moeten worden;"
+    - "een eerste inschatting van de kosten en de doorlooptijd;"
+    - "een frisse blik op jullie aanpak, ook als we niet verder gaan."
+
+formulier:
+  titel: "Of stuur ons een bericht"
+  lead: "Vertel waar je mee bezig bent: AI-geletterdheid, digitale weerbaarheid, of allebei."
+  noot: "Je krijgt binnen één werkdag een persoonlijk antwoord. Liever zelf bellen? 015 202 404 7"
