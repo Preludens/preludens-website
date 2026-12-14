@@ -62,3 +62,25 @@ d:
   bewijs:
     src: /assets/images/verhalen/basis-koeltechniek-video-poster.jpg
     alt: "Titelbeeld van Basis Koeltechniek"
+
+# Prijzen voor format E (_includes/varianten/pagina-e.html), voor alle
+# casuspagina's hetzelfde. Een casus kan ze overschrijven met een eigen
+# `prijzen` in _data/casussen/<casus>.yml. Bron: Operationele marketing
+# strategie (SharePoint CRM › Marketing), akkoord Jan-Willem 9 december 2026.
+prijzen:
+  titel: "Wat het kost"
+  lead: "Vaste prijzen per onderdeel. Je weet vooraf wat je betaalt."
+  items:
+    - titel: "GameStorm"
+      bedrag: "€ 500"
+      eenheid: "één dagdeel"
+      tekst: "We scherpen samen je leervraag, je doelgroep en de gewenste impact aan. Je gaat naar huis met een eerste verhaallijn. Kies je daarna voor ons, dan verrekenen we het bedrag."
+    - titel: "Basismodule"
+      bedrag: "€ 2.000"
+      eenheid: "per module"
+      tekst: "Een interactieve e-learning met toets, gebouwd in Articulate Rise of als SCORM voor je eigen LMS."
+    - titel: "Premium module"
+      bedrag: "€ 3.000"
+      eenheid: "per module"
+      tekst: "Een MicroGame of dilemma: deelnemers maken keuzes in situaties uit hun werk en krijgen feedback op elke keuze."
+  noot: "Bij een training van een uur (vier of vijf modules) is de intake gratis. Na oplevering krijg je drie maanden support. Werk je met ons over minstens drie jaar samen, dan krijg je tot 33% korting."

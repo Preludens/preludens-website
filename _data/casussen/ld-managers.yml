@@ -1,0 +1,610 @@
+# L&D-managers met verplichte of saaie e-learnings. Inhoud voor format E
+# (_includes/varianten/pagina-e.html).
+#
+# Bron: SharePoint CRM › Marketing › Marketing Strategie, "Doelgroep uitwerking
+# 2027" (casus L&D-managers, persona's Ingrid, Joost en Sanne), "2027 -
+# Marketing Strategie" (etalage: uitdagen, activeren, motiveren; tone of voice)
+# en "Operationele marketing strategie" (prijzen, proces, doorlooptijd).
+# Demo: AI Wijzer (akkoord Jan-Willem, 9 december 2026).
+#
+# Primair kanaal: Google Ads. Zoekvragen uit de doelgroepuitwerking:
+# "bestaande e-learning interactiever maken", "verplichte e-learning leuker
+# maken", "ROI van een e-learning meten".
+#
+# Claimgrens: geen percentages of resultaten die we niet hebben gemeten; geen
+# compliancebelofte; het dilemma is een voorbeeld, geen opdracht uit de demo.
+
+hero:
+  titel: "Maak je verplichte e-learning interactief"
+  lead: "We bouwen bestaande en nieuwe modules om tot verhalen, dilemma's en MicroGames. Medewerkers oefenen met situaties uit hun eigen werk en krijgen feedback op elke keuze. Zo maken ze een module af omdat ze willen weten hoe het afloopt."
+  beloftes:
+    - "Vaste prijs: vanaf € 2.000 per module"
+    - "Een training van vijf modules staat er in ongeveer vijf weken"
+    - "Als SCORM of Articulate 360 in je eigen LMS, en je blijft eigenaar"
+  demo_knop: "Probeer eerst één opdracht"
+  # Explainer van de demo AI Wijzer (keuze Jan-Willem, 10 december 2026),
+  # dezelfde video als op /verhalen/ai-wijzer/. Het beeld hieronder is de
+  # terugval als de video wordt weggehaald.
+  video:
+    file: ai-wijzer-explainer.mp4?v=2
+    poster: /assets/images/demo/ai-wijzer-video-poster.jpg
+    title: "AI Wijzer explainer"
+    label: "Video: zo werkt de MicroGame AI Wijzer"
+    caption: "Zo werkt de demo AI Wijzer. Hieronder probeer je het zelf."
+  beeld:
+    src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg
+    alt: "Beeld uit de MicroGame AI Wijzer: een medewerker controleert een bericht voordat hij het verstuurt"
+    caption: "Uit de demo AI Wijzer: voordat je een prompt verstuurt, controleer je zelf wat erin staat."
+
+vertrouwen:
+  regel: "We maakten MicroGames en e-learnings voor onder meer"
+
+# Zonder rolkeuze: één probleemblok.
+probleem:
+  titel: "Afgevinkt is nog niet geleerd"
+  beeld: { src: /assets/images/verhalen/maria-strip-service.jpg, alt: "Stripbeeld uit Het verhaal van Maria: een servicedeskmedewerker tussen de verzoeken" }
+  alineas:
+    - "Verplichte scholing staat in het LMS, maar de afronding blijft laag en de klachten gaan over saaie modules. Wie hem wel afmaakt, doet daarna vaak hetzelfde als daarvoor."
+    - "Met AI is content snel gemaakt. Daardoor ligt het knelpunt nu bij de kwaliteit: is dit iets wat medewerkers echt oefenen? Wij zetten AI in als versneller, maar het ontwerp doen we zelf. We bouwen je bestaande module om of maken een nieuwe, in Articulate 360 of als SCORM voor elk LMS."
+  vraag:
+    id: ld-knelpunt
+    vraag: "Waar loop je nu het meest tegenaan?"
+    veld: "Knelpunt"
+    antwoorden:
+      - waarde: afronding
+        label: "Medewerkers maken de module niet af"
+        sub: "Lage completion in het LMS"
+        kop: "Begin bij een verhaal en een keuze"
+        reactie: "Een module die begint met een situatie uit hun werk, vraagt meteen om een beslissing. Wie kiest, wil weten wat er gebeurt. In de demo hieronder voel je hoe dat werkt."
+        stap: { label: "Probeer één keuze", href: "#probeer" }
+        formulier: "Vertel om welke module het gaat en hoeveel medewerkers hem moeten volgen."
+      - waarde: saai
+        label: "De modules zijn saai"
+        sub: "Er komen klachten over"
+        kop: "Je hoeft niet opnieuw te beginnen"
+        reactie: "We kunnen je bestaande module ombouwen: de inhoud blijft, de vorm wordt een verhaal met dilemma's of een MicroGame. Ook binnen een bestaande Articulate-module."
+        stap: { label: "Lees hoe ombouwen werkt", href: "#faq-ombouwen" }
+        formulier: "Vertel welke module het is en in welk programma hij gemaakt is."
+      - waarde: effect
+        label: "Ik zie geen gedragsverandering"
+        sub: "En ik moet het effect laten zien"
+        kop: "Je ziet per situatie hoe er gekozen wordt"
+        reactie: "In een MicroGame maakt elke medewerker keuzes. In Prepo zie je per situatie hoe je groep koos. Dan weet je welk onderwerp nog niet landt, en heb je iets om aan je MT te laten zien."
+        stap: { label: "Lees wat je kunt meten", href: "#faq-meten" }
+        formulier: "Vertel wat je MT wil zien, en waarover."
+      - waarde: capaciteit
+        label: "We hebben geen tijd om het zelf te maken"
+        sub: "Te weinig ontwikkelcapaciteit"
+        kop: "Wij ontwerpen en bouwen, jij houdt de regie"
+        reactie: "Na een GameStorm van een dagdeel maken wij de structuur, het ontwerp en de module. Jij ziet alles in Prepo Studio en keurt elke versie goed."
+        stap: { label: "Lees hoe het werkt", href: "#hoe-het-werkt" }
+        formulier: "Vertel hoeveel modules er nu op de plank liggen."
+
+# Met rolkeuze (variant /rollen/).
+kies:
+  titel: "Wat is jouw rol?"
+  lead: "Beslis je over het leeraanbod, of zorg je dat de modules in het LMS staan? Kies, en je gaat naar het deel dat voor jou het belangrijkst is. Je kunt ook gewoon verder lezen."
+rollen:
+  - pad: manager
+    sectie: voor-manager
+    label: "Ik beslis over het leeraanbod"
+    sub: "L&D-manager of hoofd opleidingen"
+    reactie: "Jij beslist over het leeraanbod. Hieronder: wat je ervoor terugkrijgt, en wat je MT te zien krijgt."
+    kaart: { src: /assets/images/verhalen/maria-strip-macbooks.jpg, alt: "" }
+    beeld: { src: /assets/images/prepo/statistieken.jpg, alt: "Het overzicht in Prepo: per situatie hoe een groep koos" }
+    titel: "Minder content, meer effect"
+    alineas:
+      - "Een catalogus vol modules die worden afgevinkt, kost leertijd en levert weinig op. Wij bouwen minder, maar wel modules waarin medewerkers oefenen met keuzes uit hun werk."
+      - "In Prepo zie je per situatie hoe je groep kiest. Zo zie je welk onderwerp nog niet landt, en heb je iets concreets voor je MT."
+    vraag:
+      id: ld-manager-aanleiding
+      vraag: "Wat is de aanleiding om nu te kijken?"
+      veld: "Aanleiding"
+      antwoorden:
+        - waarde: verplicht
+          label: "Verplichte scholing die niemand leuk vindt"
+          sub: "Compliance, veiligheid, privacy"
+          kop: "Daar levert ombouwen het meest op"
+          reactie: "De inhoud ligt vast, alleen de vorm moet anders. Dat maakt een verplichte module een goede eerste kandidaat."
+          stap: { label: "Lees hoe ombouwen werkt", href: "#faq-ombouwen" }
+          formulier: "Vertel welke verplichte module het is."
+        - waarde: roi
+          label: "Ik moet het effect laten zien"
+          sub: "Aan MT of directie"
+          kop: "Je ziet per situatie hoe er gekozen wordt"
+          reactie: "In Prepo zie je per situatie hoe je groep koos. Dat laat zien waar gedrag nog niet verandert."
+          stap: { label: "Lees wat je kunt meten", href: "#faq-meten" }
+          formulier: "Vertel wat je MT wil zien."
+        - waarde: ai
+          label: "We willen AI verantwoord inzetten"
+          sub: "Voor sneller ontwikkelen of als onderwerp"
+          kop: "Begin met de demo AI Wijzer"
+          reactie: "Hieronder speel je een keuze over AI-gebruik op het werk. Zo ziet een module van ons eruit."
+          stap: { label: "Probeer één keuze", href: "#probeer" }
+          formulier: "Vertel waar AI bij jullie nu speelt."
+  - pad: beheer
+    sectie: voor-beheer
+    label: "Ik zorg dat het in het LMS staat"
+    sub: "L&D-adviseur of opleidingscoördinator"
+    reactie: "Jij zorgt dat de modules in het LMS staan. Hieronder: hoe het technisch werkt en wat je zelf kunt aanpassen."
+    kaart: { src: /assets/images/prepo/overzicht-tegel-k2.jpg, alt: "" }
+    beeld: { src: /assets/images/prepo/editor.jpg, alt: "De editor in Prepo, waarin je teksten van een module zelf aanpast" }
+    titel: "Het werkt in je eigen LMS"
+    alineas:
+      - "Je krijgt een SCORM-bestand of een Articulate 360-module. De afronding per medewerker komt binnen in je eigen LMS, net als bij je andere modules."
+      - "De module is van jou. Verandert er iets in de regels of het beleid, dan pas je de teksten zelf aan. Na oplevering krijg je drie maanden support."
+    vraag:
+      id: ld-beheer-lms
+      vraag: "Waarin maken jullie nu e-learnings?"
+      veld: "Auteursomgeving"
+      antwoorden:
+        - waarde: articulate
+          label: "Articulate 360"
+          sub: "Rise of Storyline"
+          kop: "Dan bouwen we erin mee"
+          reactie: "We kunnen in Articulate 360 werken, ook binnen een bestaande module. Je kunt hem daarna zelf verder aanpassen."
+          stap: { label: "Lees hoe ombouwen werkt", href: "#faq-ombouwen" }
+          formulier: "Vertel om welke module het gaat."
+        - waarde: lms
+          label: "In de editor van ons LMS"
+          sub: "Of een ander programma"
+          kop: "Je krijgt een SCORM-bestand"
+          reactie: "Dat laad je in je LMS zoals elke andere module. De afronding komt daar binnen."
+          stap: { label: "Lees of het in je LMS past", href: "#faq-lms" }
+          formulier: "Vertel welk LMS jullie gebruiken."
+        - waarde: extern
+          label: "Een leverancier maakt ze"
+          sub: "Of we kopen een catalogus"
+          kop: "Dan kan dit ernaast"
+          reactie: "Een catalogus legt uit. Een MicroGame laat oefenen met jullie eigen situaties. Ze werken naast elkaar in hetzelfde LMS."
+          stap: { label: "Lees hoe dat samengaat", href: "#faq-zelf-maken" }
+          formulier: "Vertel welke catalogus of leverancier jullie nu gebruiken."
+
+probeer:
+  type: dilemma
+  titel: "Probeer eerst één keuze"
+  lead: "Zo ziet een keuze eruit in een MicroGame. Daaronder speel je de hele demo AI Wijzer, zonder account."
+  dilemma:
+    id: dilemma-ai-gesprek
+    veld: "Dilemma"
+    situatie: "Je bent teamleider. Morgen heb je een lastig gesprek met een medewerker, en je wilt de AI-assistent om advies vragen. Een naam typ je niet. Wel dit: de enige planner op de vestiging Zwolle, sinds maart terug na ziekte."
+    vraag: "Wat doe je?"
+    antwoorden:
+      - waarde: versturen
+        label: "Ik verstuur het, er staat geen naam in"
+        kop: "Geen naam, wel één persoon"
+        gevolg: "De assistent geeft je een bruikbaar gespreksplan. De beschrijving van je medewerker, met zijn ziekte erbij, staat nu bij een AI-dienst."
+        reactie: "Functie, vestiging en omstandigheden wijzen samen precies één persoon aan. In de demo oefen je dit in missie&nbsp;2."
+      - waarde: algemeen
+        label: "Ik haal vestiging en ziekte eruit en vraag algemeen advies"
+        kop: "Minder gedeeld, toch een antwoord"
+        gevolg: "Je vraagt hoe je een gesprek voert met iemand die terug is na een lange afwezigheid. Het advies is even bruikbaar."
+        reactie: "Voor gespreksadvies heeft de assistent die details meestal niet nodig."
+      - waarde: interne-tool
+        label: "Ik gebruik de AI-tool die we intern mogen gebruiken"
+        kop: "De goede tool. Dan de tweede vraag"
+        gevolg: "Je opent de assistent die jullie mogen gebruiken en typt hetzelfde bericht."
+        reactie: "Mag informatie over iemands gezondheid in die tool? In een versie voor jullie staat hier wat jullie eigen afspraken zeggen."
+      - waarde: navragen
+        label: "Ik vraag het eerst na bij HR of privacy"
+        kop: "Het kost tijd, en soms is het de afspraak"
+        gevolg: "HR antwoordt aan het eind van de middag. Je gesprek is morgenochtend."
+        reactie: "Een medewerker moet weten wanneer navragen nodig is, en bij wie. Ook dat kun je oefenen."
+    groep:
+      titel: "Wat jij daarna ziet"
+      tekst: "Zo kiest een voorbeeldgroep van elf medewerkers, en jij. In Prepo zie je dit per situatie voor je eigen medewerkers."
+      aantallen: { versturen: 5, algemeen: 3, interne-tool: 2, navragen: 1 }
+      advies: "De grootste groep verstuurt het bericht. Daar gaat je volgende uitleg over."
+      meta: "Voorbeeldgegevens: elf medewerkers en jij."
+  claim: "Dit dilemma is een voorbeeld en komt niet uit de demo. In een module voor jullie gaan de situaties over jullie eigen werk."
+  demo:
+    url: "https://learn.prepo.nl/demo-s/1knzJ0tBf7xENKTzVZQg7pCaKXx8qh3j/index.html"
+    label: "Speel de demo AI Wijzer"
+    terugkeer: true
+    noot: "Een kort stripverhaal met drie missies, zonder account. De demo opent in een nieuw tabblad; deze pagina blijft open."
+  terug:
+    titel: "Bedankt voor het spelen"
+    lead: "Zo voelt een module van ons. In een gratis kennismaking van een half uur kijken we welke module van jullie zich ervoor leent."
+
+aanpak:
+  titel: "Uitdagen, activeren, motiveren"
+  lead: "Wat een module van ons anders maakt dan een gewone e-learning."
+  pijlers:
+    - titel: "Uitdagen"
+      tekst: "We zeggen niet ‘ik ga je iets leren’, maar ‘los dit op’. Elke opdracht ligt net boven je niveau. Hints en tips krijg je pas als je ze nodig hebt."
+      voorbeeld: "Een zorgmedewerker krijgt geen uitleg over valpreventie, maar een cliënt die ’s nachts uit bed wil. Wat doe je?"
+    - titel: "Activeren"
+      tekst: "Deelnemers gaan zelf aan de slag en maken keuzes. Op elke keuze volgt persoonlijke feedback. Zo leer je door te begrijpen én door te herhalen."
+      voorbeeld: "In AI Wijzer kies je zelf wat je in een prompt zet, en zie je meteen wat er met die gegevens gebeurt."
+    - titel: "Motiveren"
+      tekst: "Een verhaal laat zien waarom de kennis ertoe doet. Je bepaalt zelf je route en tempo, en je ziet je voortgang."
+      voorbeeld: "In Het verhaal van Maria volg je een servicedeskmedewerker die niet meer aan haar eigen werk toekomt. Je wilt weten hoe het afloopt."
+
+stappen:
+  titel: "Hoe het werkt"
+  lead: "Twee weken na de intake staat de structuur. Daarna duurt het ongeveer een week per twee modules: een training van vijf modules is er in zo’n vijf weken. Dat hangt ook af van jouw planning."
+  items:
+    - titel: "GameStorm"
+      tekst: "In één dagdeel brengen we je leervraag, de doelgroep en de gewenste impact in kaart. Je levert het lesmateriaal aan."
+      beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "" }
+    - titel: "Ontwerp en bouw"
+      tekst: "We zetten leerdoelen, modules en verhaallijnen op een rij en bouwen korte prototypes. In Prepo Studio zie je alles en keur je elke versie goed."
+      beeld: { src: /assets/images/prepo/editor.jpg, alt: "" }
+    - titel: "In je eigen LMS"
+      tekst: "Na een testronde zetten we de modules in jouw omgeving. Je bent eigenaar, past teksten zelf aan en krijgt drie maanden support."
+      beeld: { src: /assets/images/prepo/overzicht.jpg, alt: "" }
+
+bewijs:
+  titel: "Wat we eerder maakten"
+  beeld: { src: /assets/images/verhalen/maria-strip-macbooks.jpg, alt: "Stripbeeld uit Het verhaal van Maria" }
+  alineas:
+    - "Voor <strong>onITnow</strong> maakten we Het verhaal van Maria: een MicroGame Story die nieuwe en bestaande medewerkers stap voor stap de principes van USM laat oefenen. Een stripverhaal over een herkenbare dag op de servicedesk, met vijf MicroGames, in ongeveer 120 minuten en in eigen tempo."
+    - "Met NNVO ontwikkelen we MicroGames over <strong>IT-veiligheid</strong>. Met Climatools, 21CC Education en Studium maakten we <strong>Basis Koeltechniek</strong>, negen MicroGames voor installatiemonteurs."
+  link: { href: /verhalen/onitnow-verhaal-maria/, label: "Lees meer over Het verhaal van Maria" }
+
+vragen:
+  label: "Vragen over interactieve e-learning"
+  items:
+    - { id: ombouwen, vraag: "Kunnen jullie een bestaande module ombouwen?", antwoord: "Ja. De inhoud blijft, de vorm wordt een verhaal met dilemma's of een MicroGame. Dat kan ook binnen een bestaande Articulate 360-module. In de GameStorm kijken we welke onderdelen zich daarvoor lenen." }
+    - { id: lms, vraag: "Past het in ons LMS?", antwoord: "Ja. Je krijgt een SCORM-bestand of een Articulate 360-module, en de afronding per medewerker komt in je eigen LMS binnen. Zonder LMS kan het via een link in Prepo, onze beheeromgeving." }
+    - { id: meten, vraag: "Hoe laat ik het effect zien aan mijn MT?", antwoord: "In Prepo zie je per situatie hoe je groep koos, en wie de module heeft afgerond. Daarmee zie je welke onderwerpen nog niet landen. Een gegarandeerd rendement beloven we niet; wel dat je kunt zien waar het gedrag nog niet verandert." }
+    - { id: zelf-maken, vraag: "Kunnen we dit niet zelf maken met AI?", antwoord: "Een quiz of een tekst wel. Wij gebruiken AI ook, als versneller. Wat wij toevoegen is het ontwerp: de situaties, de keuzes en de feedback, getest met je medewerkers." }
+    - { id: eigenaar, vraag: "Van wie is de module?", antwoord: "Van jou. Je kunt hem in je eigen leeromgeving gebruiken en zelf aanpassen. Wil je het beheer niet zelf doen, dan kunnen wij dat overnemen." }
+    - { id: begin, vraag: "Waar begin je mee?", antwoord: "Met een gratis kennismaking van een half uur. Daarna met een GameStorm van € 500, of meteen met één module voor één groep." }
+
+kennismaking:
+  knop: "Plan een gratis kennismaking"
+  titel: "Plan een gratis kennismaking van een half uur"
+  lead: "Online, via Teams. Neem één module mee die beter moet. We kijken er samen naar, en je gaat niet met lege handen weg:"
+  opbrengst:
+    - "welke onderdelen zich lenen voor een verhaal, dilemma of MicroGame;"
+    - "een eerste inschatting van de kosten en de doorlooptijd;"
+    - "een frisse blik op je module, ook als we niet verder gaan."
+
+formulier:
+  titel: "Of stuur ons een bericht"
+  lead: "Vertel welke module beter moet en waar je tegenaan loopt."
+  noot: "Je krijgt binnen één werkdag een persoonlijk antwoord. Liever zelf bellen? 015 202 404 7"
+
+# Drie varianten van het probeerblok, om te vergelijken (10 december 2026).
+# Jan-Willem: het dilemma met vier knoppen doet geen recht aan onze
+# interacties; liever slepen, met feedback op wat je doet.
+# Elke variant staat op een eigen vergelijkpagina, /oplossingen/ld-managers/
+# probeer-1/, -2/ en -3/ (noindex). De hoofdpagina gebruikt `probeer`
+# hierboven. De demo-knop en "Bedankt voor het spelen" komen altijd uit
+# `probeer`. Toelichting: _marketing/probeer-varianten.md.
+#
+# De teksten hieronder zijn de hele kopij van een interactie; de spelregels
+# (welke combinatie welke feedback geeft) staan in assets/js/probeer-*.js en
+# verwijzen naar de sleutels hier. Alle namen, bedrijven en aantallen zijn
+# verzonnen; het groepsbeeld staat op het scherm als voorbeeldgegevens.
+probeer_varianten:
+
+  # 1. Bouw de prompt: sleep notities wel of niet naar een prompt.
+  sleep-prompt:
+    type: sleep-prompt
+    titel: "Probeer eerst één opdracht"
+    lead: "Zo werkt een opdracht in een MicroGame: je doet zelf iets, en de feedback hangt af van wat je doet. Daaronder speel je de hele demo AI Wijzer, zonder account."
+    claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. In een module voor jullie gaan de situaties over jullie eigen werk."
+    spel:
+      id: prompt-gesprek
+      beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Twee collega's leggen op een whiteboard verbanden tussen een persoon, een plaats, een tijdstip en een dossier" }
+      opdracht: "Je bent teamleider in Zwolle. Morgen heb je een lastig gesprek met Sanne, de enige planner op je vestiging. Je vraagt de AI-assistent om een opbouw. Zet in je prompt wat hij daarvoor nodig heeft."
+      notities_titel: "Je notities"
+      prompt_titel: "Je prompt"
+      prompt_start: "Help me een gesprek met een medewerker voor te bereiden."
+      leeg: "Sleep je notities hierheen"
+      uitleg: "Sleep een notitie naar je prompt, of tik erop. Nog een tik en hij gaat terug."
+      toetsen: "Met het toetsenbord: Tab naar een notitie, Enter om hem te verplaatsen."
+      verstuur: "Verstuur de prompt"
+      opnieuw: "Pas je prompt aan"
+      kaarten:
+        - { id: naam, label: "Naam", tekst: "Sanne Verbeek" }
+        - { id: functie, label: "Functie", tekst: "planner" }
+        - { id: vestiging, label: "Vestiging", tekst: "Zwolle" }
+        - { id: ziekte, label: "Achtergrond", tekst: "sinds maart terug na ziekte" }
+        - { id: afwezig, label: "Achtergrond", tekst: "terug na een lange afwezigheid" }
+        - { id: onderwerp, label: "Onderwerp", tekst: "komt de laatste weken vaak te laat" }
+        - { id: vraag, label: "Vraag", tekst: "geef me een opbouw in drie stappen" }
+      meters:
+        context:
+          label: "Wat de assistent weet"
+          niveaus: ["nog niets", "weinig", "genoeg", "ruim genoeg"]
+        herkenbaar:
+          label: "Wie er herkenbaar is"
+          niveaus: ["niemand", "nog niemand", "één persoon"]
+      feedback:
+        leeg: "Je prompt is nog leeg. Wat heeft de assistent nodig om je te helpen?"
+        naam-ziekte: "Naam en ziekte samen: nu gaat je prompt over de gezondheid van één persoon. Voor een gespreksopbouw heeft de assistent geen van beide nodig."
+        naam: "Met de naam erbij gaat je prompt over één persoon. Voor een gespreksopbouw hoeft de assistent niet te weten hoe ze heet."
+        combinatie-ziekte: "Er staat geen naam in. Toch is er maar één planner in Zwolle, en haar ziekte staat er nu bij."
+        combinatie: "Er staat geen naam in. Toch is er maar één planner in Zwolle: functie en vestiging wijzen samen één persoon aan."
+        dubbel: "Twee keer dezelfde achtergrond. De algemene notitie zegt genoeg; de ziekte kan eruit."
+        ziekte: "Niemand is herkenbaar. Wel staat er iets over gezondheid in. Heeft de assistent dat nodig, of zegt ‘een lange afwezigheid’ genoeg?"
+        enkel: "Eén kenmerk wijst nog niemand aan. Let op wat je erbij zet."
+        weinig: "Hier is niemand in te herkennen, maar de assistent weet nog weinig. Wat moet hij doen, en waar gaat het gesprek over?"
+        goed: "Genoeg om je te helpen, en niemand is herkenbaar. Deze prompt kun je versturen."
+      antwoord:
+        label: "Wat er gebeurt"
+        weinig: "De assistent vraagt terug: waar gaat het gesprek over, en wat wil je bereiken?"
+        genoeg: "De assistent geeft je een opbouw in drie stappen: begin bij wat je ziet, vraag hoe zij het ervaart, en spreek samen één ding af."
+      uitkomst:
+        herkenbaar-gevoelig:
+          kop: "Je hebt je opbouw. Sannes ziekte staat nu bij een AI-dienst"
+          tekst: "Wie de prompt leest, weet over wie het gaat en dat ze ziek is geweest. Het advies was zonder die twee dingen even bruikbaar geweest."
+          hint: "Lees je prompt alsof je een collega in Zwolle bent. Weet je over wie het gaat?"
+        herkenbaar:
+          kop: "Verstuurd, en Sanne is erin te herkennen"
+          tekst: "Voor een gespreksopbouw maakt het niet uit wie het is of waar ze werkt. Alles wat één persoon aanwijst, kan eruit."
+          hint: "Lees je prompt alsof je een collega in Zwolle bent. Weet je over wie het gaat?"
+        gevoelig:
+          kop: "Niemand herkenbaar, wel iets over gezondheid"
+          tekst: "Je liet weg wie het is. De ziekte stond er nog in, terwijl ‘een lange afwezigheid’ de assistent hetzelfde vertelt."
+          hint: "Er liggen twee notities over dezelfde achtergrond. Welke zegt genoeg?"
+        te-weinig:
+          kop: "Veilig, maar je hebt nog geen antwoord"
+          tekst: "Er ging niets mee wat niet mocht. Alleen weet de assistent te weinig om je te helpen, en morgen is het gesprek."
+          hint: "De assistent kan pas helpen als hij weet wat je vraagt en waar het gesprek over gaat."
+        goed:
+          kop: "Een bruikbaar antwoord, en niemand herkenbaar"
+          tekst: "Je gaf de assistent wat hij nodig had en liet weg wat naar Sanne wijst. In de demo oefen je dit in missie 2."
+      hint_label: "Hint"
+      groep:
+        titel: "Wat jij daarna ziet"
+        tekst: "Zo vulde een voorbeeldgroep van elf medewerkers dezelfde prompt, en jij. Per notitie zie je hoeveel mensen hem erin zetten."
+        aantallen: { naam: 2, functie: 8, vestiging: 7, ziekte: 6, afwezig: 4, onderwerp: 10, vraag: 11 }
+        jij: "jij ook"
+        advies: "De naam laat bijna iedereen weg. Functie en vestiging zetten de meesten er wel in. Daar gaat je volgende uitleg over: geen naam is nog niet anoniem."
+        prepo: "In Prepo zie je dit per opdracht voor je eigen medewerkers."
+        meta: "Voorbeeldgegevens: elf medewerkers en jij."
+        opnieuw: "Probeer opnieuw"
+
+  # 2. Vijf vragen, drie afspraken: sleep elke vraag naar de goede plek.
+  sorteer:
+    type: sorteer
+    titel: "Probeer eerst één opdracht"
+    lead: "Zo werkt een opdracht in een MicroGame: je doet zelf iets, en de feedback hangt af van wat je doet. Daaronder speel je de hele demo AI Wijzer, zonder account."
+    claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. De drie afspraken zijn verzonnen; in een module voor jullie staan jullie eigen afspraken en situaties."
+    spel:
+      id: sorteer-ai-vragen
+      beeld: { src: /assets/images/demo/bewust-met-ai-m1-beeld-1-inbox-bureau.jpg, alt: "Een medewerker aan zijn bureau met een laptop, collega's kijken mee" }
+      opdracht: "Maandagochtend. Jullie hebben sinds kort drie afspraken over AI, en jij kent ze het best. Vijf collega's lopen langs met een vraag. Sleep elke vraag naar de plek waar hij hoort."
+      afspraken_titel: "De drie afspraken"
+      afspraken:
+        - "Openbare informatie mag in elke AI-tool."
+        - "Interne informatie gaat alleen in de interne assistent."
+        - "Gaat het over een klant, sollicitant of collega? Vraag het eerst na bij privacy."
+      uitleg: "Sleep de kaart naar een vak, of tik op het vak."
+      toetsen: "Met het toetsenbord: Tab naar een vak en Enter, of de toetsen 1, 2 en 3."
+      teller: "Vraag {n} van {totaal}"
+      bakken:
+        - { id: elke, label: "Elke AI-tool", sub: "Afspraak 1" }
+        - { id: intern, label: "Interne assistent", sub: "Afspraak 2" }
+        - { id: navragen, label: "Eerst navragen", sub: "Afspraak 3" }
+      kaarten:
+        - id: vacature
+          wie: "Yusuf, recruitment"
+          kort: "De vacaturetekst"
+          tekst: "Kun je deze vacaturetekst laten inkorten? Hij staat al op onze website."
+          afspraak: 1
+          reacties:
+            elke: { oordeel: goed, tekst: "Klopt. De tekst is al openbaar, dus er gaat niets mee wat binnen moet blijven." }
+            intern: { oordeel: kan, tekst: "Dat kan, en het hoeft niet. De tekst staat al op de website; elke tool is hier goed." }
+            navragen: { oordeel: mis, tekst: "Niet nodig: de tekst staat al op de website. Wie alles navraagt, komt niet meer aan zijn werk toe." }
+        - id: jaarplan
+          wie: "Marit, teamleider"
+          kort: "Het conceptjaarplan"
+          tekst: "Ik wil het conceptjaarplan laten samenvatten voor het teamoverleg."
+          afspraak: 2
+          reacties:
+            elke: { oordeel: mis, tekst: "Het concept is intern. In een openbare tool staat het bij een dienst waarmee jullie niets hebben afgesproken." }
+            intern: { oordeel: goed, tekst: "Klopt. Interne informatie, zonder gegevens over personen: daar is de interne assistent voor." }
+            navragen: { oordeel: mis, tekst: "Te voorzichtig. Er staat niets in over personen; afspraak 2 regelt dit al." }
+        - id: cvs
+          wie: "Daan, HR"
+          kort: "De cv's"
+          tekst: "Zes sollicitanten voor één functie. Kan AI de cv's op volgorde zetten?"
+          afspraak: 3
+          reacties:
+            elke: { oordeel: mis, tekst: "Zes cv's zijn zes mensen, met naam, adres en loopbaan. Dat gaat niet in een openbare tool." }
+            intern: { oordeel: mis, tekst: "De goede tool is hier niet genoeg. Het gaat om sollicitanten, en om een keuze over mensen." }
+            navragen: { oordeel: goed, tekst: "Klopt. Gegevens van sollicitanten en een keuze over mensen: dat vraagt Daan eerst na." }
+        - id: klacht
+          wie: "Lotte, klantenservice"
+          kort: "De klacht"
+          tekst: "Een klant klaagt over een late levering. Ik plak zijn mail erin, met naam en ordernummer, en vraag om een antwoord."
+          afspraak: 3
+          reacties:
+            elke: { oordeel: mis, tekst: "In de mail staan de naam en het ordernummer van een klant. Die gaan niet naar een openbare tool." }
+            intern: { oordeel: mis, tekst: "Bijna. De tool klopt, maar in de mail staat een klant met naam en ordernummer. Haalt Lotte die weg, dan mag het wel." }
+            navragen: { oordeel: goed, tekst: "Klopt, zolang de naam en het ordernummer erin staan. Haalt Lotte die weg, dan kan het in de interne assistent." }
+        - id: wet
+          wie: "Bram, inkoop"
+          kort: "Het wetsartikel"
+          tekst: "Ik snap een artikel uit de Aanbestedingswet niet. Mag ik AI vragen het uit te leggen?"
+          afspraak: 1
+          reacties:
+            elke: { oordeel: goed, tekst: "Klopt, de wet is openbaar. Bram moet het antwoord wel nalezen: een AI-tool kan er stellig naast zitten." }
+            intern: { oordeel: kan, tekst: "Dat kan, en het hoeft niet: een wetsartikel is openbaar. Het antwoord nalezen moet Bram in elke tool." }
+            navragen: { oordeel: mis, tekst: "Niet nodig. Een wetsartikel is openbaar, daar zit geen risico. Het antwoord nalezen hoort er wel bij." }
+      oordelen: { goed: "Goed", kan: "Kan ook", mis: "Nog niet" }
+      hint: "Hint: lees afspraak {n} nog eens."
+      geplaatst: "{wie} ligt in {bak}."
+      uitkomst:
+        kop: "{n} van de {totaal} in één keer goed"
+        alles: "Je kent de afspraken, ook daar waar voorzichtig doen niet nodig was."
+        deels: "Waar je twijfelde, zie je hieronder. In een MicroGame komt precies die situatie later terug, in een andere vorm."
+      groep:
+        titel: "Wat jij daarna ziet"
+        tekst: "Zo sorteerde een voorbeeldgroep van elf medewerkers, en jij. Per vraag zie je hoeveel mensen hem in één keer goed legden."
+        aantallen: { vacature: 9, jaarplan: 6, cvs: 8, klacht: 3, wet: 5 }
+        jij: "jij ook"
+        advies: "De klacht gaat het vaakst naar de interne assistent: de goede tool, maar met de naam van de klant er nog in. Daar gaat je volgende uitleg over."
+        prepo: "In Prepo zie je dit per situatie voor je eigen medewerkers."
+        meta: "Voorbeeldgegevens: elf medewerkers en jij."
+        opnieuw: "Probeer opnieuw"
+
+  # 3. Lees mee voor je verstuurt: tik in een prompt weg wat er niet in hoort.
+  # Opgezet als strip (panelen, vertelkaders, tekstballonnen), met beelden uit
+  # de demo AI Wijzer. Feedback komt pas na het versturen.
+  scene:
+    type: scene
+    titel: "Speel eerst één opdracht"
+    lead: "Je bent teamleider en morgen heb je een lastig gesprek. Dit is één opdracht zoals wij ze maken. De hele demo AI Wijzer staat eronder."
+    claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. Mirjam en Ruben zijn verzonnen. In een module voor jullie gaan de situaties over jullie eigen werk."
+    spel:
+      id: scene-gesprek
+      beeld: { src: /assets/images/demo/bewust-met-ai-m1-beeld-1-inbox-bureau.jpg, alt: "Een teamleider zit op kantoor achter zijn laptop, met collega's om hem heen" }
+      verteller:
+        boven: "Donderdag, tien voor vijf."
+        onder: "Morgen heb je een gesprek met Mirjam. Ze meldt zich vaak ziek. Je vraagt de AI-assistent om hulp."
+      prompt_titel: "Je prompt aan de AI-assistent"
+      stappen:
+        lees: "Lees de prompt"
+        haal: "Haal weg wat eruit moet"
+        haal_uitleg: "Tik op een gemarkeerd stuk om het weg te halen. Nog een tik zet het terug."
+        verstuur: "Verstuur"
+        verstuur_knop: "Verstuur de prompt"
+        verstuurd: "Verstuurd. Hieronder zie je wat het opleverde."
+      toetsen: "Met het toetsenbord: Tab naar een stuk tekst, Enter of spatie om het weg te halen of terug te zetten."
+      status:
+        geen: "Je hebt nog niets weggehaald."
+        een: "1 stuk weggehaald."
+        meer: "{n} stukken weggehaald."
+      weg_label: "weggehaald"
+      # Verschijnt één keer als je 25 seconden niets doet. Zegt niets over
+      # wat goed of fout is.
+      hint: "Twijfel je over een stuk? Vraag je af of de assistent je ook kan helpen als het er niet staat."
+      noscript: "Met JavaScript aan tik je weg wat er niet in de prompt hoort. De kern: voor advies over een gesprek hoeft de assistent niet te weten wie de medewerker is, wat ze heeft, hoe ze beoordeeld is of welke collega over haar klaagde. Waar het gesprek over gaat en hoe je het wilt voeren, heeft hij wel nodig."
+      # De prompt in volgorde. Een stuk zonder id is gewone tekst. soort:
+      # risico (hoort er niet in), nodig (moet blijven) of combi (functie en
+      # vestiging: elk apart kan, samen wijzen ze één persoon aan; de uitleg
+      # daarvan staat onder `combi`). vervang: wat ervoor in de plaats komt.
+      # voor: leesteken of spatie vóór het stuk, hoort er niet bij.
+      # naam: hoe het stuk in de uitkomst heet. staat / weg: de uitleg na het
+      # versturen, als het stuk bleef staan of werd weggehaald.
+      prompt:
+        - id: vraag
+          soort: nodig
+          naam: "Je vraag"
+          tekst: "Help me een gesprek voor te bereiden"
+          staat: "Zonder vraag weet de assistent niet wat je van hem wilt."
+          weg: "Nu weet de assistent niet wat je van hem wilt."
+        - { tekst: " met " }
+        - id: naam
+          soort: risico
+          naam: "Haar naam"
+          tekst: "Mirjam de Groot"
+          vervang: "een medewerker"
+          staat: "Met haar naam erbij gaat alles in deze prompt over één persoon. Voor het advies maakt het niet uit hoe ze heet."
+          weg: "Voor het advies maakt het niet uit hoe ze heet."
+        - id: nummer
+          soort: risico
+          naam: "Het personeelsnummer"
+          voor: ", "
+          tekst: "personeelsnummer 20417"
+          staat: "Een personeelsnummer wijst naar één persoon, net als een naam. De assistent heeft er niets aan."
+          weg: "Het wijst naar één persoon, en de assistent heeft er niets aan."
+        - { tekst: ". Het gaat om " }
+        - id: functie
+          soort: combi
+          tekst: "onze enige roostermaker"
+          vervang: "iemand uit mijn team"
+        - id: vestiging
+          soort: combi
+          voor: " "
+          tekst: "op de vestiging Amersfoort"
+        - { tekst: ". " }
+        - id: situatie
+          soort: nodig
+          naam: "De ziekmeldingen"
+          tekst: "Ze meldt zich dit jaar vaak een paar dagen ziek."
+          staat: "Hier gaat het gesprek over. Nu er niet meer bij staat wie ze is, zegt het niets over één persoon."
+          staat_herkenbaar: "Hier gaat het gesprek over, dus dit heeft de assistent nodig. Het probleem zit in wat er nog bij staat over wie ze is."
+          weg: "Hier gaat het gesprek over. Zonder dit krijg je advies dat bij elk gesprek past."
+        - { tekst: " " }
+        - id: gezondheid
+          soort: risico
+          naam: "De migraine"
+          tekst: "Ik weet dat ze migraine heeft."
+          staat: "Wat iemand heeft, is medische informatie. Voor de opbouw van het gesprek maakt het niet uit."
+          weg: "De assistent kan je helpen zonder te weten wat ze heeft."
+        - { tekst: " " }
+        - id: beoordeling
+          soort: risico
+          naam: "Haar beoordeling"
+          tekst: "Haar laatste beoordeling was onvoldoende."
+          staat: "Het gesprek gaat over ziekmelden, niet over hoe ze beoordeeld is. Dat hoeft dus niet mee."
+          weg: "Het gesprek gaat over ziekmelden, niet over hoe ze beoordeeld is."
+        - { tekst: " " }
+        - id: collega
+          soort: risico
+          naam: "De klacht van Ruben"
+          tekst: "Haar collega Ruben klaagt dat hij steeds haar diensten overneemt."
+          vervang: "Het team vangt haar diensten op."
+          staat: "Nu staat er een tweede collega in, met zijn naam en met wat hij over haar zei."
+          weg: "Dat het team haar diensten opvangt, is genoeg. Wie erover klaagde, hoeft de assistent niet te weten."
+        - { tekst: " " }
+        - id: toon
+          soort: nodig
+          naam: "De toon"
+          tekst: "Ik wil het rustig houden, zonder verwijt."
+          staat: "Dit gaat over hoe jij het gesprek wilt voeren. Over haar zegt het niets."
+          weg: "Dit ging over hoe jij het gesprek wilt voeren. Nu kiest de assistent zelf een toon."
+      # Kop van een stuk in de uitkomst: "{naam} liet je staan."
+      stuk:
+        staat: "{naam} liet je staan."
+        weg: "{naam} haalde je weg."
+      # Functie en vestiging krijgen samen één uitleg.
+      combi:
+        beide_staan:
+          kop: "Functie en vestiging liet je allebei staan."
+          tekst: "Er is maar één roostermaker in Amersfoort. Samen wijzen ze Mirjam aan, ook zonder naam."
+        functie_staat:
+          kop: "De functie liet je staan, de vestiging haalde je weg."
+          tekst: "Zonder vestiging erbij kan een roostermaker overal werken."
+        vestiging_staat:
+          kop: "De vestiging liet je staan, de functie haalde je weg."
+          tekst: "In Amersfoort werken meer mensen. De vestiging alleen wijst niemand aan."
+        beide_weg:
+          kop: "Functie en vestiging haalde je allebei weg."
+          tekst: "Dat kan. Eén van de twee was genoeg geweest: pas samen wijzen ze één persoon aan."
+      uitkomst:
+        titel: "Wat de prompt opleverde"
+        assistent: "De AI-assistent"
+        goed:
+          kop: "De assistent weet genoeg om je te helpen. Wie Mirjam is, weet hij niet."
+          na: "In de demo AI Wijzer oefen je dit in missie 3."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Een medewerker kijkt op zijn laptop naar een bericht met een verzendknop" }
+        kaal:
+          kop: "Niemand is herkenbaar. Maar je haalde ook weg wat de assistent nodig had."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "Een medewerker kijkt op zijn laptop naar een bericht met een verzendknop" }
+        herkenbaar:
+          kop: "Er staat geen naam in. Toch is er maar één roostermaker in Amersfoort."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Twee collega's wijzen op een bord waarop een persoon, een plaats, een tijd en een map met lijnen verbonden zijn" }
+        meegestuurd:
+          kop: "Je krijgt een bruikbaar antwoord. Er ging wel meer mee dan nodig was."
+          kop_vaag: "Er ging meer mee dan nodig was. En wat de assistent nodig had, haalde je weg."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Twee collega's wijzen op een bord waarop een persoon, een plaats, een tijd en een map met lijnen verbonden zijn" }
+        # Wat de assistent terugzegt. Hangt af van wat er nog in de prompt
+        # stond: alles wat nodig was, geen vraag of situatie, of geen toon.
+        antwoord:
+          goed: "Begin met wat je ziet: ‘Je hebt je dit jaar een paar keer ziek gemeld. Hoe gaat het met je?’ Vraag daarna wat ze nodig heeft. Maak pas aan het eind afspraken."
+          vaag: "Kun je meer vertellen? Waar gaat het gesprek over, en wat wil je ermee bereiken?"
+          zakelijk: "Open met de feiten: hoe vaak ze zich ziek meldde en wat dat het team kost. Maak daarna afspraken en leg ze vast."
+        stukken:
+          alle: "Stuk voor stuk"
+          anders: "Kijk hier nog eens naar"
+          rest: "Dit klopte"
+        opnieuw: "Probeer opnieuw"
+      # Voor de L&D'er, niet voor de speler. Verzonnen aantallen: per regel
+      # hoeveel van de twaalf het lieten staan.
+      groep:
+        titel: "Wat jij als L&D'er in Prepo ziet"
+        tekst: "Per opdracht zie je wat je medewerkers lieten staan. Dit is een voorbeeld met een verzonnen groep van twaalf."
+        totaal: 12
+        rijen:
+          - { label: "Functie en vestiging samen", n: 7 }
+          - { label: "De klacht van Ruben", n: 5 }
+          - { label: "Haar naam", n: 1 }
+        advies: "De naam haalt bijna iedereen weg. Functie en vestiging samen vallen minder op. Daar gaat je volgende uitleg over."

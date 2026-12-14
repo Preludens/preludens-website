@@ -1,0 +1,100 @@
+{%- comment -%}
+  Probeeropdracht 3, "lees mee voor je verstuurt", opgezet als strip: een
+  beeldpaneel met vertelkaders, de prompt als tekstballon, en na het
+  versturen een tweede rij panelen met de uitkomst. Beelden komen uit de demo
+  AI Wijzer.
+
+  Drie stappen: lees de prompt, haal weg wat eruit moet, verstuur. Tijdens
+  het weghalen is er geen oordeel: een stuk wordt doorgestreept en zo nodig
+  vervangen door een neutrale omschrijving. Pas na het versturen volgt de
+  uitkomst, met per stuk wat het deed. Daaronder staat, los van de strip,
+  een klein kader voor de L&D'er.
+
+  Pass: spel (probeer_varianten.scene.spel uit de casusdata),
+        position (gaat mee als demo_position).
+
+  Gedrag en meting: assets/js/probeer-scene.js (met probeer-kern.js).
+  - tik of klik op een stuk tekst, of Tab en Enter/spatie;
+  - eerste tik: demo_start, demo_type "scene";
+  - versturen: demo_complete met demo_result, demo_items (wat er ten
+    onrechte bleef staan), demo_value (hoeveel), demo_hints en demo_attempt.
+  Zonder JavaScript staat hier de prompt met de uitleg.
+{%- endcomment -%}
+{%- assign s = include.spel -%}
+<div class="pb pb--scene" data-pb="scene" data-position="{{ include.position | default: 'probeer' }}">
+  <div class="pb-strip">
+    <figure class="pb-paneel pb-paneel--beeld">
+      <img src="{{ s.beeld.src | relative_url }}" alt="{{ s.beeld.alt }}" width="900" height="900" loading="lazy" decoding="async">
+      <figcaption>
+        <p class="pb-kader pb-kader--boven">{{ s.verteller.boven }}</p>
+        <p class="pb-kader pb-kader--onder">{{ s.verteller.onder }}</p>
+      </figcaption>
+    </figure>
+
+    <div class="pb-paneel pb-paneel--spel" data-play>
+      <ol class="pb-stappen">
+        <li class="pb-stap">
+          <p class="pb-stap__kop" id="pb-{{ s.id }}-lees"><span class="pb-stap__nr" aria-hidden="true">1</span><span class="sr-only">Stap 1: </span>{{ s.stappen.lees }}</p>
+          <div class="pb-ballon">
+            <p class="pb-ballon__tekst" role="group" aria-label="{{ s.prompt_titel }}">
+              {%- for p in s.prompt -%}
+              {%- if p.id -%}
+              {{ p.voor }}<span class="pb-frag" data-frag="{{ p.id }}"><span class="pb-frag__oud">{{ p.tekst }}</span>{% if p.vervang %}<span class="pb-frag__nieuw" hidden> {{ p.vervang }}</span>{% endif %}<span class="sr-only" data-frag-state></span></span>
+              {%- else -%}
+              {{ p.tekst }}
+              {%- endif -%}
+              {%- endfor -%}
+            </p>
+          </div>
+        </li>
+        <li class="pb-stap pb-stap--js">
+          <p class="pb-stap__kop"><span class="pb-stap__nr" aria-hidden="true">2</span><span class="sr-only">Stap 2: </span>{{ s.stappen.haal }}</p>
+          <p class="pb-stap__tekst">{{ s.stappen.haal_uitleg }} <span data-status aria-live="polite">{{ s.status.geen }}</span></p>
+          <p class="sr-only">{{ s.toetsen }}</p>
+          <p class="pb-denk" data-hint aria-live="polite" hidden></p>
+        </li>
+        <li class="pb-stap pb-stap--js pb-stap--verstuur">
+          <p class="pb-stap__kop"><span class="pb-stap__nr" aria-hidden="true">3</span><span class="sr-only">Stap 3: </span>{{ s.stappen.verstuur }}</p>
+          <button class="pb__knop" type="button" data-send>{{ s.stappen.verstuur_knop }}</button>
+          <p class="pb-stap__tekst" data-sent hidden>{{ s.stappen.verstuurd }}</p>
+        </li>
+      </ol>
+      <noscript><p class="pb-stap__tekst">{{ s.noscript }}</p></noscript>
+    </div>
+  </div>
+
+  <section class="pb-strip pb-strip--uitkomst" data-outcome aria-label="{{ s.uitkomst.titel }}" hidden>
+    <div class="pb-paneel pb-paneel--afloop">
+      <p class="pb-kader" data-outcome-title tabindex="-1"></p>
+      <div class="pb-ballon pb-ballon--assistent">
+        <p class="pb-ballon__wie">{{ s.uitkomst.assistent }}</p>
+        <p class="pb-ballon__tekst" data-outcome-reply></p>
+      </div>
+      <p class="pb-afloop__na" data-outcome-after hidden></p>
+    </div>
+    <figure class="pb-paneel pb-paneel--beeld pb-paneel--klein">
+      {%- assign sleutels = "goed,kaal,herkenbaar,meegestuurd" | split: "," -%}
+      {%- for k in sleutels %}
+      <img src="{{ s.uitkomst[k].beeld.src | relative_url }}" alt="{{ s.uitkomst[k].beeld.alt }}" width="900" height="900" loading="lazy" decoding="async" data-outcome-img="{{ k }}" hidden>
+      {%- endfor %}
+    </figure>
+    <div class="pb-paneel pb-paneel--stukken">
+      <div data-outcome-body></div>
+      <button class="pb__knop" type="button" data-again>{{ s.uitkomst.opnieuw }}</button>
+    </div>
+  </section>
+
+  {%- assign g = s.groep %}
+  <aside class="pb-ld" data-group hidden>
+    <h3 class="pb-ld__titel">{{ g.titel }}</h3>
+    <p>{{ g.tekst }}</p>
+    <ul class="pb-ld__rijen">
+      {%- for r in g.rijen %}
+      <li><span class="pb-ld__label">{{ r.label }}</span><span class="pb-ld__balk" aria-hidden="true"><i style="--deel: {{ r.n | times: 1.0 | divided_by: g.totaal | round: 3 }}"></i></span><span class="pb-ld__n">{{ r.n }} van {{ g.totaal }}</span></li>
+      {%- endfor %}
+    </ul>
+    <p>{{ g.advies }}</p>
+  </aside>
+
+  <script type="application/json" data-pb-data>{{ s | jsonify }}</script>
+</div>
