@@ -218,10 +218,17 @@
     {%- assign probeer_demo = d.probeer.demo.url %}
     {%- assign probeer_demo_label = d.probeer.demo.label | default: "Speel de hele demo" %}
     {% if demo_terug %}
+      {% if include.play_demo %}
+      <div class="lv-demo-action">
+        {% include panels/play-cta.html href=probeer_demo label=probeer_demo_label position="probeer" description="probeer-demo-note" demo=true casus=include.casus %}
+        <p class="demo-hero__note" id="probeer-demo-note">{{ d.probeer.demo.noot }}</p>
+      </div>
+      {% else %}
       <div class="sp-actions">
         {% include panels/hero-cta.html href=probeer_demo label=probeer_demo_label arrow=include.beveled_ctas new_tab=true demo=true demo_launch=true casus=include.casus position="probeer" %}
       </div>
       <p class="demo-hero__note">{{ d.probeer.demo.noot | default: "De demo opent in een nieuw tabblad. Deze pagina blijft open." }}</p>
+      {% endif %}
     {% elsif probeer_demo and probeer_demo != "" %}
       <div class="sp-actions">
         {% include panels/hero-cta.html href=probeer_demo label=probeer_demo_label arrow=include.beveled_ctas demo=true casus=include.casus position="probeer" %}

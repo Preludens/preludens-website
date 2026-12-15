@@ -1,4 +1,7 @@
-<a class="sp-hero-play" href="{% include panels/href.html href=include.href %}"{% if include.position %} data-cta-position="{{ include.position }}"{% endif %}>
+<a class="sp-hero-play" href="{% include panels/href.html href=include.href %}"
+  {% if include.position %} data-cta-position="{{ include.position }}"{% endif -%}
+  {% if include.description %} aria-describedby="{{ include.description }}"{% endif -%}
+  {% if include.demo %} target="_blank" rel="noopener" data-demo-start data-demo-launch data-casus="{{ include.casus }}"{% endif -%}>
   <span class="sp-hero-play__icon" aria-hidden="true">
     <svg width="17" height="17" viewBox="0 0 12 12" fill="currentColor"><path d="M3.2 1.4v9.2L10.4 6 3.2 1.4z"/></svg>
   </span>
