@@ -3,7 +3,7 @@
    E nieuw heeft: de beloftes in de hero, de vertrouwensstrook, de drie
    pijlers, de prijzen en de vaste knop op een telefoon. */
 
-.landing-ld-managers-main {
+.landing-ld-managers-layout {
   --ld-section-space: calc(var(--space-xl) + var(--space-xs));
   --ld-group-gap: calc(var(--space-lg) + var(--space-xs));
   --ld-heading-gap: calc(var(--space-md) + var(--space-xs) / 2);
@@ -18,11 +18,11 @@
   }
 
   // Count the spacing from the edge of the angled colour band.
-  :is(#probleem, #aanpak, #prijzen, #bezwaren, #afspraak) > .panel__inner {
+  :is(#probleem, #kies, #voor-manager, #voor-beheer, #aanpak, #prijzen, #bezwaren, #afspraak) > .panel__inner {
     padding-block-start: calc(var(--ld-section-space) + var(--sp-jump));
   }
 
-  :is(#probleem, #aanpak, #prijzen, #bezwaren) > .panel__inner {
+  :is(#probleem, #kies, #voor-manager, #voor-beheer, #aanpak, #prijzen, #bezwaren) > .panel__inner {
     padding-block-end: calc(var(--ld-section-space) + var(--sp-jump));
   }
 
@@ -55,8 +55,12 @@
     padding-block-end: calc(var(--ld-section-space) - var(--sp-gap));
   }
 
-  :is(#probleem, #bewijs) > .panel__inner > .sp-media {
+  :is(#probleem, #voor-manager, #voor-beheer, #bewijs) > .panel__inner > .sp-media {
     margin-block-start: 0;
+  }
+
+  :is(#voor-manager, #voor-beheer) .sp-media {
+    align-items: start;
   }
 
   #hero {
@@ -100,7 +104,7 @@
     margin-block-end: var(--ld-heading-gap);
   }
 
-  :is(.lv-inline-play, .lv-pijlers, .lv-steps, .lv-prijzen, .lv-faq-more) {
+  :is(.lv-choose, .lv-inline-play, .lv-pijlers, .lv-steps, .lv-prijzen, .lv-faq-more) {
     margin-block-start: var(--ld-group-gap);
   }
 
@@ -115,7 +119,7 @@
 
   @media (width > 900px) {
     #hero > .panel__inner,
-    :is(#probleem, #bewijs) .sp-media {
+    :is(#probleem, #voor-manager, #voor-beheer, #bewijs) .sp-media {
       grid-template-columns: var(--ld-media-columns);
     }
 
@@ -308,7 +312,7 @@
   }
 }
 
-.landing-ld-managers-main #probeer > .panel__inner > h2 {
+.landing-ld-managers-layout #probeer > .panel__inner > h2 {
   margin-inline: auto;
   text-align: center;
 }
@@ -326,12 +330,13 @@
 }
 
 .panel .lv-question--featured h2,
-.landing-ld-managers-main #aanpak > .panel__inner > h2 {
+.landing-ld-managers-layout #aanpak > .panel__inner > h2 {
   font-size: clamp(1.375rem, 2vw, 1.875rem);
 }
 
 .panel .lv-question--featured h2 {
   margin: 0 0 var(--space-md);
+  color: var(--color-ink);
   text-align: left;
 }
 
@@ -435,7 +440,7 @@
 }
 
 /* Uitdagen, activeren, motiveren: drie kaarten op de donkere havenband. */
-.landing-ld-managers-main #aanpak {
+.landing-ld-managers-layout #aanpak {
   .panel__inner > h2 {
     max-width: 40ch;
     margin-inline: auto;
