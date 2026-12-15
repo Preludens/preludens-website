@@ -47,20 +47,24 @@
   }
 
   .sp-hero-copy {
+    width: 100%;
+    max-width: 25rem;
     padding-top: 0;
   }
 
-  .lv-beloftes,
-  .sp-actions {
-    margin-top: 0;
+  .sp-lead {
+    text-align: justify;
+    hyphens: auto;
   }
 
   .lv-beloftes {
     grid-column: 1;
+    margin-top: 0;
   }
 
   .sp-actions {
     grid-column: 1 / -1;
+    margin-top: var(--space-sm);
   }
 }
 
