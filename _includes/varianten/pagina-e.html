@@ -166,15 +166,21 @@
 {%- assign pr = d.probleem %}
 {% capture probleem_body %}
 <h2>{{ pr.titel }}</h2>
-{%- for alinea in pr.alineas %}
+{%- assign problem_copy = pr -%}
+{%- if include.featured_problem and pr.intro -%}{%- assign problem_copy = pr.intro -%}{%- endif -%}
+{%- for alinea in problem_copy.alineas %}
 <p class="sp-lead">{{ alinea }}</p>
 {%- endfor %}
 {%- if pr.vraag %}
-{% include varianten/vraag.html q=pr.vraag type="vraag" %}
+{% include varianten/vraag.html q=pr.vraag type="vraag" featured=include.featured_problem %}
 {%- endif %}
 {% endcapture %}
 {% capture probleem %}
+{% if include.featured_problem and pr.intro %}
+{% include panels/media.html src=pr.intro.beeld.src alt=pr.intro.beeld.alt width=pr.intro.beeld.width height=pr.intro.beeld.height ratio=pr.intro.beeld.ratio angle=true class="lv-problem--featured" body=probleem_body %}
+{% else %}
 {% include panels/media.html src=pr.beeld.src alt=pr.beeld.alt ratio="16 / 9" angle=true body=probleem_body %}
+{% endif %}
 {% endcapture %}
 {% include panels/panel.html variant="mist" id="probleem" body=probleem %}
 {%- endif %}

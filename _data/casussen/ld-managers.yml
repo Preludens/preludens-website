@@ -55,6 +55,16 @@ probleem:
   alineas:
     - "Verplichte scholing staat in het LMS, maar de afronding blijft laag en de klachten gaan over saaie modules. Wie hem wel afmaakt, doet daarna vaak hetzelfde als daarvoor."
     - "Met AI is content snel gemaakt. Daardoor ligt het knelpunt nu bij de kwaliteit: is dit iets wat medewerkers echt oefenen? Wij zetten AI in als versneller, maar het ontwerp doen we zelf. We bouwen je bestaande module om of maken een nieuwe, in Articulate 360 of als SCORM voor elk LMS."
+  intro:
+    beeld:
+      src: /assets/images/verhalen/maria-strip-macbooks.jpg
+      alt: "Strip uit Het verhaal van Maria. De werkdag begint rustig, tot Maria gefrustreerd achter haar scherm zit."
+      width: 890
+      height: 1024
+      ratio: "890 / 1024"
+    alineas:
+      - "De verplichte scholing staat in het LMS, maar weinig medewerkers ronden de training af en er zijn klachten over saaie modules. Wie de training wel afmaakt, doet daarna vaak hetzelfde als daarvoor."
+      - "Met AI kunnen we snel content maken. Het knelpunt ligt daardoor nu bij de kwaliteit: oefenen medewerkers ook echt met de inhoud? Wij zetten AI in als versneller, maar het ontwerp doen we zelf. We bouwen je bestaande module om of ontwikkelen een nieuwe, in Articulate 360 of als SCORM-pakket voor elk LMS."
   vraag:
     id: ld-knelpunt
     vraag: "Waar loop je nu het meest tegenaan?"

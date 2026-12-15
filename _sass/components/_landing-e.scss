@@ -78,6 +78,63 @@
   }
 }
 
+.lv-problem--featured {
+  align-items: start;
+
+  .sp-media__frame img {
+    object-fit: contain;
+  }
+}
+
+.panel .lv-question--featured h2 {
+  margin: 0 0 var(--space-md);
+  text-align: left;
+}
+
+.lv-question--featured {
+  .lv-question__options {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-sm);
+  }
+
+  .lv-question__choice {
+    display: grid;
+    filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--color-deep-navy) 18%, transparent));
+  }
+
+  .lv-question__options button {
+    font-size: 1.0625rem;
+  }
+
+  .lv-question__label,
+  .lv-question__sub {
+    font-family: var(--font-body);
+    font-size: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lv-question__options button {
+      transition: transform var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    .lv-question__label,
+    .lv-question__sub {
+      transform-origin: left center;
+      transition: transform var(--transition);
+    }
+
+    .lv-question__choice:hover button,
+    button:focus-visible {
+      transform: translateY(-2px);
+
+      .lv-question__label,
+      .lv-question__sub {
+        transform: scale(1.025);
+      }
+    }
+  }
+}
+
 /* Vertrouwensstrook direct onder de hero: smal, zonder snede erboven. */
 .lv-trust .panel__inner {
   padding-top: var(--space-md);
