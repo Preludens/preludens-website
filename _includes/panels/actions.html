@@ -3,7 +3,12 @@
     {% assign action_href = include.primary_href %}
     {% if include.hero_cta %}
     <span class="sp-hero-cta">
-      <a class="btn btn-primary" href="{% include panels/href.html href=action_href %}">{{ include.primary_label }}</a>
+      <a class="btn btn-primary" href="{% include panels/href.html href=action_href %}">
+        {{- include.primary_label -}}
+        {%- if include.primary_arrow -%}
+          <span class="sp-hero-cta__arrow" aria-hidden="true">→</span>
+        {%- endif -%}
+      </a>
     </span>
     {% comment %}
       primary_fixed: wijs naar het pad zoals het is, zonder dat polyglot er de

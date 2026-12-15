@@ -112,6 +112,9 @@ body.page-event .panel--hero .sp-hero-copy {
   background: transparent;
   border-radius: var(--radius-sm);
   clip-path: none;
+  /* Tight contact shadow with a softer shadow below. */
+  filter: drop-shadow(0 1px 1px rgba(17, 56, 71, 0.26))
+          drop-shadow(0 5px 5px rgba(17, 56, 71, 0.17));
 
   &::before,
   .btn-primary {
@@ -146,12 +149,28 @@ body.page-event .panel--hero .sp-hero-copy {
   .btn-primary {
     // Inset a 45° edge by the same distance as the straight edges.
     --cta-cut: 16px;
+    gap: var(--space-sm);
     border-radius: calc(var(--radius-sm) - var(--cta-border));
     transform: none;
+
+    &:focus-visible {
+      background: var(--color-deep-gold);
+    }
   }
 
   &:has(.btn-primary:focus-visible) {
     @include focus-ring;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-hero-cta__arrow {
+    transition: transform var(--transition);
+  }
+
+  .sp-hero-cta:hover .sp-hero-cta__arrow,
+  .sp-hero-cta .btn-primary:focus-visible .sp-hero-cta__arrow {
+    transform: translateX(4px);
   }
 }
 
