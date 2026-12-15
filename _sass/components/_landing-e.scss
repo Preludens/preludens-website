@@ -4,6 +4,21 @@
    pijlers, de prijzen en de vaste knop op een telefoon. */
 
 .landing-ld-managers-main {
+  --ld-section-space: var(--space-xl);
+
+  @media (max-width: 600px) {
+    --ld-section-space: var(--space-lg);
+  }
+
+  // Leave the same reading space before an angled edge or the next colour band.
+  :is(#probleem, #aanpak, #prijzen, #bezwaren) > .panel__inner {
+    padding-block-end: calc(var(--ld-section-space) + var(--sp-jump));
+  }
+
+  :is(#probeer, #hoe-het-werkt, #bewijs) > .panel__inner {
+    padding-block-end: calc(var(--ld-section-space) - var(--sp-gap));
+  }
+
   .panel__inner > h2,
   .sp-media__body > h2 {
     font-size: clamp(1.75rem, 3.4vw, 2.75rem);
@@ -67,6 +82,11 @@
   .sp-lead {
     text-align: justify;
     hyphens: auto;
+
+    @media (max-width: 600px) {
+      text-align: left;
+      hyphens: manual;
+    }
   }
 
   .lv-beloftes {
@@ -92,7 +112,6 @@
 
 .lv-problem--featured {
   align-items: start;
-  padding-bottom: var(--space-md);
 
   .sp-media__figures {
     display: flex;
@@ -104,6 +123,22 @@
 
   .sp-media__frame img {
     object-fit: contain;
+  }
+
+  @media (width > 900px) {
+    .sp-media__body {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+    }
+
+    .sp-lead:last-of-type {
+      margin-bottom: var(--space-lg);
+    }
+
+    .lv-question {
+      margin-top: auto;
+    }
   }
 }
 
@@ -139,8 +174,7 @@
 }
 
 .lv-question--featured {
-  &::before,
-  .lv-question__options button:not([aria-pressed="true"])::before {
+  &::before {
     background: white;
   }
 
@@ -151,11 +185,35 @@
 
   .lv-question__choice {
     display: grid;
-    filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--color-deep-navy) 18%, transparent));
   }
 
   .lv-question__options button {
     font-size: 1.0625rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    clip-path: none;
+
+    &,
+    &:hover {
+      background: white;
+      box-shadow: var(--shadow-card);
+    }
+
+    &::before {
+      content: none;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-ink);
+    }
+
+    &:focus-visible {
+      @include focus-ring(2px);
+    }
+  }
+
+  &.is-answered .lv-question__options button[aria-pressed="false"] {
+    background: white;
   }
 
   .lv-question__label,
@@ -222,8 +280,12 @@
     text-wrap: balance;
   }
 
-  .lv-pijlers {
-    margin-bottom: var(--space-lg);
+  .lv-pijlers p.lv-pijlers__voorbeeld {
+    margin-top: var(--space-sm);
+    padding-top: 0;
+    border-top: 0;
+    font-size: inherit;
+    font-style: normal;
   }
 }
 
