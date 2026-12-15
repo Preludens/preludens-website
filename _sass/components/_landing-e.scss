@@ -26,6 +26,30 @@
     padding-block-end: calc(var(--ld-section-space) + var(--sp-jump));
   }
 
+  #na-de-demo:not([hidden]):has(+ #aanpak.panel--harbor) > .panel--harbor {
+    margin-block-end: 0;
+    clip-path: polygon(
+      0 var(--sp-jump), calc(68% - var(--sp-run)) var(--sp-jump), 68% 0,
+      100% 0, 100% 100%, 0 100%
+    );
+
+    > .panel__inner {
+      padding-block-end: var(--ld-heading-gap);
+    }
+  }
+
+  #na-de-demo:not([hidden]) + #aanpak.panel--harbor {
+    margin-block-start: 0;
+    clip-path: polygon(
+      0 0, 100% 0, 100% calc(100% - var(--sp-jump)),
+      50% calc(100% - var(--sp-jump)), calc(50% - var(--sp-run)) 100%, 0 100%
+    );
+
+    > .panel__inner {
+      padding-block-start: var(--ld-group-gap);
+    }
+  }
+
   :is(#probeer, #hoe-het-werkt, #bewijs) > .panel__inner {
     padding-block-start: var(--ld-section-space);
     padding-block-end: calc(var(--ld-section-space) - var(--sp-gap));
