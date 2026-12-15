@@ -104,6 +104,56 @@ body.page-event .panel--hero .sp-hero-copy {
   box-shadow: none;
 }
 
+.page-home .panel--hero .sp-hero-cta {
+  --cta-border: 5px;
+  --cta-cut: 18px;
+  position: relative;
+  padding: var(--cta-border);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  clip-path: none;
+
+  &::before,
+  .btn-primary {
+    clip-path: polygon(var(--cta-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cta-cut));
+
+    @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+      --cta-curve-start: calc(var(--cta-cut) + 3px);
+      --cta-curve-end: calc(var(--cta-cut) - 2px);
+      clip-path: shape(
+        from var(--cta-curve-start) 0,
+        hline to 100%, vline to 100%, hline to 0,
+        vline to var(--cta-curve-start),
+        curve to 2px var(--cta-curve-end) with 0 var(--cta-cut),
+        line to var(--cta-curve-end) 2px,
+        curve to var(--cta-curve-start) 0 with var(--cta-cut) 0,
+        close
+      );
+    }
+  }
+
+  // Keep the clipped frame inside the element casting the shadow.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-white);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    // Inset a 45° edge by the same distance as the straight edges.
+    --cta-cut: 15px;
+    border-radius: calc(var(--radius-sm) - var(--cta-border));
+    transform: none;
+  }
+
+  &:has(.btn-primary:focus-visible) {
+    @include focus-ring;
+  }
+}
+
 .sp-hero-play {
   display: inline-flex;
   align-items: center;
