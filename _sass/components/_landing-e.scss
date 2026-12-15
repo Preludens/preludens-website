@@ -40,6 +40,30 @@
   }
 }
 
+.lv-hero.lv-hero--split {
+  .panel__inner {
+    align-items: start;
+    row-gap: var(--space-md);
+  }
+
+  .sp-hero-copy {
+    padding-top: 0;
+  }
+
+  .lv-beloftes,
+  .sp-actions {
+    margin-top: 0;
+  }
+
+  .lv-beloftes {
+    grid-column: 1;
+  }
+
+  .sp-actions {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Vertrouwensstrook direct onder de hero: smal, zonder snede erboven. */
 .lv-trust .panel__inner {
   padding-top: var(--space-md);

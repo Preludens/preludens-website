@@ -57,22 +57,33 @@
 <div class="panel-stack lv-e" data-landing-variant="{{ lv_naam }}"{% if demo_terug %} data-demo-page data-demo-url="{{ d.probeer.demo.url }}"{% endif %}>
 
 {%- comment -%} 1. Hero {%- endcomment -%}
-<section class="panel panel--hero lv-hero lv-hero--media" id="hero">
+{%- assign hero_copy = d.hero -%}
+{%- if include.split_hero -%}{%- assign hero_copy = d.hero_intro -%}{%- endif -%}
+{%- capture hero_beloftes -%}
+  {%- if hero_copy.beloftes %}
+  <ul class="lv-beloftes">
+    {%- for b in hero_copy.beloftes %}
+    <li>{% if include.split_hero %}<strong>{{ b }}</strong>{% else %}{{ b }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+{%- endcapture -%}
+{%- capture hero_actions -%}
+  <div class="sp-actions">
+    {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=include.beveled_ctas position="hero" %}
+    {% if include.split_hero %}
+    {% include panels/play-cta.html href="#probeer" label=hero_copy.demo_knop position="hero" %}
+    {% else %}
+    <a class="btn btn-secondary" href="#probeer" data-cta-position="hero">{{ hero_copy.demo_knop | default: "Probeer het eerst zelf" }}</a>
+    {% endif %}
+  </div>
+{%- endcapture -%}
+<section class="panel panel--hero lv-hero lv-hero--media{% if include.split_hero %} lv-hero--split{% endif %}" id="hero">
   <div class="panel__inner">
     <div class="sp-hero-copy">
-      <h1>{{ d.hero.titel }}</h1>
-      <p class="sp-lead">{{ d.hero.lead }}</p>
-      {%- if d.hero.beloftes %}
-      <ul class="lv-beloftes">
-        {%- for b in d.hero.beloftes %}
-        <li>{{ b }}</li>
-        {%- endfor %}
-      </ul>
-      {%- endif %}
-      <div class="sp-actions">
-        {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=include.beveled_ctas position="hero" %}
-        <a class="btn btn-secondary" href="#probeer" data-cta-position="hero">{{ d.hero.demo_knop | default: "Probeer het eerst zelf" }}</a>
-      </div>
+      <h1>{{ hero_copy.titel }}</h1>
+      <p class="sp-lead">{{ hero_copy.lead }}</p>
+      {% unless include.split_hero %}{{ hero_beloftes }}{{ hero_actions }}{% endunless %}
     </div>
     <div class="lv-hero__media">
       {%- if d.hero.video %}
@@ -85,6 +96,7 @@
       </figure>
       {%- endif %}
     </div>
+    {% if include.split_hero %}{{ hero_beloftes }}{{ hero_actions }}{% endif %}
   </div>
 </section>
 

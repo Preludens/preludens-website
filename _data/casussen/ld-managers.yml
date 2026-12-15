@@ -36,6 +36,15 @@ hero:
     alt: "Beeld uit de MicroGame AI Wijzer: een medewerker controleert een bericht voordat hij het verstuurt"
     caption: "Uit de demo AI Wijzer: voordat je een prompt verstuurt, controleer je zelf wat erin staat."
 
+hero_intro:
+  titel: "Haal meer impact uit je e-learning."
+  lead: "We maken van bestaande en nieuwe modules verhalen, dilemma’s en MicroGames. Medewerkers oefenen met situaties uit hun eigen werk en krijgen feedback op elke keuze. Zo maken ze een module af omdat ze willen weten hoe het afloopt."
+  beloftes:
+    - "Een vaste prijs vanaf € 2.000 per module."
+    - "Een online training van vijf modules heeft een seat time van één uur en wordt in vijf weken ontwikkeld."
+    - "Je blijft eigenaar van je modules en kunt ze via SCORM in je eigen LMS aanbieden."
+  demo_knop: "Ervaar eerst één opdracht"
+
 vertrouwen:
   regel: "We maakten MicroGames en e-learnings voor onder meer"
 
