@@ -4,9 +4,11 @@
     {% if include.hero_cta %}
     <span class="sp-hero-cta">
       <a class="btn btn-primary" href="{% include panels/href.html href=action_href %}">
-        {{- include.primary_label -}}
         {%- if include.primary_arrow -%}
+          <span class="sp-hero-cta__label">{{ include.primary_label }}</span>
           <span class="sp-hero-cta__arrow" aria-hidden="true">→</span>
+        {%- else -%}
+          {{- include.primary_label -}}
         {%- endif -%}
       </a>
     </span>

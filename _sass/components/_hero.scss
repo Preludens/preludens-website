@@ -116,6 +116,11 @@ body.page-event .panel--hero .sp-hero-copy {
   filter: drop-shadow(0 1px 1px rgba(17, 56, 71, 0.26))
           drop-shadow(0 5px 5px rgba(17, 56, 71, 0.17));
 
+  &:hover {
+    filter: drop-shadow(0 2px 2px rgba(17, 56, 71, 0.26))
+            drop-shadow(0 7px 7px rgba(17, 56, 71, 0.2));
+  }
+
   &::before,
   .btn-primary {
     --cta-edge: calc(100% - var(--cta-cut));
@@ -163,9 +168,31 @@ body.page-event .panel--hero .sp-hero-copy {
   }
 }
 
+.sp-hero-cta__arrow {
+  font-size: 1.3em;
+  line-height: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .page-home .panel--hero .sp-hero-cta {
+    &::before {
+      transition: transform var(--transition);
+    }
+
+    &:hover::before,
+    &:hover .btn-primary {
+      transform: translateY(-2px);
+    }
+  }
+
+  .sp-hero-cta__label,
   .sp-hero-cta__arrow {
     transition: transform var(--transition);
+  }
+
+  .sp-hero-cta:hover .sp-hero-cta__label,
+  .sp-hero-cta .btn-primary:focus-visible .sp-hero-cta__label {
+    transform: scale(1.025);
   }
 
   .sp-hero-cta:hover .sp-hero-cta__arrow,
