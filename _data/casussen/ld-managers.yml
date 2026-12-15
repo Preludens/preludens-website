@@ -62,6 +62,12 @@ probleem:
       width: 890
       height: 1024
       ratio: "890 / 1024"
+    tweede_beeld:
+      src: /assets/images/verhalen/co-melders-beursgame-ruimtes.jpg
+      alt: "Beeld uit de CO-meldersgame met een doorsnede van een huis waarin spelers ruimtes kiezen voor een CO-melder."
+      width: 1918
+      height: 870
+      ratio: "1918 / 870"
     alineas:
       - "De verplichte scholing staat in het LMS, maar weinig medewerkers ronden de training af en er zijn klachten over saaie modules. Wie de training wel afmaakt, doet daarna vaak hetzelfde als daarvoor."
       - "Met AI kunnen we snel content maken. Het knelpunt ligt daardoor nu bij de kwaliteit: oefenen medewerkers ook echt met de inhoud? Wij zetten AI in als versneller, maar het ontwerp doen we zelf. We bouwen je bestaande module om of ontwikkelen een nieuwe, in Articulate 360 of als SCORM-pakket voor elk LMS."

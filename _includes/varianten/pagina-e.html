@@ -177,7 +177,7 @@
 {% endcapture %}
 {% capture probleem %}
 {% if include.featured_problem and pr.intro %}
-{% include panels/media.html src=pr.intro.beeld.src alt=pr.intro.beeld.alt width=pr.intro.beeld.width height=pr.intro.beeld.height ratio=pr.intro.beeld.ratio angle=true class="lv-problem--featured" body=probleem_body %}
+{% include panels/media.html src=pr.intro.beeld.src alt=pr.intro.beeld.alt width=pr.intro.beeld.width height=pr.intro.beeld.height ratio=pr.intro.beeld.ratio second=pr.intro.tweede_beeld angle=true class="lv-problem--featured" body=probleem_body %}
 {% else %}
 {% include panels/media.html src=pr.beeld.src alt=pr.beeld.alt ratio="16 / 9" angle=true body=probleem_body %}
 {% endif %}
