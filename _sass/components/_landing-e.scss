@@ -3,6 +3,18 @@
    E nieuw heeft: de beloftes in de hero, de vertrouwensstrook, de drie
    pijlers, de prijzen en de vaste knop op een telefoon. */
 
+.landing-ld-managers-main {
+  .panel__inner > h2,
+  .sp-media__body > h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  }
+
+  .sp-hero-cta--beveled > .btn,
+  .sp-hero-play {
+    line-height: 1.65;
+  }
+}
+
 /* Drie korte beloftes onder de lead: prijs, doorlooptijd, LMS. */
 .panel .lv-beloftes {
   list-style: none;
