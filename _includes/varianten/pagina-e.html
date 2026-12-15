@@ -256,9 +256,11 @@
 
 {%- comment -%} 5. Uitdagen, activeren, motiveren {%- endcomment -%}
 {%- if d.aanpak %}
+{%- assign approach_copy = d.aanpak -%}
+{%- if include.approach_intro and d.aanpak.intro -%}{%- assign approach_copy = d.aanpak.intro -%}{%- endif -%}
 {% capture aanpak %}
-<h2>{{ d.aanpak.titel | default: "Uitdagen, activeren, motiveren" }}</h2>
-{% if d.aanpak.lead %}<p class="sp-lead sp-lead--center">{{ d.aanpak.lead }}</p>{% endif %}
+<h2>{{ approach_copy.titel | default: "Uitdagen, activeren, motiveren" }}</h2>
+{% if approach_copy.lead %}<p class="sp-lead sp-lead--center">{{ approach_copy.lead }}</p>{% endif %}
 <ol class="lv-pijlers">
   {%- for p in d.aanpak.pijlers %}
   <li>

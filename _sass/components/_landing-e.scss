@@ -198,6 +198,16 @@
 }
 
 /* Uitdagen, activeren, motiveren: drie kaarten op de donkere havenband. */
+.landing-ld-managers-main #aanpak {
+  .panel__inner > h2 {
+    max-width: 30ch;
+  }
+
+  .lv-pijlers {
+    margin-bottom: var(--space-lg);
+  }
+}
+
 .lv-pijlers {
   list-style: none;
   counter-reset: pijler;

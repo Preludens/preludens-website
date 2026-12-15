@@ -234,6 +234,9 @@ probeer:
 aanpak:
   titel: "Uitdagen, activeren, motiveren"
   lead: "Wat een module van ons anders maakt dan een gewone e-learning."
+  intro:
+    titel: 'Wij ontwikkelen visuele e-learningmodules waarin we deelnemers <span class="hl">uitdagen</span>, <span class="hl">activeren</span> en intrinsiek <span class="hl">motiveren</span> om kennis op te bouwen.'
+    lead: "Preludens ontwerpt en ontwikkelt online trainingen voor opleiders, L&D- en HR-teams, veiligheidsafdelingen en het onderwijs. Met storytelling en game-based leren laten we deelnemers oefenen met situaties uit de praktijk waarin ze zelf keuzes maken. Feedback en herhaling helpen hen de kennis te onthouden en toe te passen in hun werk."
   pijlers:
     - titel: "Uitdagen"
       tekst: "We zeggen niet ‘ik ga je iets leren’, maar ‘los dit op’. Elke opdracht ligt net boven je niveau. Hints en tips krijg je pas als je ze nodig hebt."
