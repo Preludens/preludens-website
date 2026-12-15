@@ -15,4 +15,4 @@ body_class: page-panels landing-ld-managers landing-ld-managers-main
   De variant met rolkeuze staat op /oplossingen/ld-managers/rollen/.
 {%- endcomment -%}
 
-{% include varianten/pagina-e.html casus="ld-managers" probeer="scene" beveled_ctas=true split_hero=true featured_problem=true play_demo=true approach_intro=true %}
+{% include varianten/pagina-e.html casus="ld-managers" probeer="scene" beveled_ctas=true split_hero=true featured_problem=true play_demo=true approach_intro=true proof_crop=true %}

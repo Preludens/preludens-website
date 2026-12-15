@@ -287,6 +287,39 @@
   font-size: 0.95rem;
 }
 
+.lv-proof--crop {
+  align-items: stretch;
+
+  .sp-media__figure {
+    position: relative;
+  }
+
+  .sp-hero-shadow {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sp-media__frame {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .sp-media__frame img {
+    object-fit: none;
+    object-position: center bottom;
+  }
+
+  @media (max-width: 900px) {
+    .sp-media__figure {
+      aspect-ratio: 16 / 9;
+    }
+
+    .sp-media__frame img {
+      object-position: center 78%;
+    }
+  }
+}
+
 /* Vaste knop onderaan op een telefoon. landing-e.js toont hem zodra de hero
    uit beeld is, en verbergt hem bij de afsluiting. */
 .lv-sticky {
