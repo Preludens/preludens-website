@@ -112,6 +112,10 @@
   }
 }
 
+.lv-claim + .lv-demo-action {
+  padding-top: var(--space-sm);
+}
+
 .panel .lv-question--featured h2 {
   margin: 0 0 var(--space-md);
   font-size: clamp(1.375rem, 2vw, 1.875rem);
