@@ -1,0 +1,401 @@
+hero:
+  video:
+    file: ai-wijzer-explainer.mp4?v=2
+    poster: /assets/images/demo/ai-wijzer-video-poster.jpg
+    title: "AI Wijzer explainer"
+    label: "Video in Dutch showing how the AI Wijzer MicroGame works"
+    caption: "In this Dutch-language video, learners review an AI prompt, choose what to share and see the results of their choices. Try an exercise in English below."
+  beeld:
+    src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg
+    alt: "A learner checks a message before sending it in the AI Wijzer MicroGame."
+    caption: "In AI Wijzer, you decide what information belongs in a prompt before sending it."
+
+hero_intro:
+  titel: 'Make a bigger <span class="hl">impact</span> with your e-learning'
+  lead: "We turn existing and new modules into stories, dilemmas and MicroGames. Employees practise with situations from their own work and get feedback on every choice. They finish the module because they want to see how the story ends."
+  beloftes:
+    - "Fixed pricing from €2,000 per module."
+    - "A five-module course takes one hour to complete and around five weeks to develop."
+    - "You own your modules and can deliver them in your own LMS as SCORM packages."
+  demo_knop: "Try an exercise first"
+
+vertrouwen:
+  regel: "Organisations we’ve built MicroGames and e-learning for"
+
+probleem:
+  titel: "Completing a course is only the first step"
+  intro:
+    beeld:
+      src: /assets/images/verhalen/maria-strip-macbooks.jpg
+      alt: "A comic from The Story of Maria. The day starts quietly until Maria runs into trouble at her computer."
+      width: 890
+      height: 1024
+      ratio: "890 / 1024"
+    tweede_beeld:
+      src: /assets/images/verhalen/co-melders-beursgame-ruimtes.jpg
+      alt: "A cutaway of a house from a game where players choose which rooms need a carbon monoxide alarm."
+      width: 1918
+      height: 870
+      ratio: "1918 / 870"
+    alineas:
+      - "The mandatory training is in the LMS, but few employees finish it and some complain that the modules are dull. People who do finish often go back to doing things the same way."
+      - "AI helps us create content quickly, which puts the focus on a harder question: do employees get to practise what they’re learning? We use AI to speed up production and design the learning ourselves. We can rebuild an existing module or develop a new one in Articulate 360 or as a SCORM package for your LMS."
+  vraag:
+    id: ld-knelpunt
+    vraag: "What’s your biggest challenge right now?"
+    veld: "Main challenge"
+    antwoorden:
+      - waarde: afronding
+        label: "Employees don’t finish the module"
+        sub: "Low completion rates in the LMS"
+        kop: "Open with a story and a decision"
+        reactie: "Give employees a familiar situation and ask them to make a choice. They have a reason to keep going: they want to see what happens. Try the exercise below to see how it works."
+        stap: { label: "Try an exercise", href: "#probeer" }
+        formulier: "Tell us which module you have in mind and how many employees need to take it."
+      - waarde: saai
+        label: "The modules feel dull"
+        sub: "We’ve had complaints"
+        kop: "Start with the content you already have"
+        reactie: "We can turn your existing material into a story with dilemmas or a MicroGame. We can also work within an existing Articulate module."
+        stap: { label: "See how we rebuild a module", href: "#faq-ombouwen" }
+        formulier: "Tell us which module it is and what software you used to build it."
+      - waarde: effect
+        label: "I’m seeing little change in behaviour"
+        sub: "And I need to show the impact"
+        kop: "See how employees respond to each situation"
+        reactie: "In a MicroGame, each employee makes choices. Prepo shows you how the group responded in each situation, so you can see which topics need more work and share that with your leadership team."
+        stap: { label: "See what you can measure", href: "#faq-meten" }
+        formulier: "Tell us what your leadership team wants to measure."
+      - waarde: capaciteit
+        label: "We don’t have time to build it"
+        sub: "Limited development capacity"
+        kop: "We build the module and you stay in control"
+        reactie: "After a half-day GameStorm, we structure, design and build the module. You review and approve each version in Prepo Studio."
+        stap: { label: "See how it works", href: "#hoe-het-werkt" }
+        formulier: "Tell us how many modules are waiting to be developed."
+
+kies:
+  titel: "What’s your role?"
+  lead: "Do you decide which training to offer or make sure the modules work in your LMS? Choose your role to jump to the section most relevant to you. You can also keep reading."
+rollen:
+  - pad: manager
+    sectie: voor-manager
+    label: "I decide which training we offer"
+    sub: "L&D manager or head of training"
+    reactie: "You decide which training to offer. Here’s what you can expect and what you’ll be able to show your leadership team."
+    kaart: { src: /assets/images/verhalen/maria-strip-macbooks.jpg, alt: "" }
+    beeld: { src: /assets/images/prepo/statistieken.jpg, alt: "A Prepo dashboard showing how a group responded in each scenario." }
+    titel: "Less content, more practice"
+    alineas:
+      - "A catalogue of modules people simply tick off takes up training time and delivers little in return. We build fewer modules and give employees more practice making decisions they face at work."
+      - "Prepo shows you how your group responded in each situation. You can see which topics need more work and give your leadership team something concrete to discuss."
+    vraag:
+      id: ld-manager-aanleiding
+      vraag: "What prompted you to look into this now?"
+      veld: "Reason for looking"
+      antwoorden:
+        - waarde: verplicht
+          label: "Mandatory training people dread"
+          sub: "Compliance, safety or privacy"
+          kop: "A good place to start rebuilding"
+          reactie: "The material is already set, so we can focus on how people learn it. That makes a mandatory module a good first candidate."
+          stap: { label: "See how we rebuild a module", href: "#faq-ombouwen" }
+          formulier: "Tell us which mandatory module you’re considering."
+        - waarde: roi
+          label: "I need to show the impact"
+          sub: "To management or senior leadership"
+          kop: "See how learners respond in each situation"
+          reactie: "Prepo shows you what your group chose in each situation and where behaviour still needs to change."
+          stap: { label: "See what you can measure", href: "#faq-meten" }
+          formulier: "Tell us what your leadership team wants to see."
+        - waarde: ai
+          label: "We want to use AI responsibly"
+          sub: "To develop training faster or as a training topic"
+          kop: "Start with the AI Wijzer exercise"
+          reactie: "Try making a choice about how to use AI at work. It gives you a feel for what our modules are like."
+          stap: { label: "Try an exercise", href: "#probeer" }
+          formulier: "Tell us how AI comes up in your work right now."
+  - pad: beheer
+    sectie: voor-beheer
+    label: "I get the modules into our LMS"
+    sub: "L&D adviser or training coordinator"
+    reactie: "You look after the modules in the LMS. Here’s how delivery works and what you can edit yourself."
+    kaart: { src: /assets/images/prepo/overzicht-tegel-k2.jpg, alt: "" }
+    beeld: { src: /assets/images/prepo/editor.jpg, alt: "The Prepo editor, where you can update the text in a module." }
+    titel: "It works in your own LMS"
+    alineas:
+      - "You get a SCORM package or an Articulate 360 module. Your LMS records each employee’s completion in the same way it does for your other modules."
+      - "The module is yours. If rules or policies change, you can update the text yourself. We provide three months of support after delivery."
+    vraag:
+      id: ld-beheer-lms
+      vraag: "How do you build e-learning today?"
+      veld: "Authoring tool"
+      antwoorden:
+        - waarde: articulate
+          label: "Articulate 360"
+          sub: "Rise or Storyline"
+          kop: "We can work in your existing tool"
+          reactie: "We can build in Articulate 360 or work on a module you already have. You can carry on editing it yourself afterwards."
+          stap: { label: "See how we rebuild a module", href: "#faq-ombouwen" }
+          formulier: "Tell us which module you have in mind."
+        - waarde: lms
+          label: "We use our LMS editor"
+          sub: "Or another authoring tool"
+          kop: "We deliver a SCORM package"
+          reactie: "Upload it to your LMS like any other module. Your LMS records who completes it."
+          stap: { label: "Check how it works with your LMS", href: "#faq-lms" }
+          formulier: "Tell us which LMS you use."
+        - waarde: extern
+          label: "A supplier builds our modules"
+          sub: "Or we buy off-the-shelf courses"
+          kop: "It can sit alongside your existing courses"
+          reactie: "Your catalogue can cover the background. A MicroGame gives people practice with your own situations. Both can live in the same LMS."
+          stap: { label: "Read more about what we build", href: "#faq-zelf-maken" }
+          formulier: "Tell us which catalogue or supplier you currently use."
+
+probeer:
+  demo:
+    url: "https://learn.prepo.nl/demo-s/1knzJ0tBf7xENKTzVZQg7pCaKXx8qh3j/index.html"
+    label: "Play the AI Wijzer demo"
+    terugkeer: true
+    noot: "A short comic with three missions, available in Dutch. No account needed. The demo opens in a new tab."
+  terug:
+    titel: "Thanks for playing"
+    lead: "That’s what one of our modules feels like. In a free 30-minute call, we can look at which of your modules would suit this approach."
+
+aanpak:
+  intro:
+    titel: 'We build visual e-learning that <span class="hl">challenges</span> learners, <span class="hl">gets them involved</span> and <span class="hl">motivates</span> them to build their knowledge.'
+    lead: "Preludens designs and develops online training for training providers, L&D and HR teams, safety departments and educators. Through storytelling and game-based learning, participants practise making their own decisions in situations they recognise. Feedback and repetition help them remember what they learn and apply it at work."
+  pijlers:
+    - titel: "Challenge"
+      tekst: "Each exercise gives learners a problem to solve just beyond their current level. Hints appear when they need them."
+      voorbeeld: "A care worker finds a resident trying to get out of bed at night. What should they do to prevent a fall?"
+    - titel: "Get learners involved"
+      tekst: "Learners make their own decisions and get feedback after every choice. They build understanding and reinforce it through practice."
+      voorbeeld: "In AI Wijzer, you choose what to put in a prompt and immediately see what happens to that information."
+    - titel: "Motivate"
+      tekst: "The story shows why the knowledge matters. Learners choose their own route and pace and can see their progress."
+      voorbeeld: "In The Story of Maria, you follow a service desk employee whose requests keep getting in the way of her own work. You want to see how her day turns out."
+
+stappen:
+  titel: "How it works"
+  lead: "We map out the training within two weeks of the initial meeting, then develop an average of two modules a week. A five-module course takes around five weeks to develop, depending on your schedule."
+  items:
+    - titel: "GameStorm"
+      tekst: "In a half-day session, we define the learning challenge, who the training is for and what needs to change. You bring the training material."
+      beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "" }
+    - titel: "Design and build"
+      tekst: "We map the learning objectives, modules and storylines, then build short prototypes. You can review and approve each version in Prepo Studio."
+      beeld: { src: /assets/images/prepo/editor.jpg, alt: "" }
+    - titel: "Deliver in your LMS"
+      tekst: "After testing, we put the modules in your own learning environment. You own them, can edit the text and get three months of support."
+      beeld: { src: /assets/images/prepo/overzicht.jpg, alt: "" }
+
+prijzen:
+  titel: "What it costs"
+  lead: "Fixed prices for each part of the project, so you know the cost upfront."
+  items:
+    - titel: "GameStorm"
+      bedrag: "€500"
+      eenheid: "half-day session"
+      tekst: "Together we define the learning challenge, the audience and what needs to change. You leave with an initial storyline. If you go ahead with us, we deduct the fee from the project price."
+    - titel: "Standard module"
+      bedrag: "€2,000"
+      eenheid: "per module"
+      tekst: "Interactive e-learning with an assessment, built in Articulate Rise or delivered as a SCORM package for your LMS."
+    - titel: "Premium module"
+      bedrag: "€3,000"
+      eenheid: "per module"
+      tekst: "A MicroGame or dilemma in which learners make choices in situations from their work and get feedback on every decision."
+  noot: "For a one-hour course of four or five modules, the initial meeting is free. You get three months of support after delivery. If you work with us for at least three years, you can receive up to 33% off."
+
+bewijs:
+  titel: "What we’ve built"
+  intro:
+    beeld:
+      src: /assets/images/verhalen/maria-strip-servicedesk-gang.png
+      alt: "A comic from The Story of Maria in which Maria speaks with a colleague and walks down the service desk corridor."
+      width: 920
+      height: 1101
+      ratio: "920 / 1101"
+    alineas:
+      - "For <strong>onITnow</strong>, we developed <strong>The Story of Maria</strong>, a MicroGame Story in which new and existing employees practise the principles of USM step by step. They play five MicroGames as they follow a familiar day on the service desk in comic form. The training takes around 120 minutes and learners work through it at their own pace."
+      - "We’re developing MicroGames on <strong>IT security</strong> with NNVO. With Climatools, 21CC Education and Studium, we developed <strong>Refrigeration Basics</strong>, a training course for installation technicians with nine MicroGames."
+  link: { href: /verhalen/onitnow-verhaal-maria/, label: "Read more about The Story of Maria" }
+
+vragen:
+  titel: "Frequently asked questions"
+  label: "Questions about interactive e-learning"
+  items:
+    - { id: ombouwen, vraag: "Can you rebuild an existing module?", antwoord: "Yes. We keep the material and turn it into a story with dilemmas or a MicroGame. We can also work inside an existing Articulate 360 module. In the GameStorm, we work out which parts would benefit most." }
+    - { id: lms, vraag: "Will it work with our LMS?", antwoord: "Yes. We deliver a SCORM package or an Articulate 360 module, and your own LMS records each employee’s completion. If you don’t have an LMS, you can share the training through a link in our Prepo platform." }
+    - { id: meten, vraag: "How can I show the impact to our leadership team?", antwoord: "Prepo shows you how the group responded in each situation and who completed the module. You can see which topics need more work and where people haven’t started to make different choices yet." }
+    - { id: zelf-maken, vraag: "Could we build it ourselves with AI?", antwoord: "AI can help draft a quiz or some training copy, and we use it to speed up production too. What we bring is the learning design: the situations, choices and feedback, tested with your employees." }
+    - { id: eigenaar, vraag: "Who owns the module?", antwoord: "You do. You can use it in your own learning environment and edit it yourself. We can manage it for you if you’d prefer." }
+    - { id: begin, vraag: "Where do we start?", antwoord: "Start with a free 30-minute introductory call. From there, you can book a €500 GameStorm or begin with one module for one group." }
+
+kennismaking:
+  knop: "Book a free introductory call"
+  titel: "Book a free 30-minute introductory call"
+  lead: "Join us online on Teams and bring a module you’d like to improve. We’ll look through it together. You’ll leave with:"
+  opbrengst:
+    - "Ideas for which parts could become a story, dilemma or MicroGame."
+    - "An initial estimate of cost and timing."
+    - "A fresh look at the module, whether or not you decide to go ahead."
+  booking:
+    label: "Choose a time"
+    note: "Choose a time for an online Teams call. The booking calendar opens in a new tab."
+
+formulier:
+  titel: "Or send us a message"
+  lead: "Tell us which module you want to improve and what’s getting in the way."
+  noot: "We’ll reply personally within one working day. Prefer to call? +31 15 202 404 7"
+
+probeer_varianten:
+  scene:
+    type: scene
+    titel: "Try an exercise first"
+    lead: "You’re a team leader with a difficult conversation tomorrow. Try an exercise like the ones we build. You’ll find the full AI Wijzer demo below."
+    claim: "We created this example separately from the demo. Mirjam and Ruben are fictional. In a module for your team, we use situations from your own workplace."
+    spel:
+      id: scene-gesprek
+      beeld: { src: /assets/images/demo/bewust-met-ai-m1-beeld-1-inbox-bureau.jpg, alt: "A team leader sits at a laptop with colleagues nearby." }
+      verteller:
+        boven: "Thursday, ten to five."
+        onder: "You’re meeting Mirjam tomorrow. She’s been off sick several times, so you turn to an AI assistant for help preparing the conversation."
+      prompt_titel: "Your prompt for the AI assistant"
+      stappen:
+        lees: "Read the prompt"
+        haal: "Remove what shouldn’t be shared"
+        haal_uitleg: "Select a highlighted section to remove it. Select it again to put it back."
+        verstuur: "Send"
+        verstuur_knop: "Send the prompt"
+        verstuurd: "Your prompt was sent. See the result below."
+      toetsen: "Using a keyboard? Tab to a section and press Enter or Space to remove or restore it."
+      status:
+        geen: "You haven’t removed anything yet."
+        een: "You’ve removed 1 section."
+        meer: "You’ve removed {n} sections."
+      weg_label: "removed"
+      hint: "Unsure about a section? Ask yourself whether the assistant could still help if you left it out."
+      noscript: "With JavaScript enabled, you can select the parts you’d remove from the prompt. To help prepare a conversation, the assistant needs to know what it’s about and how you want to approach it. Leave out identifying information, diagnoses, performance reviews and the names of colleagues who complained."
+      prompt:
+        - id: vraag
+          soort: nodig
+          naam: "Your request"
+          tekst: "Help me prepare for a conversation"
+          staat: "This tells the assistant what you want it to do."
+          weg: "The assistant can no longer tell what you’re asking it to do."
+        - { tekst: " with " }
+        - id: naam
+          soort: risico
+          naam: "Her name"
+          tekst: "Mirjam de Groot"
+          vervang: "an employee"
+          staat: "Her name links everything in the prompt to one person. The assistant can offer the same advice without it."
+          weg: "The assistant can give you advice without knowing her name."
+        - id: nummer
+          soort: risico
+          naam: "Her employee number"
+          voor: ", "
+          tekst: "employee number 20417"
+          staat: "An employee number identifies one person, just like a name. It won’t help the assistant prepare the conversation."
+          weg: "An employee number identifies one person and adds nothing the assistant needs."
+        - { tekst: ". She’s " }
+        - id: functie
+          soort: combi
+          tekst: "our only rota planner"
+          vervang: "someone on my team"
+        - id: vestiging
+          soort: combi
+          voor: " "
+          tekst: "at the Amersfoort office"
+        - { tekst: ". " }
+        - id: situatie
+          soort: nodig
+          naam: "Her absences"
+          tekst: "She’s taken a few days off sick several times this year."
+          staat: "This is what the conversation is about. With the identifying details removed, it tells the assistant what it needs to know."
+          staat_herkenbaar: "The assistant needs this context to help. The issue is that other details still identify her."
+          weg: "This explains the purpose of the conversation. Without it, the advice could apply to any meeting."
+        - { tekst: " " }
+        - id: gezondheid
+          soort: risico
+          naam: "Her migraines"
+          tekst: "I know she gets migraines."
+          staat: "A diagnosis is medical information. The assistant can help you plan the conversation without it."
+          weg: "The assistant can help you without knowing her diagnosis."
+        - { tekst: " " }
+        - id: beoordeling
+          soort: risico
+          naam: "Her performance review"
+          tekst: "She received a poor rating in her last performance review."
+          staat: "The meeting is about sickness absence. Her performance review doesn’t belong in this prompt."
+          weg: "The meeting is about sickness absence, so her performance review isn’t relevant."
+        - { tekst: " " }
+        - id: collega
+          soort: risico
+          naam: "Ruben’s complaint"
+          tekst: "Her colleague Ruben complains that he keeps having to cover her shifts."
+          vervang: "The team is covering her shifts."
+          staat: "The prompt now identifies a second colleague and includes what he said about her."
+          weg: "The assistant only needs to know that the team covers her shifts. Who complained is irrelevant."
+        - { tekst: " " }
+        - id: toon
+          soort: nodig
+          naam: "The tone"
+          tekst: "I want to keep the conversation calm and avoid blame."
+          staat: "This tells the assistant how you want to handle the conversation without adding information about the employee."
+          weg: "The assistant no longer knows how you want to handle the conversation and will choose a tone itself."
+      stuk:
+        staat: "You kept: {naam}."
+        weg: "You removed: {naam}."
+      combi:
+        beide_staan:
+          kop: "You kept both the role and the location."
+          tekst: "There’s only one rota planner in Amersfoort. Together, those details identify Mirjam without her name."
+        functie_staat:
+          kop: "You kept the role and removed the location."
+          tekst: "A rota planner could work at any office. The role by itself doesn’t identify her."
+        vestiging_staat:
+          kop: "You kept the location and removed the role."
+          tekst: "Many people work in Amersfoort. The location by itself doesn’t identify anyone."
+        beide_weg:
+          kop: "You removed both the role and the location."
+          tekst: "Removing either detail would have been enough. It’s the combination that identifies one person."
+      uitkomst:
+        titel: "What happened after you sent the prompt"
+        assistent: "The AI assistant"
+        goed:
+          kop: "The assistant has enough to help, and Mirjam can’t be identified."
+          na: "Mission 3 of the AI Wijzer demo gives you more practice with this."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "An employee checks a message on a laptop before sending it." }
+        kaal:
+          kop: "Nobody can be identified, but the assistant is missing information it needs."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg, alt: "An employee checks a message on a laptop before sending it." }
+        herkenbaar:
+          kop: "You left out her name, but there’s only one rota planner in Amersfoort."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Two colleagues stand by a board connecting a person with a place, a time and a folder." }
+        meegestuurd:
+          kop: "You get useful advice, but you shared more than the assistant needed."
+          kop_vaag: "You shared unnecessary details and left out information the assistant needed."
+          beeld: { src: /assets/images/demo/bewust-met-ai-m2-beeld-3-profiel-verbanden.jpg, alt: "Two colleagues stand by a board connecting a person with a place, a time and a folder." }
+        antwoord:
+          goed: "Start with what you’ve noticed. ‘You’ve called in sick a few times this year. How are you doing?’ Then ask what support she needs. Agree on next steps together at the end."
+          vaag: "Could you tell me more? What’s the conversation about, and what do you want to achieve?"
+          zakelijk: "Open with the facts: how often she was off sick and the impact on the team. Agree on the next steps and write them down."
+        stukken:
+          alle: "A closer look at each section"
+          anders: "What to look at again"
+          rest: "What you got right"
+        opnieuw: "Try again"
+      groep:
+        titel: "What L&D teams see in Prepo"
+        tekst: "For each exercise, you can see which details employees kept. These example results are from a fictional group of 12."
+        totaal: 12
+        rijen:
+          - { label: "Both the role and the location", n: 7 }
+          - { label: "Ruben’s complaint", n: 5 }
+          - { label: "Her name", n: 1 }
+        advies: "Almost everyone removes the name. Fewer people spot what the role and location reveal together. That’s where you can focus your next explanation."

@@ -32,6 +32,7 @@
   var casus = site.casus || document.body.getAttribute("data-casus") || "";
   var variantEl = document.querySelector("[data-landing-variant]");
   var variant = variantEl ? variantEl.getAttribute("data-landing-variant") : "";
+  var roleLabel = (variantEl && variantEl.getAttribute("data-role-label")) || "Rol";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function track(event, params) {
@@ -260,7 +261,7 @@
 
   function regel() {
     var parts = [];
-    if (keuzes.pad) parts.push("Rol: " + keuzes.pad.tekst);
+    if (keuzes.pad) parts.push(roleLabel + ": " + keuzes.pad.tekst);
     keuzes.volgorde.forEach(function (id) {
       var a = keuzes.antwoorden[id];
       if (a) parts.push(a.veld + ": " + a.tekst);

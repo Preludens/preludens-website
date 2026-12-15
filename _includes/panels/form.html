@@ -98,8 +98,8 @@
       assets/js/landing-varianten.js hem vult; op andere pagina's doet hij niets.
     {%- endcomment -%}
     <div class="lead-form__keuzes" data-form-keuzes hidden>
-      <p><span class="lead-form__keuzes-intro">We sturen mee wat je koos:</span> <span data-form-keuzes-text></span></p>
-      <button type="button" class="lead-form__keuzes-off" data-form-keuzes-off>Niet meesturen</button>
+      <p><span class="lead-form__keuzes-intro">{{ t.form.choices_intro | default: "We sturen mee wat je koos:" }}</span> <span data-form-keuzes-text></span></p>
+      <button type="button" class="lead-form__keuzes-off" data-form-keuzes-off>{{ t.form.choices_remove | default: "Niet meesturen" }}</button>
     </div>
 
     {% if include.compact %}

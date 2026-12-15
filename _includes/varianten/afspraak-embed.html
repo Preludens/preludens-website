@@ -23,10 +23,19 @@
       <p class="sp-lead">{{ include.lead | default: "Kies hieronder een moment voor een online kennismaking van een half uur. We kijken samen welk moment van de dag je als eerste terug wilt, en hoe een voorbereiding daar past." }}</p>
       {{ include.extra }}
       {%- if booking.url and booking.url != "" %}
+      {%- assign booking_label = include.copy.label | default: "Kies een moment" %}
       <div class="sp-actions">
-        {% include panels/hero-cta.html href=booking.url label="Kies een moment" arrow=include.beveled_cta new_tab=true booking=true position="afspraak" %}
+        {% include panels/hero-cta.html href=booking.url label=booking_label arrow=include.beveled_cta new_tab=true booking=true position="afspraak" %}
       </div>
+      {%- if include.copy.note %}
+      <p class="lv-afspraak__note">{{ include.copy.note }}</p>
+      {%- else %}
       <p class="lv-afspraak__note">{{ booking.toelichting }} De agenda opent in een nieuw tabblad.</p>
+      {%- endif %}
+      {%- elsif include.copy %}
+      <div class="sp-actions">
+        {% include panels/hero-cta.html href="#actie" label=include.fallback_label arrow=include.beveled_cta position="afspraak" %}
+      </div>
       {%- else %}
       {% include varianten/afspraak.html position="afspraak" note=true beveled_cta=include.beveled_cta %}
       {%- endif %}

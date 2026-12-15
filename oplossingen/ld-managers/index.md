@@ -5,6 +5,8 @@ title: "Verplichte e-learning interactief maken"
 description: >-
   We bouwen bestaande en nieuwe e-learnings om tot verhalen, dilemma's en MicroGames, als SCORM of Articulate 360 voor je eigen LMS. Vaste prijs vanaf € 2.000 per module.
 permalink: /oplossingen/ld-managers/
+permalink_lang:
+  en: /oplossingen/ld-managers/
 casus: ld-managers
 body_class: page-panels landing-ld-managers landing-ld-managers-layout
 ---

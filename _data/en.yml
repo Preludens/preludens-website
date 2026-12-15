@@ -161,6 +161,20 @@ consent:
     marketing: "Marketing"
     marketing_text: "Which advert or which source brought someone here."
 
+landing:
+  client_list: "Selected clients"
+  choose_role: "Choose your role"
+  role: "Role"
+  play_example: "Play the explainer"
+  new_tab: "opens in a new tab"
+  send_message: "Send us a message"
+  more_questions: "Have another question? Bring it to the introductory call."
+  send_question: "Send us your question"
+  step: "Step"
+  out_of: "out of"
+  video_fallback: "Your browser can’t play this video."
+  video_download: "Download the video (MP4)"
+
 # The form on the landing pages. See _includes/panels/form.html.
 form:
   name: "Name"
@@ -182,3 +196,5 @@ form:
   # See the note in nl.yml: one working day is a promise Preludens makes.
   success_text: "We will get in touch within one working day. No confirmation email needed: this page is your confirmation."
   honeypot_label: "Leave this field empty"
+  choices_intro: "Your message will include these choices:"
+  choices_remove: "Leave them out"

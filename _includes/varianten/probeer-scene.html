@@ -21,6 +21,8 @@
   Zonder JavaScript staat hier de prompt met de uitleg.
 {%- endcomment -%}
 {%- assign s = include.spel -%}
+{%- assign scene_locale = site.data[site.active_lang].landing -%}
+{%- assign scene_step_label = scene_locale.step | default: 'Stap' -%}
 <div class="pb pb--scene" data-pb="scene" data-position="{{ include.position | default: 'probeer' }}">
   <div class="pb-strip">
     <figure class="pb-paneel pb-paneel--beeld">
@@ -34,7 +36,7 @@
     <div class="pb-paneel pb-paneel--spel" data-play>
       <ol class="pb-stappen">
         <li class="pb-stap">
-          <p class="pb-stap__kop" id="pb-{{ s.id }}-lees"><span class="pb-stap__nr" aria-hidden="true">1</span><span class="sr-only">Stap 1: </span>{{ s.stappen.lees }}</p>
+          <p class="pb-stap__kop" id="pb-{{ s.id }}-lees"><span class="pb-stap__nr" aria-hidden="true">1</span><span class="sr-only">{{ scene_step_label }} 1: </span>{{ s.stappen.lees }}</p>
           <div class="pb-ballon">
             <p class="pb-ballon__tekst" role="group" aria-label="{{ s.prompt_titel }}">
               {%- for p in s.prompt -%}
@@ -48,13 +50,13 @@
           </div>
         </li>
         <li class="pb-stap pb-stap--js">
-          <p class="pb-stap__kop"><span class="pb-stap__nr" aria-hidden="true">2</span><span class="sr-only">Stap 2: </span>{{ s.stappen.haal }}</p>
+          <p class="pb-stap__kop"><span class="pb-stap__nr" aria-hidden="true">2</span><span class="sr-only">{{ scene_step_label }} 2: </span>{{ s.stappen.haal }}</p>
           <p class="pb-stap__tekst">{{ s.stappen.haal_uitleg }} <span data-status aria-live="polite">{{ s.status.geen }}</span></p>
           <p class="sr-only">{{ s.toetsen }}</p>
           <p class="pb-denk" data-hint aria-live="polite" hidden></p>
         </li>
         <li class="pb-stap pb-stap--js pb-stap--verstuur">
-          <p class="pb-stap__kop"><span class="pb-stap__nr" aria-hidden="true">3</span><span class="sr-only">Stap 3: </span>{{ s.stappen.verstuur }}</p>
+          <p class="pb-stap__kop"><span class="pb-stap__nr" aria-hidden="true">3</span><span class="sr-only">{{ scene_step_label }} 3: </span>{{ s.stappen.verstuur }}</p>
           {% if include.beveled_ctas %}
           {% include panels/hero-cta.html button_type="button" label=s.stappen.verstuur_knop arrow=true exercise_action="send" %}
           {% else %}
@@ -98,7 +100,7 @@
     <p>{{ g.tekst }}</p>
     <ul class="pb-ld__rijen">
       {%- for r in g.rijen %}
-      <li><span class="pb-ld__label">{{ r.label }}</span><span class="pb-ld__balk" aria-hidden="true"><i style="--deel: {{ r.n | times: 1.0 | divided_by: g.totaal | round: 3 }}"></i></span><span class="pb-ld__n">{{ r.n }} van {{ g.totaal }}</span></li>
+      <li><span class="pb-ld__label">{{ r.label }}</span><span class="pb-ld__balk" aria-hidden="true"><i style="--deel: {{ r.n | times: 1.0 | divided_by: g.totaal | round: 3 }}"></i></span><span class="pb-ld__n">{{ r.n }} {{ scene_locale.out_of | default: 'van' }} {{ g.totaal }}</span></li>
       {%- endfor %}
     </ul>
     <p>{{ g.advies }}</p>
