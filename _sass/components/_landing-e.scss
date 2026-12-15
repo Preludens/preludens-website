@@ -95,6 +95,11 @@
   }
 }
 
+.landing-ld-managers-main #probeer > .panel__inner > h2 {
+  margin-inline: auto;
+  text-align: center;
+}
+
 .panel .lv-question--featured h2 {
   margin: 0 0 var(--space-md);
   font-size: clamp(1.375rem, 2vw, 1.875rem);
