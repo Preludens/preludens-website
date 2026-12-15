@@ -2,16 +2,7 @@
   {% if include.primary_label %}
     {% assign action_href = include.primary_href %}
     {% if include.hero_cta %}
-    <span class="sp-hero-cta">
-      <a class="btn btn-primary" href="{% include panels/href.html href=action_href %}">
-        {%- if include.primary_arrow -%}
-          <span class="sp-hero-cta__label">{{ include.primary_label }}</span>
-          <span class="sp-hero-cta__arrow" aria-hidden="true">→</span>
-        {%- else -%}
-          {{- include.primary_label -}}
-        {%- endif -%}
-      </a>
-    </span>
+    {% include panels/hero-cta.html href=action_href label=include.primary_label arrow=include.primary_arrow %}
     {% comment %}
       primary_fixed: wijs naar het pad zoals het is, zonder dat polyglot er de
       taal voor zet. Nodig als een Engelse pagina naar een pagina linkt die

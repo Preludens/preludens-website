@@ -1,0 +1,10 @@
+<span class="sp-hero-cta{% if include.arrow %} sp-hero-cta--beveled{% endif %}">
+  <a class="btn btn-primary" href="{% include panels/href.html href=include.href %}"{% if include.position %} data-cta-position="{{ include.position }}"{% endif %}>
+    {%- if include.arrow -%}
+      <span class="sp-hero-cta__label">{{ include.label }}</span>
+      <span class="sp-hero-cta__arrow" aria-hidden="true">→</span>
+    {%- else -%}
+      {{- include.label -}}
+    {%- endif -%}
+  </a>
+</span>

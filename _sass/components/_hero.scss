@@ -108,7 +108,7 @@ body.page-event .panel--hero .sp-hero-copy {
   box-shadow: none;
 }
 
-.page-home .panel--hero .sp-hero-cta {
+.panel--hero .sp-hero-cta--beveled {
   --cta-border: 3px;
   --cta-cut: 18px;
   position: relative;
@@ -178,7 +178,7 @@ body.page-event .panel--hero .sp-hero-copy {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .page-home .panel--hero .sp-hero-cta {
+  .panel--hero .sp-hero-cta--beveled {
     &::before {
       transition: transform var(--transition);
     }

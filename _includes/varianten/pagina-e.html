@@ -70,7 +70,11 @@
       </ul>
       {%- endif %}
       <div class="sp-actions">
+        {% if include.beveled_hero_cta %}
+        {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=true position="hero" %}
+        {% else %}
         <a class="btn btn-primary" href="#afspraak" data-cta-position="hero">{{ kennismaking }}</a>
+        {% endif %}
         <a class="btn btn-secondary" href="#probeer" data-cta-position="hero">{{ d.hero.demo_knop | default: "Probeer het eerst zelf" }}</a>
       </div>
     </div>
