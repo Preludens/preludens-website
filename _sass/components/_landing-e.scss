@@ -53,10 +53,12 @@
   }
 
   .lv-trust .panel__inner {
-    padding-block: var(--ld-heading-gap) calc(var(--ld-section-space) - var(--sp-gap));
+    padding-block: 0 calc(var(--ld-section-space) - var(--sp-gap));
   }
 
   .lv-trust p.lv-trust__line {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--ld-heading-gap);
     margin-block-end: var(--ld-detail-gap);
   }
 
