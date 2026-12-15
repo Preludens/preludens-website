@@ -65,6 +65,13 @@
   .sp-actions {
     grid-column: 1 / -1;
     margin-top: var(--space-sm);
+
+    @media (width > 900px) {
+      grid-column: 2;
+      align-self: end;
+      justify-content: flex-end;
+      margin-top: 0;
+    }
   }
 }
 
