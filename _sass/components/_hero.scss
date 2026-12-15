@@ -105,7 +105,7 @@ body.page-event .panel--hero .sp-hero-copy {
 }
 
 .page-home .panel--hero .sp-hero-cta {
-  --cta-border: 5px;
+  --cta-border: 3px;
   --cta-cut: 18px;
   position: relative;
   padding: var(--cta-border);
@@ -115,18 +115,19 @@ body.page-event .panel--hero .sp-hero-copy {
 
   &::before,
   .btn-primary {
-    clip-path: polygon(var(--cta-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cta-cut));
+    --cta-edge: calc(100% - var(--cta-cut));
+    clip-path: polygon(0 0, 100% 0, 100% var(--cta-edge), var(--cta-edge) 100%, 0 100%);
 
     @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
-      --cta-curve-start: calc(var(--cta-cut) + 3px);
-      --cta-curve-end: calc(var(--cta-cut) - 2px);
+      --cta-curve-start: calc(var(--cta-edge) - 3px);
+      --cta-curve-end: calc(var(--cta-edge) + 2px);
       clip-path: shape(
-        from var(--cta-curve-start) 0,
-        hline to 100%, vline to 100%, hline to 0,
+        from var(--cta-curve-start) 100%,
+        hline to 0, vline to 0, hline to 100%,
         vline to var(--cta-curve-start),
-        curve to 2px var(--cta-curve-end) with 0 var(--cta-cut),
-        line to var(--cta-curve-end) 2px,
-        curve to var(--cta-curve-start) 0 with var(--cta-cut) 0,
+        curve to calc(100% - 2px) var(--cta-curve-end) with 100% var(--cta-edge),
+        line to var(--cta-curve-end) calc(100% - 2px),
+        curve to var(--cta-curve-start) 100% with var(--cta-edge) 100%,
         close
       );
     }
@@ -144,7 +145,7 @@ body.page-event .panel--hero .sp-hero-copy {
 
   .btn-primary {
     // Inset a 45° edge by the same distance as the straight edges.
-    --cta-cut: 15px;
+    --cta-cut: 16px;
     border-radius: calc(var(--radius-sm) - var(--cta-border));
     transform: none;
   }
