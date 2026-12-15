@@ -26,16 +26,25 @@
     padding-block-end: calc(var(--ld-section-space) + var(--sp-jump));
   }
 
+  #probleem:has(+ #kies),
+  #kies:has(+ #voor-manager),
+  #voor-manager:has(+ #voor-beheer),
   #na-de-demo:not([hidden]):has(+ #aanpak.panel--harbor) > .panel--harbor {
     margin-block-end: 0;
     clip-path: polygon(
       0 var(--sp-jump), calc(68% - var(--sp-run)) var(--sp-jump), 68% 0,
       100% 0, 100% 100%, 0 100%
     );
+  }
 
-    > .panel__inner {
-      padding-block-end: var(--ld-heading-gap);
-    }
+  #probleem + #kies,
+  #kies + #voor-manager,
+  #voor-manager + #voor-beheer {
+    margin-block-start: calc(-1 * var(--sp-jump));
+  }
+
+  #na-de-demo:not([hidden]):has(+ #aanpak.panel--harbor) > .panel--harbor > .panel__inner {
+    padding-block-end: var(--ld-heading-gap);
   }
 
   #na-de-demo:not([hidden]) + #aanpak.panel--harbor {
