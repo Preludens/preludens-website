@@ -498,35 +498,26 @@
   font-size: 0.95rem;
 }
 
-.lv-proof--crop {
+.lv-proof--portrait {
   align-items: stretch;
 
-  .sp-media__figure {
-    position: relative;
-  }
-
-  .sp-hero-shadow {
-    position: absolute;
-    inset: 0;
-  }
-
-  .sp-media__frame {
-    aspect-ratio: auto;
-    height: 100%;
-  }
-
   .sp-media__frame img {
-    object-fit: none;
-    object-position: center bottom;
+    object-fit: contain;
   }
 
-  @media (max-width: 900px) {
+  @media (width > 900px) {
     .sp-media__figure {
-      aspect-ratio: 16 / 9;
+      position: relative;
     }
 
-    .sp-media__frame img {
-      object-position: center 78%;
+    .sp-hero-shadow {
+      position: absolute;
+      inset: 0;
+    }
+
+    .sp-media__frame {
+      height: 100%;
+      max-width: 100%;
     }
   }
 }

@@ -312,7 +312,7 @@
 {%- comment -%} 8. Bewijs {%- endcomment -%}
 {%- if d.bewijs %}
 {%- assign proof_copy = d.bewijs -%}
-{%- if include.proof_crop and d.bewijs.intro -%}{%- assign proof_copy = d.bewijs.intro -%}{%- endif -%}
+{%- if include.proof_portrait and d.bewijs.intro -%}{%- assign proof_copy = d.bewijs.intro -%}{%- endif -%}
 {% capture bewijs_body %}
 <h2>{{ d.bewijs.titel | default: "Wat we eerder maakten" }}</h2>
 {%- for alinea in proof_copy.alineas %}
@@ -326,8 +326,8 @@
 {%- endif %}
 {% endcapture %}
 {% capture bewijs %}
-{% if include.proof_crop and d.bewijs.intro %}
-{% include panels/media.html src=proof_copy.beeld.src alt=proof_copy.beeld.alt width=proof_copy.beeld.width height=proof_copy.beeld.height angle=true class="lv-proof--crop" body=bewijs_body %}
+{% if include.proof_portrait and d.bewijs.intro %}
+{% include panels/media.html src=proof_copy.beeld.src alt=proof_copy.beeld.alt width=proof_copy.beeld.width height=proof_copy.beeld.height ratio=proof_copy.beeld.ratio angle=true class="lv-proof--portrait" body=bewijs_body %}
 {% else %}
 {% include panels/media.html src=d.bewijs.beeld.src alt=d.bewijs.beeld.alt ratio="16 / 9" angle=true body=bewijs_body %}
 {% endif %}

@@ -271,9 +271,10 @@ bewijs:
   intro:
     beeld:
       src: /assets/images/verhalen/maria-strip-servicedesk-gang.png
-      alt: "Strip uit Het verhaal van Maria waarin Maria door de gang van de servicedesk loopt."
+      alt: "Strip uit Het verhaal van Maria waarin Maria met een collega praat en daarna door de gang van de servicedesk loopt."
       width: 920
       height: 1101
+      ratio: "920 / 1101"
     alineas:
       - "Voor <strong>onITnow</strong> ontwikkelden we <strong>Het verhaal van Maria</strong>: een MicroGame Story waarin nieuwe en bestaande medewerkers stap voor stap oefenen met de principes van USM. In een stripverhaal over een herkenbare werkdag op de servicedesk doorlopen medewerkers vijf MicroGames. De training duurt ongeveer 120 minuten en deelnemers volgen deze in hun eigen tempo."
       - "Samen met NNVO ontwikkelen we MicroGames over <strong>IT-veiligheid</strong>. In samenwerking met Climatools, 21CC Education en Studium ontwikkelden we <strong>Basis Koeltechniek</strong>, een training met negen MicroGames voor installatiemonteurs."
