@@ -69,8 +69,11 @@
     @media (width > 900px) {
       grid-column: 2;
       align-self: end;
-      justify-content: flex-end;
       margin-top: 0;
+
+      .sp-hero-play {
+        margin-inline-start: auto;
+      }
     }
   }
 }
