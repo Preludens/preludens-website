@@ -70,11 +70,7 @@
       </ul>
       {%- endif %}
       <div class="sp-actions">
-        {% if include.beveled_hero_cta %}
-        {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=true position="hero" %}
-        {% else %}
-        <a class="btn btn-primary" href="#afspraak" data-cta-position="hero">{{ kennismaking }}</a>
-        {% endif %}
+        {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=include.beveled_ctas position="hero" %}
         <a class="btn btn-secondary" href="#probeer" data-cta-position="hero">{{ d.hero.demo_knop | default: "Probeer het eerst zelf" }}</a>
       </div>
     </div>
@@ -188,7 +184,7 @@
   {%- elsif pb.type == "sorteer" %}
   {% include varianten/probeer-sorteer.html spel=pb.spel position="probeer" %}
   {%- elsif pb.type == "scene" %}
-  {% include varianten/probeer-scene.html spel=pb.spel position="probeer" %}
+  {% include varianten/probeer-scene.html spel=pb.spel position="probeer" beveled_ctas=include.beveled_ctas %}
   {%- elsif pb.type == "beelden" %}
   <ol class="lv-gallery">
     {%- for b in pb.beelden %}
@@ -205,11 +201,13 @@
     {%- assign probeer_demo_label = d.probeer.demo.label | default: "Speel de hele demo" %}
     {% if demo_terug %}
       <div class="sp-actions">
-        <a class="btn btn-primary" href="{{ probeer_demo }}" target="_blank" rel="noopener" data-demo-start data-demo-launch data-casus="{{ include.casus }}" data-cta-position="probeer">{{ probeer_demo_label }}<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
+        {% include panels/hero-cta.html href=probeer_demo label=probeer_demo_label arrow=include.beveled_ctas new_tab=true demo=true demo_launch=true casus=include.casus position="probeer" %}
       </div>
       <p class="demo-hero__note">{{ d.probeer.demo.noot | default: "De demo opent in een nieuw tabblad. Deze pagina blijft open." }}</p>
     {% elsif probeer_demo and probeer_demo != "" %}
-      {% include panels/actions.html primary_label=probeer_demo_label primary_href=probeer_demo primary_demo=true casus=include.casus primary_position="probeer" %}
+      <div class="sp-actions">
+        {% include panels/hero-cta.html href=probeer_demo label=probeer_demo_label arrow=include.beveled_ctas demo=true casus=include.casus position="probeer" %}
+      </div>
     {% endif %}
   </div>
 </div>
@@ -222,7 +220,7 @@
 <h2>{{ terug.titel | default: "Bedankt voor het spelen" }}</h2>
 <p class="sp-lead">{{ terug.lead }}</p>
 <div class="sp-actions lv-afspraak demo-return__actions">
-  <a class="btn btn-primary" href="#afspraak" data-cta-position="na-de-demo">{{ kennismaking }}</a>
+  {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=include.beveled_ctas position="na-de-demo" %}
   <a class="btn btn-secondary" href="#actie" data-cta-position="na-de-demo">Stuur ons een bericht</a>
 </div>
 {% endcapture %}
@@ -316,7 +314,7 @@
 <div class="lv-faq-more">
   <p>Staat je vraag er niet bij? Stel hem in de kennismaking.</p>
   <div class="sp-actions">
-    <a class="btn btn-primary" href="#afspraak" data-cta-position="bezwaren">{{ kennismaking }}</a>
+    {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=include.beveled_ctas position="bezwaren" %}
     <a class="btn btn-secondary" href="#actie" data-cta-position="bezwaren">Stel je vraag per bericht</a>
   </div>
 </div>
@@ -326,15 +324,15 @@
 {%- comment -%} 10. Gratis kennismaking en formulier {%- endcomment -%}
 {%- assign km = d.kennismaking %}
 {% capture km_extra %}{% if km.opbrengst %}<ul class="lv-beloftes lv-beloftes--licht">{% for o in km.opbrengst %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}{% endcapture %}
-{% include varianten/afspraak-embed.html title=km.titel lead=km.lead extra=km_extra %}
+{% include varianten/afspraak-embed.html title=km.titel lead=km.lead extra=km_extra beveled_cta=include.beveled_ctas %}
 
-{% include panels/form.html id="actie" casus=include.casus title=d.formulier.titel lead=d.formulier.lead submit_note=d.formulier.noot %}
+{% include panels/form.html id="actie" casus=include.casus title=d.formulier.titel lead=d.formulier.lead submit_note=d.formulier.noot beveled_cta=include.beveled_ctas %}
 
 </div>
 
 {%- comment -%} Vaste knop onderaan op een telefoon, verborgen bij de afsluiting {%- endcomment -%}
 <div class="lv-sticky" data-lv-sticky hidden>
-  <a class="btn btn-primary" href="#afspraak" data-cta-position="sticky">{{ kennismaking }}</a>
+  {% include panels/hero-cta.html href="#afspraak" label=kennismaking arrow=include.beveled_ctas position="sticky" %}
 </div>
 
 <script src="{{ '/assets/js/landing-varianten.js' | relative_url }}" defer></script>

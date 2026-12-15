@@ -55,7 +55,11 @@
         </li>
         <li class="pb-stap pb-stap--js pb-stap--verstuur">
           <p class="pb-stap__kop"><span class="pb-stap__nr" aria-hidden="true">3</span><span class="sr-only">Stap 3: </span>{{ s.stappen.verstuur }}</p>
+          {% if include.beveled_ctas %}
+          {% include panels/hero-cta.html button_type="button" label=s.stappen.verstuur_knop arrow=true exercise_action="send" %}
+          {% else %}
           <button class="pb__knop" type="button" data-send>{{ s.stappen.verstuur_knop }}</button>
+          {% endif %}
           <p class="pb-stap__tekst" data-sent hidden>{{ s.stappen.verstuurd }}</p>
         </li>
       </ol>
@@ -80,7 +84,11 @@
     </figure>
     <div class="pb-paneel pb-paneel--stukken">
       <div data-outcome-body></div>
+      {% if include.beveled_ctas %}
+      {% include panels/hero-cta.html button_type="button" label=s.uitkomst.opnieuw arrow=true exercise_action="again" %}
+      {% else %}
       <button class="pb__knop" type="button" data-again>{{ s.uitkomst.opnieuw }}</button>
+      {% endif %}
     </div>
   </section>
 

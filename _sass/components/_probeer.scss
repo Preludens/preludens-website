@@ -994,7 +994,8 @@
 
   &::before { background: var(--color-cloud-white); }
 
-  .pb__knop { margin-top: var(--space-md); }
+  .pb__knop,
+  .sp-hero-cta--beveled { margin-top: var(--space-md); }
 }
 
 .panel .pb--scene h3.pb-stukken__kop {
@@ -1224,8 +1225,13 @@
     padding-left: 0.875rem;
   }
 
-  .pb-stap--verstuur .pb__knop {
+  .pb-stap--verstuur .pb__knop,
+  .pb-stap--verstuur .sp-hero-cta--beveled {
     flex: 1 1 100%;
+  }
+
+  .pb-stap--verstuur .sp-hero-cta--beveled .btn {
+    width: 100%;
   }
 
   .pb-ld {

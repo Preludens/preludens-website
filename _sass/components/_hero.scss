@@ -80,11 +80,13 @@ body.page-event .panel--hero .sp-hero-copy {
 }
 
 .panel--hero .btn-primary,
+.sp-hero-cta--beveled .btn-primary,
 .sp-hero-play {
   font-size: 0.95rem;
 }
 
-.panel--hero .btn-primary {
+.panel--hero .btn-primary,
+.sp-hero-cta--beveled .btn-primary {
   background: var(--color-preludens-gold);
   color: var(--color-deep-navy) !important;
   border: none;
@@ -95,7 +97,8 @@ body.page-event .panel--hero .sp-hero-copy {
   filter: none;
 }
 
-.panel--hero .btn-primary::after {
+.panel--hero .btn-primary::after,
+.sp-hero-cta--beveled .btn-primary::after {
   content: none;
 }
 
@@ -108,7 +111,7 @@ body.page-event .panel--hero .sp-hero-copy {
   box-shadow: none;
 }
 
-.panel--hero .sp-hero-cta--beveled {
+.sp-hero-cta--beveled {
   --cta-border: 3px;
   --cta-cut: 18px;
   position: relative;
@@ -123,6 +126,10 @@ body.page-event .panel--hero .sp-hero-copy {
   &:hover {
     filter: drop-shadow(0 2px 2px rgba(17, 56, 71, 0.26))
             drop-shadow(0 7px 7px rgba(17, 56, 71, 0.2));
+  }
+
+  &:has(> [hidden]) {
+    display: none;
   }
 
   &::before,
@@ -159,6 +166,7 @@ body.page-event .panel--hero .sp-hero-copy {
     // Inset a 45° edge by the same distance as the straight edges.
     --cta-cut: 16px;
     gap: var(--space-sm);
+    padding: 0.85rem 1.4rem;
     border-radius: calc(var(--radius-sm) - var(--cta-border));
     transform: none;
 
@@ -178,7 +186,7 @@ body.page-event .panel--hero .sp-hero-copy {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .panel--hero .sp-hero-cta--beveled {
+  .sp-hero-cta--beveled {
     &::before {
       transition: transform var(--transition);
     }

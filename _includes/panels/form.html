@@ -129,7 +129,12 @@
     <p class="lead-form__error" data-form-error role="alert" hidden></p>
 
     <div class="lead-form__actions">
+      {% if include.beveled_cta %}
+      {% assign form_submit_label = include.submit_label | default: t.form.submit %}
+      {% include panels/hero-cta.html button_type="submit" label=form_submit_label arrow=true position=form_key %}
+      {% else %}
       <button class="btn btn-primary" type="submit" data-cta-position="{{ include.id | default: 'formulier' }}">{{ include.submit_label | default: t.form.submit }}</button>
+      {% endif %}
       {% if include.submit_note %}<span class="lead-form__note">{{ include.submit_note }}</span>{% endif %}
     </div>
   </form>
