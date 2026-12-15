@@ -79,10 +79,14 @@ body.page-event .panel--hero .sp-hero-copy {
   filter: drop-shadow(4px 5px 4px rgba(17, 56, 71, 0.3));
 }
 
+.panel--hero .btn-primary,
+.sp-hero-play {
+  font-size: 0.95rem;
+}
+
 .panel--hero .btn-primary {
   background: var(--color-preludens-gold);
   color: var(--color-deep-navy) !important;
-  font-size: 0.95rem;
   border: none;
   border-radius: 0;
   clip-path: none;
