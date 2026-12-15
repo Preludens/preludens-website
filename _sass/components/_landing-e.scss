@@ -9,6 +9,7 @@
   --ld-heading-gap: calc(var(--space-md) + var(--space-xs) / 2);
   --ld-card-gap: calc(var(--space-md) + var(--space-xs) / 2);
   --ld-detail-gap: calc(var(--space-sm) + var(--space-xs) / 2);
+  --ld-media-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 
   @media (max-width: 600px) {
     --ld-section-space: calc(var(--space-lg) + var(--space-xs) / 2);
@@ -79,6 +80,41 @@
 
   :is(.lv-pijlers, .lv-steps, .lv-prijzen, .lead-form__form, .lead-form__row) {
     row-gap: var(--ld-card-gap);
+  }
+
+  :is(.lv-pijlers, .lv-steps, .lv-prijzen) {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--space-lg);
+  }
+
+  @media (width > 900px) {
+    #hero > .panel__inner,
+    :is(#probleem, #bewijs) .sp-media {
+      grid-template-columns: var(--ld-media-columns);
+    }
+
+    :is(.lv-pijlers, .lv-steps, .lv-prijzen) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lv-prijzen {
+      grid-template-rows: auto 1fr;
+    }
+
+    .lv-prijzen__item {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-xs);
+
+      h3 {
+        margin: 0;
+      }
+
+      .sp-price {
+        height: auto;
+      }
+    }
   }
 
   .sp-faq {
@@ -288,6 +324,7 @@
   }
 
   .lv-question__options button {
+    justify-content: flex-start;
     font-size: 1.0625rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
