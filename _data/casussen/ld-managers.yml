@@ -37,7 +37,7 @@ hero:
     caption: "Uit de demo AI Wijzer: voordat je een prompt verstuurt, controleer je zelf wat erin staat."
 
 hero_intro:
-  titel: "Haal meer impact uit je e-learning."
+  titel: 'Haal meer <span class="hl">impact</span> uit je e-learning.'
   lead: "We maken van bestaande en nieuwe modules verhalen, dilemma’s en MicroGames. Medewerkers oefenen met situaties uit hun eigen werk en krijgen feedback op elke keuze. Zo maken ze een module af omdat ze willen weten hoe het afloopt."
   beloftes:
     - "Een vaste prijs vanaf € 2.000 per module."
