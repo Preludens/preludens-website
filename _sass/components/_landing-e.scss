@@ -126,13 +126,17 @@
     column-gap: var(--space-lg);
   }
 
-  #kies .lv-choose {
-    max-width: none;
-  }
+  #kies {
+    background: white;
 
-  #kies .lv-choose__options {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--ld-card-gap) var(--space-lg);
+    .lv-choose {
+      max-width: none;
+    }
+
+    .lv-choose__options {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ld-card-gap) var(--space-lg);
+    }
   }
 
   @media (width > 900px) {
