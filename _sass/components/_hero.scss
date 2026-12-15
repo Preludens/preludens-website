@@ -202,6 +202,7 @@ body.page-event .panel--hero .sp-hero-copy {
 }
 
 .sp-hero-play {
+  --play-orange: var(--color-deep-gold);
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
@@ -209,24 +210,61 @@ body.page-event .panel--hero .sp-hero-copy {
   font-family: var(--font-display);
   font-weight: 600;
   text-decoration: none;
+
+  @supports (color: oklch(from red l c h)) {
+    --play-orange: oklch(from var(--color-deep-gold) calc(l - 0.02) c calc(h - 19));
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: var(--radius-sm);
+  }
 }
 
 .sp-hero-play__icon {
   display: grid;
   place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 50%;
-  color: var(--color-ink);
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid var(--color-white);
+  border-radius: var(--radius-pill);
+  background: var(--play-orange);
+  color: var(--color-white);
+  box-shadow: var(--shadow-card);
 }
 
-.sp-hero-play:hover {
-  color: var(--color-ink-gold);
+.sp-hero-play__label {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -3px;
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--play-orange);
+    transform: scaleX(0);
+    transform-origin: center;
+  }
 }
 
-.sp-hero-play:hover .sp-hero-play__icon {
-  border-color: var(--color-preludens-gold);
+.sp-hero-play:is(:hover, :focus-visible) .sp-hero-play__label::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-hero-play__icon,
+  .sp-hero-play__label,
+  .sp-hero-play__label::after {
+    transition: transform var(--transition);
+  }
+
+  .sp-hero-play:is(:hover, :focus-visible) {
+    .sp-hero-play__icon { transform: scale(1.06); }
+    .sp-hero-play__label { transform: scale(1.025); }
+  }
 }
 
 .sp-hero-scene {
