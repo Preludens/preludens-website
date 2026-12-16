@@ -309,8 +309,10 @@
   .sp-media__figures {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-self: stretch;
+    /* Bovenaan houden: met space-between schoof het tweede beeld omlaag
+       zodra de feedback onder de vraag verscheen. */
+    justify-content: flex-start;
+    align-self: start;
     gap: var(--ld-card-gap);
   }
 
