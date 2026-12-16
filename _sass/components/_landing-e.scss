@@ -599,3 +599,32 @@
     display: none;
   }
 }
+
+/* Voor wie wel en niet: twee kolommen, op smalle schermen onder elkaar. */
+.lv-voorwie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-md) var(--space-lg);
+  margin-top: var(--space-md);
+
+  h3 {
+    margin: 0 0 var(--space-xs);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  li + li {
+    margin-top: 0.4rem;
+  }
+}
+
+.lv-voorwie__kolom--niet h3 {
+  color: var(--color-ink-muted, inherit);
+}
+
+.lv-team__anders {
+  margin-top: var(--space-lg);
+}

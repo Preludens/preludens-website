@@ -280,6 +280,24 @@
 {% include panels/panel.html variant="harbor" id="aanpak" body=aanpak %}
 {%- endif %}
 
+{%- comment -%} 5b. Voor wie wel en niet (optioneel: d.voor_wie) {%- endcomment -%}
+{%- if d.voor_wie %}
+{% capture voor_wie %}
+<h2>{{ d.voor_wie.titel }}</h2>
+<div class="lv-voorwie">
+  <div class="lv-voorwie__kolom lv-voorwie__kolom--wel">
+    <h3>{{ d.voor_wie.wel_titel }}</h3>
+    <ul>{% for r in d.voor_wie.wel %}<li>{{ r }}</li>{% endfor %}</ul>
+  </div>
+  <div class="lv-voorwie__kolom lv-voorwie__kolom--niet">
+    <h3>{{ d.voor_wie.niet_titel }}</h3>
+    <ul>{% for r in d.voor_wie.niet %}<li>{{ r }}</li>{% endfor %}</ul>
+  </div>
+</div>
+{% endcapture %}
+{% include panels/panel.html variant="mist" id="voor-wie" body=voor_wie %}
+{%- endif %}
+
 {%- comment -%} 6. Hoe het werkt {%- endcomment -%}
 {% capture werkt %}
 <h2>{{ d.stappen.titel | default: "Hoe het werkt" }}</h2>
@@ -339,6 +357,27 @@
 {% endif %}
 {% endcapture %}
 {% include panels/panel.html variant="paper" id="bewijs" body=bewijs %}
+{%- endif %}
+
+{%- comment -%} 8b. Team en onderscheid (optioneel: d.team) {%- endcomment -%}
+{%- if d.team %}
+{% capture team_people %}
+{%- for m in d.team.mensen %}
+{% capture m_body %}<p class="sp-lead">{{ m.tekst }}</p>{% endcapture %}
+{% include panels/person.html name=m.naam role=m.rol photo=m.foto alt=m.naam body=m_body %}
+{%- endfor %}
+{% endcapture %}
+{% capture team %}
+<h2>{{ d.team.titel }}</h2>
+{% if d.team.lead %}<p class="sp-lead">{{ d.team.lead }}</p>{% endif %}
+{% include panels/people.html label=d.team.titel items=team_people %}
+{%- if d.team.anders %}
+<ul class="lv-beloftes lv-team__anders">
+  {%- for r in d.team.anders %}<li>{{ r }}</li>{% endfor %}
+</ul>
+{%- endif %}
+{% endcapture %}
+{% include panels/panel.html variant="mist" id="team" body=team %}
 {%- endif %}
 
 {%- comment -%} 9. Vragen {%- endcomment -%}

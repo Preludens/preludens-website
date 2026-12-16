@@ -18,7 +18,7 @@ hero:
   titel: "Maak je verplichte e-learning interactief"
   lead: "We bouwen bestaande en nieuwe modules om tot verhalen, dilemma's en MicroGames. Medewerkers oefenen met situaties uit hun eigen werk en krijgen feedback op elke keuze. Zo maken ze een module af omdat ze willen weten hoe het afloopt."
   beloftes:
-    - "Vaste prijs: vanaf € 2.000 per module"
+    - "Vaste prijs: € 2.000 per module, € 3.000 met MicroGame"
     - "Een training van vijf modules staat er in ongeveer vijf weken"
     - "Als SCORM of Articulate 360 in je eigen LMS, en je blijft eigenaar"
   demo_knop: "Probeer eerst één opdracht"
@@ -40,9 +40,9 @@ hero_intro:
   titel: 'Haal meer <span class="hl">impact</span> uit je e-learning'
   lead: "We maken van je bestaande of nieuwe e-learning korte spellen, die we MicroGames noemen. Medewerkers oefenen met situaties uit hun eigen werk. Ze maken zelf keuzes en zien meteen wat die opleveren. Zo onthouden ze het, en doen ze het daarna ook anders."
   beloftes:
-    - "Een vaste prijs vanaf € 2.000 per module."
-    - "Een online training van vijf modules heeft een seat time van één uur en wordt in vijf weken ontwikkeld."
-    - "Je blijft eigenaar van je modules en kunt ze via SCORM in je eigen LMS aanbieden."
+    - "Een vaste prijs: € 2.000 per module, € 3.000 voor een module met MicroGame."
+    - "Vijf modules zijn samen ongeveer een uur seat time per medewerker. Wij maken ze in zo’n vijf weken."
+    - "Je blijft eigenaar. Via SCORM werkt elke module in jouw LMS, en stel je daar alles zelf in."
   demo_knop: "Ervaar eerst één opdracht"
 
 vertrouwen:
@@ -236,7 +236,7 @@ aanpak:
   lead: "Wat een module van ons anders maakt dan een gewone e-learning."
   intro:
     titel: 'Wij ontwikkelen visuele e-learningmodules waarin we deelnemers <span class="hl">uitdagen</span>, <span class="hl">activeren</span> en intrinsiek <span class="hl">motiveren</span> om kennis op te bouwen.'
-    lead: "Preludens ontwerpt en ontwikkelt online trainingen voor opleiders, L&D- en HR-teams, veiligheidsafdelingen en het onderwijs. Met storytelling en game-based leren laten we deelnemers oefenen met situaties uit de praktijk waarin ze zelf keuzes maken. Feedback en herhaling helpen hen de kennis te onthouden en toe te passen in hun werk."
+    lead: "Wat levert dat op? Meer medewerkers die de training afronden. Leertijd die echt telt. Kennis die blijft hangen, en bewuster gedrag op de werkvloer."
   pijlers:
     - titel: "Uitdagen"
       tekst: "We zeggen niet ‘ik ga je iets leren’, maar ‘los dit op’. Elke opdracht ligt net boven je niveau. Hints en tips krijg je pas als je ze nodig hebt."
@@ -266,7 +266,7 @@ bewijs:
   titel: "Wat we eerder maakten"
   beeld: { src: /assets/images/verhalen/maria-strip-macbooks.jpg, alt: "Stripbeeld uit Het verhaal van Maria" }
   alineas:
-    - "Voor <strong>onITnow</strong> maakten we Het verhaal van Maria: een MicroGame Story die nieuwe en bestaande medewerkers stap voor stap de principes van USM laat oefenen. Een stripverhaal over een herkenbare dag op de servicedesk, met vijf MicroGames, in ongeveer 120 minuten en in eigen tempo."
+    - "Voor <strong>onITnow</strong> maakten we Het verhaal van Maria: een MicroGame Story die nieuwe en bestaande medewerkers stap voor stap laat oefenen met USM, een vaste methode om dienstverlening in te richten. Een stripverhaal over een herkenbare dag op de servicedesk, met vijf MicroGames, in ongeveer 120 minuten en in eigen tempo."
     - "Met NNVO ontwikkelen we MicroGames over <strong>IT-veiligheid</strong>. Met Climatools, 21CC Education en Studium maakten we <strong>Basis Koeltechniek</strong>, negen MicroGames voor installatiemonteurs."
   intro:
     beeld:
@@ -276,9 +276,47 @@ bewijs:
       height: 1101
       ratio: "920 / 1101"
     alineas:
-      - "Voor <strong>onITnow</strong> ontwikkelden we <strong>Het verhaal van Maria</strong>: een MicroGame Story waarin nieuwe en bestaande medewerkers stap voor stap oefenen met de principes van USM. In een stripverhaal over een herkenbare werkdag op de servicedesk doorlopen medewerkers vijf MicroGames. De training duurt ongeveer 120 minuten en deelnemers volgen deze in hun eigen tempo."
+      - "Voor <strong>onITnow</strong> ontwikkelden we <strong>Het verhaal van Maria</strong>: een MicroGame Story waarin nieuwe en bestaande medewerkers stap voor stap oefenen met USM, een vaste methode om dienstverlening in te richten die elke medewerker moet kennen. In een stripverhaal over een herkenbare werkdag op de servicedesk doorlopen medewerkers vijf MicroGames. De training duurt ongeveer 120 minuten en deelnemers volgen deze in hun eigen tempo."
       - "Samen met NNVO ontwikkelen we MicroGames over <strong>IT-veiligheid</strong>. In samenwerking met Climatools, 21CC Education en Studium ontwikkelden we <strong>Basis Koeltechniek</strong>, een training met negen MicroGames voor installatiemonteurs."
+  citaat:
+    tekst: "Daan heeft ons erg geholpen van een statische ontwerptool een game te maken waarin spelers op alle aspecten van hun keuzes uitgedaagd worden. Het werk van Daan zorgde ervoor dat alle stappen logisch en voor een breed publiek van professionals en studenten zijn neergezet in een prachtig kaartspel."
+    bron: "Renée Heller, Professor Energy & Innovation, Hogeschool van Amsterdam, over het RiRa Warmtenetspel"
   link: { href: /verhalen/onitnow-verhaal-maria/, label: "Lees meer over Het verhaal van Maria" }
+
+# Voor wie wel en niet (homepage-review punt 08). Antwoorden Jan-Willem, 16 dec 2026.
+voor_wie:
+  titel: "Past dit bij jou?"
+  wel_titel: "We werken graag met je als"
+  wel:
+    - "je wilt dat je mensen echt iets leren, en niet alleen een vinkje halen;"
+    - "je de tijd en aandacht van je medewerkers serieus neemt;"
+    - "je graag iets nieuws probeert;"
+    - "je met passie in je vak staat en mee wilt denken over de situaties en keuzes."
+  niet_titel: "Het past minder als"
+  niet:
+    - "je wilt blijven doen wat je altijd al deed;"
+    - "je een opdracht wilt geven zonder zelf input te leveren;"
+    - "je niet samen tot de kern van je leervraag wilt komen."
+
+# Gezichten en onderscheid (homepage-review punten 23 en 03). Bios ingekort van /team/.
+team:
+  titel: "Met wie je werkt"
+  lead: "Preludens is klein. Je werkt rechtstreeks met de twee mensen die je module ontwerpen en bouwen."
+  anders:
+    - "We willen tot de kern van je leervraag, en zijn pas tevreden als het klopt."
+    - "We denken creatief mee, ook over wat je nog niet vroeg."
+    - "Je hebt korte lijnen en echt contact met de makers."
+    - "We weten waar AI ons sneller maakt, en waar ons vakmanschap nodig is."
+    - "We studeerden allebei aan de TU Delft. Je vakinhoud maken we ons snel eigen."
+  mensen:
+    - naam: "Daan Groen"
+      rol: "Oprichter en ontwerper"
+      foto: /assets/images/team/daan-groen.jpg
+      tekst: "Daan zoekt naar het spel dat al in je werk zit: de spanning, de keuzes, de fouten die mensen echt maken. Hij werkt al meer dan vijftien jaar met MicroGames."
+    - naam: "Jan-Willem Manenschijn"
+      rol: "Vernieuwer en ontwikkelaar"
+      foto: /assets/images/team/jan-willem-manenschijn.jpg
+      tekst: "Jan-Willem maakt een idee snel concreet met een prototype. Waar een module technisch ingewikkeld dreigt te worden, zoekt hij de eenvoud."
 
 vragen:
   label: "Vragen over interactieve e-learning"
