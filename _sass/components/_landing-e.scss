@@ -275,14 +275,11 @@
     padding-top: 0;
   }
 
+  /* Links uitgelijnd: uitvullen gaf in deze smalle kolom grote gaten
+     tussen woorden. */
   .sp-lead {
-    text-align: justify;
-    hyphens: auto;
-
-    @media (max-width: 600px) {
-      text-align: left;
-      hyphens: manual;
-    }
+    text-align: left;
+    hyphens: manual;
   }
 
   .lv-beloftes {
