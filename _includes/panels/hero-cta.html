@@ -1,0 +1,22 @@
+{%- assign cta_tag = 'a' -%}
+{%- assign cta_locale = site.data[site.active_lang].landing -%}
+{%- if include.button_type -%}{%- assign cta_tag = 'button' -%}{%- endif -%}
+{%- if include.arrow or include.legacy_frame %}<span class="sp-hero-cta{% if include.arrow %} sp-hero-cta--beveled{% endif %}">{% endif %}
+  <{{ cta_tag }} class="btn btn-primary"
+    {% if include.button_type %}type="{{ include.button_type }}"{% else %}href="{% include panels/href.html href=include.href %}"{% endif -%}
+    {% if include.new_tab %} target="_blank" rel="noopener"{% endif -%}
+    {% if include.position %} data-cta-position="{{ include.position }}"{% endif -%}
+    {% if include.booking %} data-booking{% endif -%}
+    {% if include.demo %} data-demo-start{% endif -%}
+    {% if include.demo_launch %} data-demo-launch{% endif -%}
+    {% if include.casus %} data-casus="{{ include.casus }}"{% endif -%}
+    {% if include.exercise_action %} data-{{ include.exercise_action }}{% endif -%}>
+    {%- if include.arrow -%}
+      <span class="sp-hero-cta__label">{{ include.label }}</span>
+      <span class="sp-hero-cta__arrow" aria-hidden="true">→</span>
+    {%- else -%}
+      {{- include.label -}}
+    {%- endif -%}
+    {%- if include.new_tab -%}<span class="sr-only"> ({{ cta_locale.new_tab | default: 'opent in een nieuw tabblad' }})</span>{%- endif -%}
+  </{{ cta_tag }}>
+{%- if include.arrow or include.legacy_frame %}</span>{% endif %}

@@ -981,8 +981,8 @@ body.lv-paths-ready:not([data-path="koper"]):not([data-path="beide"]) [data-land
 }
 
 /* ---------- knoppen en kaarten met de Preludens-snede ----------
-   Dezelfde vorm als .sp-hero-cta op de homepage en de knoppen in de
-   cookiebanner: linksboven en rechtsonder een hoek eraf. Met een vaste snede
+   Dezelfde vorm als de knoppen in de cookiebanner: linksboven en rechtsonder
+   een hoek eraf. Met een vaste snede
    in plaats van een percentage, zodat een brede en een smalle knop dezelfde
    hoek krijgen. Een border valt op de schuine kanten weg; bij een witte knop
    is de knop zelf daarom de rand, en ligt de vulling in ::before. Een ring om
@@ -993,7 +993,7 @@ body.lv-paths-ready:not([data-path="koper"]):not([data-path="beide"]) [data-land
   --lv-cut-sm: 10px;
 }
 
-.panel-stack[data-landing-variant] .btn,
+.panel-stack[data-landing-variant] .btn:where(:not(.sp-hero-cta--beveled .btn)),
 .lv-melder__hang,
 .lv-melder__again,
 .lv-question__options button {

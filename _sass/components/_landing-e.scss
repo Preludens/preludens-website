@@ -3,6 +3,229 @@
    E nieuw heeft: de beloftes in de hero, de vertrouwensstrook, de drie
    pijlers, de prijzen en de vaste knop op een telefoon. */
 
+.landing-ld-managers-layout {
+  --ld-section-space: calc(var(--space-xl) + var(--space-xs));
+  --ld-group-gap: calc(var(--space-lg) + var(--space-xs));
+  --ld-heading-gap: calc(var(--space-md) + var(--space-xs) / 2);
+  --ld-card-gap: calc(var(--space-md) + var(--space-xs) / 2);
+  --ld-detail-gap: calc(var(--space-sm) + var(--space-xs) / 2);
+  --ld-media-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+  @media (max-width: 600px) {
+    --ld-section-space: calc(var(--space-lg) + var(--space-xs) / 2);
+    --ld-group-gap: calc(var(--space-md) + var(--space-xs) / 2);
+    --ld-heading-gap: var(--ld-detail-gap);
+  }
+
+  // Count the spacing from the edge of the angled colour band.
+  :is(#probleem, #kies, #voor-manager, #voor-beheer, #aanpak, #prijzen, #bezwaren, #afspraak) > .panel__inner {
+    padding-block-start: calc(var(--ld-section-space) + var(--sp-jump));
+  }
+
+  :is(#probleem, #kies, #voor-manager, #voor-beheer, #aanpak, #prijzen, #bezwaren) > .panel__inner {
+    padding-block-end: calc(var(--ld-section-space) + var(--sp-jump));
+  }
+
+  #probleem:has(+ #kies),
+  #kies:has(+ #voor-manager),
+  #voor-manager:has(+ #voor-beheer),
+  #na-de-demo:not([hidden]):has(+ #aanpak.panel--harbor) > .panel--harbor {
+    margin-block-end: 0;
+    clip-path: polygon(
+      0 var(--sp-jump), calc(68% - var(--sp-run)) var(--sp-jump), 68% 0,
+      100% 0, 100% 100%, 0 100%
+    );
+  }
+
+  #probleem + #kies,
+  #kies + #voor-manager,
+  #voor-manager + #voor-beheer {
+    margin-block-start: calc(-1 * var(--sp-jump));
+  }
+
+  #na-de-demo:not([hidden]):has(+ #aanpak.panel--harbor) > .panel--harbor > .panel__inner {
+    padding-block-end: var(--ld-heading-gap);
+  }
+
+  #na-de-demo:not([hidden]) + #aanpak.panel--harbor {
+    margin-block-start: 0;
+    clip-path: polygon(
+      0 0, 100% 0, 100% calc(100% - var(--sp-jump)),
+      50% calc(100% - var(--sp-jump)), calc(50% - var(--sp-run)) 100%, 0 100%
+    );
+
+    > .panel__inner {
+      padding-block-start: var(--ld-group-gap);
+    }
+  }
+
+  :is(#probeer, #hoe-het-werkt, #bewijs) > .panel__inner {
+    padding-block-start: var(--ld-section-space);
+    padding-block-end: calc(var(--ld-section-space) - var(--sp-gap));
+  }
+
+  :is(#probleem, #voor-manager, #voor-beheer, #bewijs) > .panel__inner > .sp-media {
+    margin-block-start: 0;
+  }
+
+  :is(#voor-manager, #voor-beheer) .sp-media {
+    align-items: start;
+  }
+
+  #hero {
+    padding-block-start: var(--ld-group-gap);
+    padding-block-end: var(--ld-group-gap);
+
+    .panel__inner {
+      row-gap: var(--ld-card-gap);
+    }
+
+    h1 {
+      margin-block-end: var(--ld-heading-gap);
+    }
+
+    .sp-lead {
+      margin-block-end: 0;
+    }
+  }
+
+  .lv-trust .panel__inner {
+    padding-block: 0 calc(var(--ld-section-space) - var(--sp-gap));
+  }
+
+  .lv-trust p.lv-trust__line {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--ld-heading-gap);
+    margin-block-end: var(--ld-detail-gap);
+  }
+
+  :is(#hero, #afspraak) .lv-beloftes {
+    row-gap: calc(var(--space-xs) * 1.5);
+  }
+
+  .panel__inner > h2,
+  .sp-media__body > h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    margin-block-end: var(--ld-heading-gap);
+  }
+
+  .sp-media__body p.sp-lead {
+    margin-block-end: var(--ld-heading-gap);
+  }
+
+  :is(.lv-choose, .lv-inline-play, .lv-pijlers, .lv-steps, .lv-prijzen, .lv-faq-more) {
+    margin-block-start: var(--ld-group-gap);
+  }
+
+  :is(.lv-pijlers, .lv-steps, .lv-prijzen, .lead-form__form, .lead-form__row) {
+    row-gap: var(--ld-card-gap);
+  }
+
+  :is(.lv-pijlers, .lv-steps, .lv-prijzen) {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--space-lg);
+  }
+
+  #kies {
+    background: white;
+
+    .lv-choose {
+      max-width: none;
+    }
+
+    .lv-choose__options {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ld-card-gap) var(--space-lg);
+    }
+  }
+
+  @media (width > 900px) {
+    #hero > .panel__inner,
+    :is(#probleem, #voor-manager, #voor-beheer, #bewijs) .sp-media {
+      grid-template-columns: var(--ld-media-columns);
+    }
+
+    :is(.lv-pijlers, .lv-steps, .lv-prijzen) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #kies .lv-choose__options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lv-prijzen {
+      grid-template-rows: auto 1fr;
+    }
+
+    .lv-prijzen__item {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-xs);
+
+      h3 {
+        margin: 0;
+      }
+
+      .sp-price {
+        height: auto;
+      }
+    }
+  }
+
+  .sp-faq {
+    row-gap: var(--ld-detail-gap);
+  }
+
+  #probeer .lv-after:has(> .lv-demo-action) {
+    display: grid;
+    margin-block-start: var(--ld-card-gap);
+    gap: var(--ld-heading-gap);
+
+    .lv-claim {
+      margin: 0;
+    }
+  }
+
+  #prijzen .lv-prijzen__noot {
+    margin-block-start: var(--ld-heading-gap);
+  }
+
+  .lv-faq-more .sp-actions {
+    margin-block-start: var(--ld-detail-gap);
+  }
+
+  #afspraak {
+    > .panel__inner {
+      padding-block-end: var(--ld-heading-gap);
+    }
+
+    h2 {
+      margin-block-end: var(--ld-heading-gap);
+    }
+  }
+
+  .lv-afspraak-band + #actie {
+    > .panel__inner {
+      padding-block: var(--ld-heading-gap) var(--ld-section-space);
+    }
+
+    .lead-form {
+      padding-block-start: var(--ld-group-gap);
+      gap: var(--ld-group-gap);
+    }
+
+    .lead-form__intro {
+      gap: var(--ld-heading-gap);
+    }
+  }
+
+  .sp-hero-cta--beveled > .btn,
+  .sp-hero-play {
+    line-height: 1.65;
+  }
+}
+
 /* Drie korte beloftes onder de lead: prijs, doorlooptijd, LMS. */
 .panel .lv-beloftes {
   list-style: none;
@@ -40,6 +263,181 @@
   }
 }
 
+.lv-hero.lv-hero--split {
+  .panel__inner {
+    align-items: start;
+    row-gap: var(--space-md);
+  }
+
+  .sp-hero-copy {
+    width: 100%;
+    max-width: 25rem;
+    padding-top: 0;
+  }
+
+  /* Links uitgelijnd: uitvullen gaf in deze smalle kolom grote gaten
+     tussen woorden. */
+  .sp-lead {
+    text-align: left;
+    hyphens: manual;
+  }
+
+  .lv-beloftes {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .sp-actions {
+    grid-column: 1 / -1;
+    margin-top: var(--space-sm);
+
+    @media (width > 900px) {
+      grid-column: 2;
+      align-self: end;
+      margin-top: 0;
+
+      .sp-hero-play {
+        margin-inline-start: auto;
+      }
+    }
+  }
+}
+
+.lv-problem--featured {
+  align-items: start;
+
+  .sp-media__figures {
+    display: flex;
+    flex-direction: column;
+    /* Bovenaan houden: met space-between schoof het tweede beeld omlaag
+       zodra de feedback onder de vraag verscheen. */
+    justify-content: flex-start;
+    align-self: start;
+    gap: var(--ld-card-gap);
+  }
+
+  .sp-media__frame img {
+    object-fit: contain;
+  }
+
+  @media (width > 900px) {
+    .sp-media__body {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+    }
+
+    .sp-media__body > p.sp-lead:last-of-type {
+      margin-bottom: var(--ld-group-gap);
+    }
+
+    .lv-question {
+      margin-top: auto;
+    }
+  }
+}
+
+.landing-ld-managers-layout #probeer > .panel__inner > h2 {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.lv-demo-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+
+  .demo-hero__note {
+    flex: 1 1 18rem;
+    margin: 0;
+  }
+}
+
+.panel .lv-question--featured h2,
+.landing-ld-managers-layout #aanpak > .panel__inner > h2 {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+}
+
+.panel .lv-question--featured h2 {
+  margin: 0 0 var(--space-md);
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.lv-question--featured {
+  &::before {
+    background: white;
+  }
+
+  .lv-question__options {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--ld-detail-gap) var(--space-sm);
+  }
+
+  .lv-question__choice {
+    display: grid;
+  }
+
+  .lv-question__options button {
+    justify-content: flex-start;
+    font-size: 1.0625rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    clip-path: none;
+
+    &,
+    &:hover {
+      background: white;
+      box-shadow: var(--shadow-card);
+    }
+
+    &::before {
+      content: none;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-ink);
+    }
+
+    &:focus-visible {
+      @include focus-ring(2px);
+    }
+  }
+
+  &.is-answered .lv-question__options button[aria-pressed="false"] {
+    background: white;
+  }
+
+  .lv-question__label,
+  .lv-question__sub {
+    font-family: var(--font-body);
+    font-size: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lv-question__options button {
+      transition: transform var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    .lv-question__label,
+    .lv-question__sub {
+      transform-origin: left center;
+      transition: transform var(--transition);
+    }
+
+    .lv-question__choice:hover button,
+    button:focus-visible {
+      transform: translateY(-2px);
+
+      .lv-question__label,
+      .lv-question__sub {
+        transform: scale(1.025);
+      }
+    }
+  }
+}
+
 /* Vertrouwensstrook direct onder de hero: smal, zonder snede erboven. */
 .lv-trust .panel__inner {
   padding-top: var(--space-md);
@@ -67,6 +465,23 @@
 }
 
 /* Uitdagen, activeren, motiveren: drie kaarten op de donkere havenband. */
+.landing-ld-managers-layout #aanpak {
+  .panel__inner > h2 {
+    max-width: 40ch;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .lv-pijlers p.lv-pijlers__voorbeeld {
+    margin-top: var(--ld-detail-gap);
+    padding-top: 0;
+    border-top: 0;
+    font-size: inherit;
+    font-style: normal;
+  }
+}
+
 .lv-pijlers {
   list-style: none;
   counter-reset: pijler;
@@ -139,6 +554,30 @@
   font-size: 0.95rem;
 }
 
+.lv-proof--portrait {
+  align-items: stretch;
+
+  .sp-media__frame img {
+    object-fit: contain;
+  }
+
+  @media (width > 900px) {
+    .sp-media__figure {
+      position: relative;
+    }
+
+    .sp-hero-shadow {
+      position: absolute;
+      inset: 0;
+    }
+
+    .sp-media__frame {
+      height: 100%;
+      max-width: 100%;
+    }
+  }
+}
+
 /* Vaste knop onderaan op een telefoon. landing-e.js toont hem zodra de hero
    uit beeld is, en verbergt hem bij de afsluiting. */
 .lv-sticky {
@@ -150,7 +589,8 @@
   box-shadow: 0 -8px 24px rgba(1, 28, 66, 0.18);
   text-align: center;
 
-  .btn {
+  .btn,
+  .sp-hero-cta--beveled {
     width: 100%;
     max-width: 24rem;
   }
@@ -158,4 +598,33 @@
   @media (min-width: 760px) {
     display: none;
   }
+}
+
+/* Voor wie wel en niet: twee kolommen, op smalle schermen onder elkaar. */
+.lv-voorwie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-md) var(--space-lg);
+  margin-top: var(--space-md);
+
+  h3 {
+    margin: 0 0 var(--space-xs);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  li + li {
+    margin-top: 0.4rem;
+  }
+}
+
+.lv-voorwie__kolom--niet h3 {
+  color: var(--color-ink-muted, inherit);
+}
+
+.lv-team__anders {
+  margin-top: var(--space-lg);
 }

@@ -98,8 +98,8 @@
       assets/js/landing-varianten.js hem vult; op andere pagina's doet hij niets.
     {%- endcomment -%}
     <div class="lead-form__keuzes" data-form-keuzes hidden>
-      <p><span class="lead-form__keuzes-intro">We sturen mee wat je koos:</span> <span data-form-keuzes-text></span></p>
-      <button type="button" class="lead-form__keuzes-off" data-form-keuzes-off>Niet meesturen</button>
+      <p><span class="lead-form__keuzes-intro">{{ t.form.choices_intro | default: "We sturen mee wat je koos:" }}</span> <span data-form-keuzes-text></span></p>
+      <button type="button" class="lead-form__keuzes-off" data-form-keuzes-off>{{ t.form.choices_remove | default: "Niet meesturen" }}</button>
     </div>
 
     {% if include.compact %}
@@ -129,7 +129,12 @@
     <p class="lead-form__error" data-form-error role="alert" hidden></p>
 
     <div class="lead-form__actions">
+      {% if include.beveled_cta %}
+      {% assign form_submit_label = include.submit_label | default: t.form.submit %}
+      {% include panels/hero-cta.html button_type="submit" label=form_submit_label arrow=true position=form_key %}
+      {% else %}
       <button class="btn btn-primary" type="submit" data-cta-position="{{ include.id | default: 'formulier' }}">{{ include.submit_label | default: t.form.submit }}</button>
+      {% endif %}
       {% if include.submit_note %}<span class="lead-form__note">{{ include.submit_note }}</span>{% endif %}
     </div>
   </form>

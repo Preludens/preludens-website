@@ -1,0 +1,5 @@
+{%- assign ld_content = site.data.casussen['ld-managers'] -%}
+{%- if site.active_lang == 'en' -%}
+  {%- assign ld_content = site.data.casussen['ld-managers-en'] -%}
+{%- endif -%}
+{% include varianten/pagina-e.html casus="ld-managers" content=ld_content rolkeuze=include.rolkeuze probeer="scene" beveled_ctas=true split_hero=true featured_problem=true play_demo=true approach_intro=true proof_portrait=true %}

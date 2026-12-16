@@ -4,7 +4,7 @@
   Zie _marketing/plan-interacties-landingspagina.md.
 
   Pass: q (het vraag- of dilemma-object uit _data/casussen/<casus>.yml),
-        type ("vraag" of "dilemma").
+        type ("vraag" of "dilemma"), featured (kop en verheven keuzeknoppen).
 
   Alle nieuwe sleutels zijn optioneel; een vraag met alleen label en
   reactie rendert zoals vroeger, in de nieuwe opmaak.
@@ -22,22 +22,28 @@
 {%- assign q = include.q -%}
 {%- assign qtype = include.type | default: "vraag" -%}
 {%- assign groep = q.groep -%}
-<div class="lv-question{% if qtype == 'dilemma' %} lv-dilemma{% endif %}{% if groep %} has-group{% endif %}" data-lv-question data-question-id="{{ q.id }}" data-question-type="{{ qtype }}" data-field="{{ q.veld | default: q.id }}">
+<div class="lv-question{% if qtype == 'dilemma' %} lv-dilemma{% endif %}{% if groep %} has-group{% endif %}{% if include.featured %} lv-question--featured{% endif %}" data-lv-question data-question-id="{{ q.id }}" data-question-type="{{ qtype }}" data-field="{{ q.veld | default: q.id }}">
   {%- if q.beeld %}
   <img class="lv-dilemma__beeld" src="{{ q.beeld.src | relative_url }}" alt="{{ q.beeld.alt }}" loading="lazy" decoding="async">
   {%- endif %}
   {%- if q.situatie %}
   <p class="lv-dilemma__situatie">{{ q.situatie }}</p>
   {%- endif %}
+  {% if include.featured %}
+  <h2 class="lv-question__q" id="q-{{ q.id }}">{{ q.vraag }}</h2>
+  {% else %}
   <p class="lv-question__q" id="q-{{ q.id }}">{{ q.vraag }}</p>
+  {% endif %}
   <div class="lv-question__options" role="group" aria-labelledby="q-{{ q.id }}">
     {%- for a in q.antwoorden %}
     {%- assign basis = 0 %}{% if groep and groep.aantallen[a.waarde] %}{% assign basis = groep.aantallen[a.waarde] %}{% endif %}
+    {% if include.featured %}<div class="lv-question__choice">{% endif %}
     <button type="button" data-answer="{{ a.waarde }}"{% if a.formulier %} data-form-hint="{{ a.formulier | escape }}"{% endif %}{% if groep %} data-group-base="{{ basis }}"{% endif %}>
       <span class="lv-question__label">{{ a.label }}</span>
       {%- if a.sub %}<span class="lv-question__sub">{{ a.sub }}</span>{% endif %}
       {%- if groep %}<span class="lv-question__count" data-group-count></span><span class="lv-question__bar" aria-hidden="true"></span>{% endif %}
     </button>
+    {% if include.featured %}</div>{% endif %}
     {%- endfor %}
   </div>
   <div class="lv-question__reply" aria-live="polite">

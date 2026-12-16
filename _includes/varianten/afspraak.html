@@ -17,7 +17,11 @@
   {%- if booking.url and booking.url != "" %}
   <a class="btn btn-{{ btn_style }}" href="{{ booking.url }}" target="_blank" rel="noopener" data-booking data-cta-position="{{ include.position }}">Plan een kennismaking<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
   {%- else %}
+  {%- if include.beveled_cta %}
+  {% include panels/hero-cta.html href="#actie" label="Plan een kennismaking" arrow=true position=include.position %}
+  {%- else %}
   <a class="btn btn-{{ btn_style }}" href="#actie" data-cta-position="{{ include.position }}">Plan een kennismaking</a>
+  {%- endif %}
   {%- endif %}
   {%- if include.secondary_label %}
   <a class="btn btn-secondary" href="{{ include.secondary_href | default: '#actie' }}">{{ include.secondary_label }}</a>

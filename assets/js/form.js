@@ -68,7 +68,8 @@
     var errorBox = form.querySelector("[data-form-error]");
     var done = wrap ? wrap.querySelector("[data-form-done]") : null;
     var submit = form.querySelector('[type="submit"]');
-    var submitLabel = submit ? submit.textContent : "";
+    var submitText = submit && (submit.querySelector(".sp-hero-cta__label") || submit);
+    var submitLabel = submitText ? submitText.textContent : "";
     var trap = form.querySelector('[data-honeypot] input');
     var casus = form.getAttribute("data-casus") || "";
     var defaultError = form.getAttribute("data-error-send") || "";
@@ -182,7 +183,7 @@
       clearError();
       if (submit) {
         submit.disabled = true;
-        submit.textContent = sendingLabel;
+        submitText.textContent = sendingLabel;
       }
 
       function value(name) {
@@ -232,7 +233,7 @@
           sending = false;
           if (submit) {
             submit.disabled = false;
-            submit.textContent = submitLabel;
+            submitText.textContent = submitLabel;
           }
           /* De ingevulde tekst blijft staan. Iemand die net vier velden heeft
              ingevuld, gaat dat niet nog een keer doen. */

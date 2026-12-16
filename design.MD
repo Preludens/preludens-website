@@ -155,6 +155,14 @@ Use consistent whitespace. Prefer the spacing scale over arbitrary values.
 - textColor: `{colors.primary}`
 - border: 1px solid `{colors.border}`
 
+### Knoppen bovenaan de homepage
+
+- **Ontdek onze aanpak** krijgt een gouden vlak, donkerblauwe tekst, een witte rand van 3 px en een schaduw in twee lagen. Alleen de hoek rechtsonder is afgeschuind. De overige hoeken zijn licht afgerond. De pijl is groter dan het label en staat er los naast. Bij hover komt de knop 2 px omhoog, wordt het goud donkerder en loopt de schaduw iets verder uit. De tekst groeit licht en de pijl schuift 4 px naar rechts.
+- **Speel een MicroGame** heeft een ronde, warmoranje knop van 44 px met een witte rand van 3 px en een witte afspeeldriehoek. Het donkerblauwe label staat ernaast. Bij hover groeien icoon en tekst licht mee en tekent een oranje lijn zich onder het label vanuit het midden naar beide kanten.
+- Beide labels gebruiken Outfit met gewicht 600 en lettergrootte `0.95rem`. De bewegingen duren 200 ms met `ease`. Volg de voorkeur voor minder beweging en geef beide links een zichtbare toetsenbordfocus.
+
+De uitvoering staat in [`_sass/components/_hero.scss`](_sass/components/_hero.scss).
+
 ### card
 - backgroundColor: `{colors.surface}`
 - border: 1px solid `{colors.border}`

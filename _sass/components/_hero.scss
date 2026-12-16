@@ -75,14 +75,19 @@ body.page-event .panel--hero .sp-hero-copy {
 }
 
 .sp-hero-cta:hover {
-  background: var(--color-white);
   filter: drop-shadow(4px 5px 4px rgba(17, 56, 71, 0.3));
 }
 
-.panel--hero .btn-primary {
+.panel--hero .btn-primary,
+.sp-hero-cta--beveled .btn-primary,
+.sp-hero-play {
+  font-size: 0.95rem;
+}
+
+.panel--hero .btn-primary,
+.sp-hero-cta--beveled .btn-primary {
   background: var(--color-preludens-gold);
   color: var(--color-deep-navy) !important;
-  font-size: 0.95rem;
   border: none;
   border-radius: 0;
   clip-path: none;
@@ -91,7 +96,8 @@ body.page-event .panel--hero .sp-hero-copy {
   filter: none;
 }
 
-.panel--hero .btn-primary::after {
+.panel--hero .btn-primary::after,
+.sp-hero-cta--beveled .btn-primary::after {
   content: none;
 }
 
@@ -104,7 +110,110 @@ body.page-event .panel--hero .sp-hero-copy {
   box-shadow: none;
 }
 
+.sp-hero-cta--beveled {
+  --cta-border: 3px;
+  --cta-cut: 18px;
+  position: relative;
+  padding: var(--cta-border);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  clip-path: none;
+  /* Tight contact shadow with a softer shadow below. */
+  filter: drop-shadow(0 1px 1px rgba(17, 56, 71, 0.26))
+          drop-shadow(0 5px 5px rgba(17, 56, 71, 0.17));
+
+  &:hover {
+    filter: drop-shadow(0 2px 2px rgba(17, 56, 71, 0.26))
+            drop-shadow(0 7px 7px rgba(17, 56, 71, 0.2));
+  }
+
+  &:has(> [hidden]) {
+    display: none;
+  }
+
+  &::before,
+  .btn-primary {
+    --cta-edge: calc(100% - var(--cta-cut));
+    clip-path: polygon(0 0, 100% 0, 100% var(--cta-edge), var(--cta-edge) 100%, 0 100%);
+
+    @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+      --cta-curve-start: calc(var(--cta-edge) - 3px);
+      --cta-curve-end: calc(var(--cta-edge) + 2px);
+      clip-path: shape(
+        from var(--cta-curve-start) 100%,
+        hline to 0, vline to 0, hline to 100%,
+        vline to var(--cta-curve-start),
+        curve to calc(100% - 2px) var(--cta-curve-end) with 100% var(--cta-edge),
+        line to var(--cta-curve-end) calc(100% - 2px),
+        curve to var(--cta-curve-start) 100% with var(--cta-edge) 100%,
+        close
+      );
+    }
+  }
+
+  // Keep the clipped frame inside the element casting the shadow.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-white);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    // Inset a 45° edge by the same distance as the straight edges.
+    --cta-cut: 16px;
+    gap: var(--space-sm);
+    padding: 0.85rem 1.4rem;
+    border-radius: calc(var(--radius-sm) - var(--cta-border));
+    transform: none;
+
+    &:focus-visible {
+      background: var(--color-deep-gold);
+    }
+  }
+
+  &:has(.btn-primary:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+.sp-hero-cta__arrow {
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-hero-cta--beveled {
+    &::before {
+      transition: transform var(--transition);
+    }
+
+    &:hover::before,
+    &:hover .btn-primary {
+      transform: translateY(-2px);
+    }
+  }
+
+  .sp-hero-cta__label,
+  .sp-hero-cta__arrow {
+    transition: transform var(--transition);
+  }
+
+  .sp-hero-cta:hover .sp-hero-cta__label,
+  .sp-hero-cta .btn-primary:focus-visible .sp-hero-cta__label {
+    transform: scale(1.025);
+  }
+
+  .sp-hero-cta:hover .sp-hero-cta__arrow,
+  .sp-hero-cta .btn-primary:focus-visible .sp-hero-cta__arrow {
+    transform: translateX(4px);
+  }
+}
+
 .sp-hero-play {
+  --play-orange: var(--color-deep-gold);
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
@@ -112,24 +221,61 @@ body.page-event .panel--hero .sp-hero-copy {
   font-family: var(--font-display);
   font-weight: 600;
   text-decoration: none;
+
+  @supports (color: oklch(from red l c h)) {
+    --play-orange: oklch(from var(--color-deep-gold) calc(l - 0.02) c calc(h - 19));
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: var(--radius-sm);
+  }
 }
 
 .sp-hero-play__icon {
   display: grid;
   place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 50%;
-  color: var(--color-ink);
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid var(--color-white);
+  border-radius: var(--radius-pill);
+  background: var(--play-orange);
+  color: var(--color-white);
+  box-shadow: var(--shadow-card);
 }
 
-.sp-hero-play:hover {
-  color: var(--color-ink-gold);
+.sp-hero-play__label {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -3px;
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--play-orange);
+    transform: scaleX(0);
+    transform-origin: center;
+  }
 }
 
-.sp-hero-play:hover .sp-hero-play__icon {
-  border-color: var(--color-preludens-gold);
+.sp-hero-play:is(:hover, :focus-visible) .sp-hero-play__label::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-hero-play__icon,
+  .sp-hero-play__label,
+  .sp-hero-play__label::after {
+    transition: transform var(--transition);
+  }
+
+  .sp-hero-play:is(:hover, :focus-visible) {
+    .sp-hero-play__icon { transform: scale(1.06); }
+    .sp-hero-play__label { transform: scale(1.025); }
+  }
 }
 
 .sp-hero-scene {
