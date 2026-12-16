@@ -277,6 +277,7 @@ bewijs:
       ratio: "920 / 1101"
     alineas:
       - "Voor <strong>onITnow</strong> ontwikkelden we <strong>Het verhaal van Maria</strong>: een MicroGame Story waarin nieuwe en bestaande medewerkers stap voor stap oefenen met USM, een vaste methode om dienstverlening in te richten die elke medewerker moet kennen. In een stripverhaal over een herkenbare werkdag op de servicedesk doorlopen medewerkers vijf MicroGames. De training duurt ongeveer 120 minuten en deelnemers volgen deze in hun eigen tempo."
+      - "Bij NNVO testten we een herscholing voor brug- en sluisoperators in twee pilotdagen. Deelnemers vonden de stripvorm prettiger dan geschreven tekst. Over de praktijkdag zei een van hen: ‘Deze trainingsdag was nuttiger dan de OTO-dagen.’"
       - "Samen met NNVO ontwikkelen we MicroGames over <strong>IT-veiligheid</strong>. In samenwerking met Climatools, 21CC Education en Studium ontwikkelden we <strong>Basis Koeltechniek</strong>, een training met negen MicroGames voor installatiemonteurs."
   citaat:
     tekst: "Daan heeft ons erg geholpen van een statische ontwerptool een game te maken waarin spelers op alle aspecten van hun keuzes uitgedaagd worden. Het werk van Daan zorgde ervoor dat alle stappen logisch en voor een breed publiek van professionals en studenten zijn neergezet in een prachtig kaartspel."
@@ -296,7 +297,9 @@ voor_wie:
   niet:
     - "je wilt blijven doen wat je altijd al deed;"
     - "je een opdracht wilt geven zonder zelf input te leveren;"
-    - "je niet samen tot de kern van je leervraag wilt komen."
+    - "je niet samen tot de kern van je leervraag wilt komen;"
+    - "je alleen een vinkje voor de audit zoekt, zo snel en goedkoop mogelijk;"
+    - "er niemand is die een paar uur inhoudelijk kan meelezen."
 
 # Gezichten en onderscheid (homepage-review punten 23 en 03). Bios ingekort van /team/.
 team:
