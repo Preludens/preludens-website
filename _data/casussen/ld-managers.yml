@@ -30,7 +30,6 @@ hero:
     poster: /assets/images/demo/ai-wijzer-video-poster.jpg
     title: "AI Wijzer explainer"
     label: "Video: zo werkt de MicroGame AI Wijzer"
-    caption: "Zo werkt de demo AI Wijzer. Hieronder probeer je het zelf."
   beeld:
     src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg
     alt: "Beeld uit de MicroGame AI Wijzer: een medewerker controleert een bericht voordat hij het verstuurt"

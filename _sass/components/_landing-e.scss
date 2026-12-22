@@ -628,3 +628,21 @@
 .lv-team__anders {
   margin-top: var(--space-lg);
 }
+
+/* Contrast (WCAG 2.2 AA, 1.4.3). Grijsblauwe introtekst haalde 5,1:1 en las te
+   licht; harbor teal geeft 7,5:1 op cloud white. Het gouden accent in de kop
+   haalde maar 1,95:1 (3:1 nodig voor grote tekst): de tekst wordt donkerblauw
+   en het goud een markeerstreep eronder. */
+.lv-e {
+  .lv-hero .sp-lead,
+  .panel .lv-trust__line {
+    color: var(--color-harbor-teal);
+  }
+
+  .lv-hero h1 .hl {
+    color: var(--color-ink);
+    background: linear-gradient(transparent 62%, var(--color-preludens-gold) 62%, var(--color-preludens-gold) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
