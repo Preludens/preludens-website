@@ -37,7 +37,7 @@ demo_url: "https://learn.prepo.nl/demo-s/1knzJ0tBf7xENKTzVZQg7pCaKXx8qh3j/index.
 # van site.media_base, poster een pad in de site.
 video:
   file: ai-wijzer-explainer.mp4?v=2
-  poster: /assets/images/demo/ai-wijzer-video-poster.jpg
+  poster: /assets/images/demo/ai-wijzer-video-thumbnail.jpg
   title: AI Wijzer (demopagina)
   label: >-
     Explainer van AI Wijzer: Joris moet voor vier uur een beslisnotitie over een bod

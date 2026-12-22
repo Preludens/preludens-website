@@ -27,7 +27,7 @@ hero:
   # terugval als de video wordt weggehaald.
   video:
     file: ai-wijzer-explainer.mp4?v=2
-    poster: /assets/images/demo/ai-wijzer-video-poster.jpg
+    poster: /assets/images/demo/ai-wijzer-video-thumbnail.jpg
     title: "AI Wijzer explainer"
     label: "Video: zo werkt de MicroGame AI Wijzer"
   beeld:

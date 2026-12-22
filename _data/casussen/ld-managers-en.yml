@@ -1,7 +1,7 @@
 hero:
   video:
     file: ai-wijzer-explainer.mp4?v=2
-    poster: /assets/images/demo/ai-wijzer-video-poster.jpg
+    poster: /assets/images/demo/ai-wijzer-video-thumbnail-en.jpg
     title: "AI Wijzer explainer"
     label: "Video in Dutch showing how the AI Wijzer MicroGame works"
     caption: "In this Dutch-language video, learners review an AI prompt, choose what to share and see the results of their choices. Try an exercise in English below."
