@@ -30,7 +30,6 @@ hero:
     poster: /assets/images/demo/ai-wijzer-video-poster.jpg
     title: "AI Wijzer explainer"
     label: "Video: zo werkt de MicroGame AI Wijzer"
-    caption: "Zo werkt de demo AI Wijzer. Hieronder probeer je het zelf."
   beeld:
     src: /assets/images/demo/bewust-met-ai-m3-beeld-3-eindcontrole.jpg
     alt: "Beeld uit de MicroGame AI Wijzer: een medewerker controleert een bericht voordat hij het verstuurt"
@@ -224,9 +223,9 @@ probeer:
   claim: "Dit dilemma is een voorbeeld en komt niet uit de demo. In een module voor jullie gaan de situaties over jullie eigen werk."
   demo:
     url: "https://learn.prepo.nl/demo-s/1knzJ0tBf7xENKTzVZQg7pCaKXx8qh3j/index.html"
-    label: "Speel de demo AI Wijzer"
+    label: "Speel AI Wijzer"
     terugkeer: true
-    noot: "Een kort stripverhaal met drie missies, zonder account. De demo opent in een nieuw tabblad; deze pagina blijft open."
+    noot: "Wil je een hele module doorlopen? AI Wijzer is een korte module over bewust werken met AI. Hij opent in een nieuw tabblad."
   terug:
     titel: "Bedankt voor het spelen"
     lead: "Zo voelt een module van ons. In een gratis kennismaking van een half uur kijken we welke module van jullie zich ervoor leent."
@@ -287,6 +286,7 @@ bewijs:
 # Voor wie wel en niet (homepage-review punt 08). Antwoorden Jan-Willem, 16 dec 2026.
 voor_wie:
   titel: "Past dit bij jou?"
+  lead: "We zeggen dit liever vooraf. Goed samenwerken vinden we belangrijk, en we weten inmiddels bij wie we impact maken, en bij welke organisaties dat minder lukt."
   wel_titel: "We werken graag met je als"
   wel:
     - "je wilt dat je mensen echt iets leren, en niet alleen een vinkje halen;"
@@ -529,8 +529,8 @@ probeer_varianten:
   scene:
     type: scene
     titel: "Speel eerst één opdracht"
-    lead: "Je bent teamleider en morgen heb je een lastig gesprek. Dit is één opdracht zoals wij ze maken. De hele demo AI Wijzer staat eronder."
-    claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. Mirjam en Ruben zijn verzonnen. In een module voor jullie gaan de situaties over jullie eigen werk."
+    lead: "Je bent teamleider en morgen heb je een lastig gesprek. Dit is één opdracht zoals wij ze maken."
+    claim: "Deze opdracht is een voorbeeld. Mirjam en Ruben zijn verzonnen. In een module voor jullie gaan de situaties over jullie eigen werk."
     spel:
       id: scene-gesprek
       beeld: { src: /assets/images/demo/bewust-met-ai-m1-beeld-1-inbox-bureau.jpg, alt: "Een teamleider zit op kantoor achter zijn laptop, met collega's om hem heen" }

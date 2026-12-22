@@ -2,7 +2,7 @@
   Eén portret in de teamband (panels/people.html).
   Pass: name, role, photo, alt, body.
 {% endcomment %}
-<article class="sp-person">
+<article class="sp-person" role="listitem">
   <div class="sp-person__head">
     {% if include.photo %}
     <img class="sp-person__photo" src="{{ include.photo | relative_url }}" alt="{{ include.alt | default: include.name }}" width="220" height="220" loading="lazy" decoding="async">

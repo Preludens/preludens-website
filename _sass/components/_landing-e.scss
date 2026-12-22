@@ -628,3 +628,96 @@
 .lv-team__anders {
   margin-top: var(--space-lg);
 }
+
+/* Contrast (WCAG 2.2 AA, 1.4.3). Grijsblauwe introtekst haalde 5,1:1 en las te
+   licht; harbor teal geeft 7,5:1 op cloud white. Het gouden accent in de kop
+   haalde maar 1,95:1 (3:1 nodig voor grote tekst): de tekst wordt donkerblauw
+   en het goud een markeerstreep eronder. */
+body.page-panels .lv-e {
+  .lv-hero .sp-lead,
+  .panel .lv-trust__line {
+    color: var(--color-harbor-teal);
+  }
+
+  .lv-hero h1 .hl,
+  .panel--hero.lv-hero h1 .hl {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-preludens-gold);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: none;
+  }
+}
+
+/* Rustige bovenkant (gekozen 22 dec voor de L&D-pagina):
+   links kop, intro en de twee knoppen; rechts de video; de drie beloftes als
+   rustige rij eronder, in gewone letterdikte. Meer lucht boven en onder. */
+body.page-panels .panel.lv-hero.lv-hero--split.lv-hero--rustig {
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4.5rem);
+
+  .panel__inner {
+    align-items: center;
+    row-gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .sp-hero-copy {
+    max-width: none;
+
+    h1 {
+      margin-bottom: var(--space-md);
+    }
+
+    p.sp-lead {
+      margin-bottom: var(--space-lg);
+    }
+
+    .sp-hero-play {
+      margin-inline-start: 0;
+    }
+
+    .sp-actions {
+      grid-column: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin: 0;
+    }
+  }
+
+  .lv-beloftes--rij {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-sm) clamp(1.5rem, 4vw, 3rem);
+    margin: 0;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+
+    li {
+      font-weight: 400;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-harbor-teal);
+    }
+  }
+}
+
+body.page-panels #hero.lv-hero--rustig .sp-hero-copy p.sp-lead {
+  margin-bottom: var(--space-lg);
+}
+
+/* Past dit bij jou?: meer lucht boven en onder, en ruimte na de intro. */
+body.page-panels #voor-wie {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+body.page-panels #voor-wie .lv-voorwie__lead {
+  max-width: 44rem;
+  margin: var(--space-sm) auto var(--space-lg);
+}
+
+body.page-panels #voor-wie .lv-voorwie {
+  margin-top: var(--space-lg);
+}

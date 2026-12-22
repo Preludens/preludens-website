@@ -66,9 +66,9 @@
 {%- if include.split_hero -%}{%- assign hero_copy = d.hero_intro -%}{%- endif -%}
 {%- capture hero_beloftes -%}
   {%- if hero_copy.beloftes %}
-  <ul class="lv-beloftes">
+  <ul class="lv-beloftes{% if include.rustig_hero %} lv-beloftes--rij{% endif %}">
     {%- for b in hero_copy.beloftes %}
-    <li>{% if include.split_hero %}<strong>{{ b }}</strong>{% else %}{{ b }}{% endif %}</li>
+    <li>{% if include.split_hero and include.rustig_hero != true %}<strong>{{ b }}</strong>{% else %}{{ b }}{% endif %}</li>
     {%- endfor %}
   </ul>
   {%- endif %}
@@ -83,12 +83,12 @@
     {% endif %}
   </div>
 {%- endcapture -%}
-<section class="panel panel--hero lv-hero lv-hero--media{% if include.split_hero %} lv-hero--split{% endif %}" id="hero">
+<section class="panel panel--hero lv-hero lv-hero--media{% if include.split_hero %} lv-hero--split{% endif %}{% if include.rustig_hero %} lv-hero--rustig{% endif %}" id="hero">
   <div class="panel__inner">
     <div class="sp-hero-copy">
       <h1>{{ hero_copy.titel }}</h1>
       <p class="sp-lead">{{ hero_copy.lead }}</p>
-      {% unless include.split_hero %}{{ hero_beloftes }}{{ hero_actions }}{% endunless %}
+      {% if include.rustig_hero %}{{ hero_actions }}{% elsif include.split_hero != true %}{{ hero_beloftes }}{{ hero_actions }}{% endif %}
     </div>
     <div class="lv-hero__media">
       {%- if d.hero.video %}
@@ -101,7 +101,7 @@
       </figure>
       {%- endif %}
     </div>
-    {% if include.split_hero %}{{ hero_beloftes }}{{ hero_actions }}{% endif %}
+    {% if include.rustig_hero %}{{ hero_beloftes }}{% elsif include.split_hero %}{{ hero_beloftes }}{{ hero_actions }}{% endif %}
   </div>
 </section>
 
@@ -284,6 +284,7 @@
 {%- if d.voor_wie %}
 {% capture voor_wie %}
 <h2>{{ d.voor_wie.titel }}</h2>
+{% if d.voor_wie.lead %}<p class="sp-lead sp-lead--center lv-voorwie__lead">{{ d.voor_wie.lead }}</p>{% endif %}
 <div class="lv-voorwie">
   <div class="lv-voorwie__kolom lv-voorwie__kolom--wel">
     <h3>{{ d.voor_wie.wel_titel }}</h3>
