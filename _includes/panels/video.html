@@ -11,6 +11,10 @@
   schermlezer en loopt makkelijk over de honderd tekens die GA4 aan een
   parameterwaarde geeft.
 
+  `teaser` (vraag, regel, knop, duur) maakt van de poster een uitnodiging: een
+  vraag, een knop met tekst en een tijdbalk in plaats van de ronde schijf. De
+  tekst staat in de knop, dus ook een schermlezer leest hem.
+
   Over de poster ligt een gouden afspeelknop die het hele kader beslaat: je
   kunt overal op het stilstaande beeld klikken. Hij staat in de HTML maar is
   verborgen tot `main.js` het kader `is-ready` geeft — zonder JavaScript blijft
@@ -35,13 +39,22 @@
         <source src="{{ video_src }}" type="video/mp4">
         <p>{{ video_locale.video_fallback | default: "Je browser kan deze video niet afspelen." }} <a href="{{ video_src }}">{{ include.download_label | default: video_locale.video_download | default: "Download de video (mp4)" }}</a>.</p>
       </video>
-      <button class="sp-video__play" type="button" data-sp-video-play>
+      <button class="sp-video__play{% if include.teaser %} sp-video__play--teaser{% endif %}" type="button" data-sp-video-play>
+        {%- if include.teaser %}
+        <span class="sp-teaser__copy"><strong>{{ include.teaser.vraag }}</strong> <span>{{ include.teaser.regel }}</span></span>
+        <span class="sp-teaser__pill">
+          <svg viewBox="0 0 16 18" aria-hidden="true" focusable="false"><path d="M2 2 14 9 2 16Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"></path></svg>
+          {{ include.teaser.knop }}
+        </span>
+        <span class="sp-teaser__bar"><i aria-hidden="true"></i>{{ include.teaser.duur }}</span>
+        {%- else %}
         <span class="sp-video__play-disc">
           <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false">
             <path d="M12 8.2 24 16 12 23.8Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"></path>
           </svg>
         </span>
         <span class="sr-only">{{ include.play_label | default: "Speel de video af" }}</span>
+        {%- endif %}
       </button>
     </div>
   </div>
