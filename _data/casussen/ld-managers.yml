@@ -304,7 +304,7 @@ voor_wie:
 # Gezichten en onderscheid (homepage-review punten 23 en 03). Bios ingekort van /team/.
 team:
   titel: "Met wie je werkt"
-  lead: "Preludens is klein. Je werkt rechtstreeks met de twee mensen die je module ontwerpen en bouwen."
+  lead: "Preludens is persoonlijk. Je werkt rechtstreeks met de twee mensen die je module ontwerpen en bouwen."
   anders:
     - "We willen tot de kern van je leervraag, en zijn pas tevreden als het klopt."
     - "We denken creatief mee, ook over wat je nog niet vroeg."
