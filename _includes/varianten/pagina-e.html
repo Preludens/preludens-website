@@ -284,6 +284,7 @@
 {%- if d.voor_wie %}
 {% capture voor_wie %}
 <h2>{{ d.voor_wie.titel }}</h2>
+{% if d.voor_wie.lead %}<p class="sp-lead sp-lead--center lv-voorwie__lead">{{ d.voor_wie.lead }}</p>{% endif %}
 <div class="lv-voorwie">
   <div class="lv-voorwie__kolom lv-voorwie__kolom--wel">
     <h3>{{ d.voor_wie.wel_titel }}</h3>

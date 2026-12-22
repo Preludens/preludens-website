@@ -707,3 +707,17 @@ body.page-panels .panel.lv-hero.lv-hero--split.lv-hero--rustig {
 body.page-panels #hero.lv-hero--rustig .sp-hero-copy p.sp-lead {
   margin-bottom: var(--space-lg);
 }
+
+/* Past dit bij jou?: meer lucht boven en onder, en ruimte na de intro. */
+body.page-panels #voor-wie {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+body.page-panels #voor-wie .lv-voorwie__lead {
+  max-width: 44rem;
+  margin: var(--space-sm) auto var(--space-lg);
+}
+
+body.page-panels #voor-wie .lv-voorwie {
+  margin-top: var(--space-lg);
+}

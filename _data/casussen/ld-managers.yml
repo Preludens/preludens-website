@@ -286,6 +286,7 @@ bewijs:
 # Voor wie wel en niet (homepage-review punt 08). Antwoorden Jan-Willem, 16 dec 2026.
 voor_wie:
   titel: "Past dit bij jou?"
+  lead: "We zeggen dit liever vooraf. Goed samenwerken vinden we belangrijk, en we weten inmiddels bij wie we impact maken, en bij welke organisaties dat minder lukt."
   wel_titel: "We werken graag met je als"
   wel:
     - "je wilt dat je mensen echt iets leren, en niet alleen een vinkje halen;"
