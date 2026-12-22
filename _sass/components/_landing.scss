@@ -94,3 +94,14 @@
   .landing-header__inner { padding-inline: var(--space-md); }
   .landing-footer__inner { padding: var(--space-md); }
 }
+
+.landing-header__home {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-ink, #113847);
+    outline-offset: 4px;
+  }
+}
