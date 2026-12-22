@@ -598,3 +598,51 @@
     });
   });
 })();
+
+/* Stille lus (panels/loop.html): speelt alleen zolang hij in beeld is. Wie op
+   pauze klikt, houdt pauze. Bij "minder beweging" start hij pas op een klik. */
+(function () {
+  var frames = document.querySelectorAll("[data-sp-loop]");
+  if (!frames.length) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  frames.forEach(function (frame) {
+    var video = frame.querySelector("video");
+    var button = frame.querySelector(".sp-loop__toggle");
+    if (!video || !button) return;
+    var wanted = !reduced.matches && "IntersectionObserver" in window;
+    var visible = false;
+
+    video.removeAttribute("controls");
+    video.muted = true;
+    button.hidden = false;
+
+    function sync() {
+      var playing = !video.paused;
+      frame.classList.toggle("is-playing", playing);
+      button.setAttribute("aria-label", button.getAttribute(playing ? "data-label-pause" : "data-label-play"));
+    }
+
+    function play() {
+      var started = video.play();
+      if (started && started.catch) started.catch(sync);
+    }
+
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+
+    button.addEventListener("click", function () {
+      wanted = video.paused;
+      if (wanted) play();
+      else video.pause();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[entries.length - 1].isIntersecting;
+        if (visible && wanted) play();
+        else if (!visible) video.pause();
+      }, { threshold: 0.35 }).observe(frame);
+    }
+  });
+})();

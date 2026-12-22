@@ -37,7 +37,12 @@ demo_url: "https://learn.prepo.nl/demo-s/1knzJ0tBf7xENKTzVZQg7pCaKXx8qh3j/index.
 # van site.media_base, poster een pad in de site.
 video:
   file: ai-wijzer-explainer.mp4?v=2
-  poster: /assets/images/demo/ai-wijzer-video-poster.jpg
+  poster: /assets/images/demo/ai-wijzer-video-filmstill.jpg
+  teaser:
+    vraag: "Verstuur je dit?"
+    regel: "AI Wijzer, onze MicroGame over AI"
+    knop: "Bekijk de video"
+    duur: "1:34"
   title: AI Wijzer (demopagina)
   label: >-
     Explainer van AI Wijzer: Joris moet voor vier uur een beslisnotitie over een bod
@@ -147,7 +152,7 @@ getuigenis:
 <p class="sp-lead sp-lead--center">Een korte rondleiding door de demo: wat je ziet, waar je kiest en wat de feedback doet.</p>
 {% assign video_src = site.media_base | append: page.video.file %}
 <div class="demo-video">
-{% include panels/video.html src=video_src poster=page.video.poster title=page.video.title label=page.video.label caption=page.video.caption download_label=page.video.download_label play_label="Speel de video af" %}
+{% include panels/video.html src=video_src poster=page.video.poster title=page.video.title label=page.video.label caption=page.video.caption download_label=page.video.download_label play_label="Speel de video af" teaser=page.video.teaser %}
 </div>
 {% endcapture %}
 {% include panels/panel.html variant="mist" id="video" body=video_body %}

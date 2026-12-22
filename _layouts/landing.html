@@ -11,8 +11,10 @@
   koppen uit elkaar lopen, mist precies de pagina waar het om gaat zijn meting.
 
   De voettekst houdt wat een bezoeker nodig heeft en laat de rest weg: direct
-  contact, het jaartal en de cookiekeuze. Geen logo dat naar de homepage wijst
-  — dat is de uitgang die we juist niet willen.
+  contact, het jaartal en de cookiekeuze.
+
+  Het logo linksboven linkt wel naar de homepage (besluit Jan-Willem, 22 dec 2026):
+  wie wil weten wie Preludens is, moet daar kunnen komen.
 {%- endcomment -%}
 <!DOCTYPE html>
 <html lang="{{ site.active_lang | default: site.default_lang | default: 'nl' }}">
@@ -26,7 +28,9 @@
 
   <header class="landing-header">
     <div class="landing-header__inner">
-      <img class="landing-header__logo" src="{{ '/assets/images/logo/preludens-logo.svg' | relative_url }}" alt="Preludens" width="402" height="119">
+      <a class="landing-header__home" href="{{ t.nav_paths.home | relative_url }}" aria-label="Preludens – {% if locale == 'en' %}home{% else %}naar home{% endif %}">
+        <img class="landing-header__logo" src="{{ '/assets/images/logo/preludens-logo.svg' | relative_url }}" alt="Preludens" width="402" height="119">
+      </a>
     </div>
   </header>
 
