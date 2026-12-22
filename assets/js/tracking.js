@@ -77,7 +77,8 @@
 
   /* ---------- video ---------- */
   (function () {
-    var videos = document.querySelectorAll("video");
+    /* Een stille lus start vanzelf en telt dus niet als bekeken video. */
+    var videos = document.querySelectorAll("video:not([data-sp-loop-video])");
     if (!videos.length) return;
 
     videos.forEach(function (video) {

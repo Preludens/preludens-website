@@ -27,7 +27,12 @@ hero:
   # terugval als de video wordt weggehaald.
   video:
     file: ai-wijzer-explainer.mp4?v=2
-    poster: /assets/images/demo/ai-wijzer-video-thumbnail.jpg
+    poster: /assets/images/demo/ai-wijzer-video-filmstill.jpg
+    teaser:
+      vraag: "Verstuur je dit?"
+      regel: "AI Wijzer, onze MicroGame over AI"
+      knop: "Bekijk de video"
+      duur: "1:34"
     title: "AI Wijzer explainer"
     label: "Video: zo werkt de MicroGame AI Wijzer"
   beeld:
@@ -61,6 +66,15 @@ probleem:
       width: 890
       height: 1024
       ratio: "890 / 1024"
+      # Speelt op de plek van de strip (keuze Jan-Willem, 22 december 2026).
+      # Zonder dit blok staat de strip er weer. Zonder geluid, met pauzeknop.
+      video:
+        src: /assets/video/preludens-interacties.mp4
+        poster: /assets/images/panels/preludens-interacties-poster.jpg
+        titel: "Interacties in de games"
+        label: "Video zonder geluid: korte fragmenten uit onze games. Spelers slepen een CO-melder naar het plafond, verbinden een stuk uit een mail met een categorie, verschuiven een regelaar, bouwen een keten en verbeteren een fout."
+        speel: "Speel de video met interacties af"
+        pauze: "Pauzeer de video met interacties"
     tweede_beeld:
       src: /assets/images/verhalen/co-melders-beursgame-ruimtes.jpg
       alt: "Beeld uit de CO-meldersgame met een doorsnede van een huis waarin spelers ruimtes kiezen voor een CO-melder."

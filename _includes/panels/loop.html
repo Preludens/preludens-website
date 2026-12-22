@@ -1,0 +1,21 @@
+{% comment %}
+  Stille video die vanzelf in een lus speelt, in het kader van panels/figure.html.
+  Pass: video (src, poster, titel, label, speel, pauze).
+
+  WCAG 2.2.2: beweging van langer dan vijf seconden moet te stoppen zijn, dus
+  er staat een pauzeknop op. main.js start de video pas als hij in beeld is, en
+  start hem niet bij wie minder beweging heeft ingesteld. Zonder JavaScript
+  houdt de bezoeker de eigen bedieningsbalk van de browser.
+{% endcomment %}
+<figure class="sp-media__figure">
+  <div class="sp-hero-shadow">
+    <div class="sp-media__frame sp-loop" data-sp-loop style="--sp-media-ratio: 16 / 9;">
+      <video controls muted loop playsinline preload="none" poster="{{ include.video.poster | relative_url }}" aria-label="{{ include.video.label }}" data-sp-loop-video>
+        <source src="{{ include.video.src | relative_url }}" type="video/mp4">
+      </video>
+      <button class="sp-loop__toggle" type="button" data-label-play="{{ include.video.speel }}" data-label-pause="{{ include.video.pauze }}" aria-label="{{ include.video.speel }}" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="sp-loop__icon-play" d="M8 5.5v13L18.5 12Z"></path><path class="sp-loop__icon-pause" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"></path></svg>
+      </button>
+    </div>
+  </div>
+</figure>

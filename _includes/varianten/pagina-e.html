@@ -93,7 +93,7 @@
     <div class="lv-hero__media">
       {%- if d.hero.video %}
       {% assign hero_video = site.media_base | append: d.hero.video.file %}
-      {% include panels/video.html src=hero_video poster=d.hero.video.poster title=d.hero.video.title label=d.hero.video.label caption=d.hero.video.caption play_label=example_play_label %}
+      {% include panels/video.html src=hero_video poster=d.hero.video.poster title=d.hero.video.title label=d.hero.video.label caption=d.hero.video.caption play_label=example_play_label teaser=d.hero.video.teaser %}
       {%- else %}
       <figure class="sp-hero-scene">
         <div class="sp-hero-shadow"><div class="sp-hero-frame"><img src="{{ d.hero.beeld.src | relative_url }}" alt="{{ d.hero.beeld.alt }}"></div></div>
@@ -138,7 +138,7 @@
 {% endcapture %}
 {% capture probleem %}
 {% if include.featured_problem and pr.intro %}
-{% include panels/media.html src=pr.intro.beeld.src alt=pr.intro.beeld.alt width=pr.intro.beeld.width height=pr.intro.beeld.height ratio=pr.intro.beeld.ratio second=pr.intro.tweede_beeld angle=true class="lv-problem--featured" body=probleem_body %}
+{% include panels/media.html src=pr.intro.beeld.src alt=pr.intro.beeld.alt width=pr.intro.beeld.width height=pr.intro.beeld.height ratio=pr.intro.beeld.ratio second=pr.intro.tweede_beeld video=pr.intro.beeld.video angle=true class="lv-problem--featured" body=probleem_body %}
 {% else %}
 {% include panels/media.html src=pr.beeld.src alt=pr.beeld.alt ratio="16 / 9" angle=true body=probleem_body %}
 {% endif %}
