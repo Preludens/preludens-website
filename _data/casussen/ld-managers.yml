@@ -528,7 +528,7 @@ probeer_varianten:
   scene:
     type: scene
     titel: "Speel eerst één opdracht"
-    lead: "Je bent teamleider en morgen heb je een lastig gesprek. Dit is één opdracht zoals wij ze maken. De hele demo AI Wijzer staat eronder."
+    lead: "Je bent teamleider en morgen heb je een lastig gesprek. Dit is één opdracht zoals wij ze maken."
     claim: "Deze opdracht is een voorbeeld en komt niet uit de demo. Mirjam en Ruben zijn verzonnen. In een module voor jullie gaan de situaties over jullie eigen werk."
     spel:
       id: scene-gesprek
